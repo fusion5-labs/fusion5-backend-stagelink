@@ -1,0 +1,4 @@
+// Verbatim final AppModule controller registrations for Base / initial first commit
+// Each is wired into backend/api/src/app.ts. These are reference fragments, not a standalone module.
+
+  HealthController,
