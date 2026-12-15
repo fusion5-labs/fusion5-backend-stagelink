@@ -1,0 +1,288 @@
+enum AuthRole {
+  customer
+  artist
+  renter
+  admin
+}
+
+
+enum GigStatus {
+  draft
+  published
+  paused
+  archived
+}
+
+
+enum RentalStatus {
+  draft
+  published
+  paused
+  archived
+}
+
+
+enum RentalKind {
+  equipment
+  venue
+  bundle
+}
+
+
+enum InventoryStatus {
+  available
+  out
+  inspection
+  maintenance
+  quarantined
+  retired
+}
+
+
+enum SavedItemKind {
+  artist
+  gig
+  rental
+}
+
+
+enum ProviderDecision {
+  accepted
+  rejected
+}
+
+
+enum ReservationResource {
+  artist
+  equipment
+  venue
+}
+
+
+enum JournalAccountKind {
+  clearing
+  available
+  reserved
+}
+
+
+enum JournalPurpose {
+  service
+  deposit
+}
+
+
+enum PaymentPurpose {
+  advance
+  balance
+  deposit
+}
+
+
+enum PaymentOrderStatus {
+  open
+  pending
+  failed
+  cancelled
+  paid
+  review
+}
+
+
+enum RefundRequestStatus {
+  requested
+  declined
+  approved
+}
+
+
+enum StripeRefundState {
+  uncertain
+  pending
+  failed
+  succeeded
+}
+
+
+enum PayHereRefundState {
+  uncertain
+  pending
+  failed
+  succeeded
+}
+
+
+enum ManualPayHereRefundDecision {
+  flagged
+  confirmed
+}
+
+
+enum StripePayoutTransferState {
+  uncertain
+  transferred
+  review_required
+  rejected
+}
+
+
+enum BookingDocumentKind {
+  invoice
+  receipt
+  settlement
+}
+
+
+enum BookingDocumentStatus {
+  pending
+  ready
+  failed
+}
+
+
+enum BookingReviewStatus {
+  pending
+  published
+  hidden
+}
+
+
+enum InspectionPhase {
+  dispatch
+  return
+  clearance
+}
+
+
+enum InspectionStage {
+  dispatch_draft
+  dispatch_ack
+  out
+  return_draft
+  return_ack
+  quarantined
+  clearance_draft
+  cleared
+  abandoned
+}
+
+
+enum DamageClaimResponse {
+  accepted
+  disputed
+}
+
+
+enum AiGenerationStatus {
+  processing
+  succeeded
+  failed
+  refused
+  unavailable
+}
+
+
+enum ListingEmbeddingState {
+  processing
+  ready
+  failed
+}
+
+
+enum VerificationStatus {
+  pending
+  approved
+  rejected
+}
+
+
+enum SupportStatus {
+  open
+  resolved
+}
+
+
+enum SupportEntryKind {
+  reply
+  note
+  status
+  assignment
+}
+
+
+enum ArbitrationMode {
+  refund
+  provider
+  split
+}
+
+
+enum ReminderStatus {
+  queued
+  sending
+  accepted
+  failed
+  unknown
+  cancelled
+}
+
+
+enum SmsReminderStatus {
+  queued
+  sending
+  accepted
+  delivered
+  failed
+  unknown
+  cancelled
+}
+
+
+enum NotificationKind {
+  provider_decision
+  agreement
+  payment
+  completion
+  arbitration
+  support
+  booking_request
+  quotation
+}
+
+
+enum SystemAuditAction {
+  maintenance
+  announcement_publish
+  announcement_unpublish
+  announcement_cache_invalidate
+  sessions_revoke
+}
+
+
+enum PromotionalCampaignState {
+  draft
+  scheduled
+  cancelled
+}
+
+
+enum CampaignDeliveryStatus {
+  queued
+  sending
+  accepted
+  failed
+  unknown
+  skipped
+}
+
+
+enum SmsCampaignDeliveryStatus {
+  queued
+  sending
+  accepted
+  delivered
+  failed
+  unknown
+  skipped
+}
+
