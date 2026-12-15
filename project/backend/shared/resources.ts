@@ -1,0 +1,69 @@
+import { BUILD_FINGERPRINT, MIGRATION } from '../generated/migration-version.js';
+import { PrismaClient } from '../generated/prisma/client.js';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { Redis } from 'ioredis';
+import type { Config } from './config.js';
+
+export { MIGRATION };
+export function createDb(config: Config) {
+  return new PrismaClient({ adapter: new PrismaPg({
+    connectionString: config.DATABASE_URL, connectionTimeoutMillis: 3000,
+    max: 10, idleTimeoutMillis: 1000, statement_timeout: 5000,
+  }) });
+}
+export function resources(config: Config) {
+  const db = createDb(config);
+  const redis = new Redis(config.REDIS_URL, {
+    lazyConnect: true, enableOfflineQueue: false, maxRetriesPerRequest: 1,
+    connectTimeout: 1000, commandTimeout: 1500, retryStrategy: () => null,
+  });
+  // Errors are reported by health checks without leaking connection credentials.
+  redis.on('error', () => {});
+  return { db, redis };
+}
+export type Resources = ReturnType<typeof resources>;
+const connecting = new WeakMap<Redis,Promise<void>>();
+export async function ensureRedis(redis:Redis):Promise<void>{
+  if(redis.status==='ready')return;
+  const existing=connecting.get(redis);if(existing)return existing;
+  const pending=(redis.status==='wait'||redis.status==='end')?redis.connect().then(()=>undefined):new Promise<void>((resolve,reject)=>{
+    const cleanup=()=>{clearTimeout(timer);redis.off('ready',ready);redis.off('error',failed);redis.off('end',failed);};
+    const ready=()=>{cleanup();resolve();},failed=()=>{cleanup();reject(new Error('Redis unavailable'));};
+    const timer=setTimeout(failed,2000);redis.once('ready',ready);redis.once('error',failed);redis.once('end',failed);
+  });
+  connecting.set(redis,pending);try{await pending;}finally{if(connecting.get(redis)===pending)connecting.delete(redis);}
+}
+
+export async function databaseMatchesBuild(db: Resources['db']) {
+  try {
+    const [migration] = await db.$queryRaw<Array<{ migration_name: string | null; unfinished: boolean }>>`
+      SELECT (
+        SELECT migration_name FROM _prisma_migrations
+        WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL
+        ORDER BY started_at DESC, migration_name DESC LIMIT 1
+      ) AS migration_name, EXISTS (
+        SELECT 1 FROM _prisma_migrations
+        WHERE finished_at IS NULL AND rolled_back_at IS NULL
+      ) AS unfinished`;
+    return migration?.migration_name === MIGRATION && migration.unfinished === false;
+  } catch {
+    return false;
+  }
+}
+
+export async function readiness({ db, redis }: Resources) {
+  const [postgres, redisOk] = await Promise.all([
+    databaseMatchesBuild(db),
+    ensureRedis(redis).then(() => redis.ping()).then(reply => reply === 'PONG').catch(() => false),
+  ]);
+  return {
+    status: postgres && redisOk ? 'ready' as const : 'unavailable' as const,
+    dependencies: { postgres: postgres ? 'up' : 'down', redis: redisOk ? 'up' : 'down' },
+    schemaVersion: postgres ? MIGRATION : null,
+    buildFingerprint: BUILD_FINGERPRINT,
+  };
+}
+export async function closeResources({ db, redis }: Resources) {
+  await Promise.allSettled([db.$disconnect(), redis.quit()]);
+  redis.disconnect();
+}
