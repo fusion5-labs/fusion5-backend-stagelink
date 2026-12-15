@@ -1,0 +1,84 @@
+{
+  "name": "@stagelink/backend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "overrides": {
+    "@prisma/config@7.10.1": {
+      "effect": "3.22.1"
+    },
+    "jspdf@4.2.1": {
+      "dompurify": "3.5.0"
+    }
+  },
+  "scripts": {
+    "prebuild": "node scripts/generate-migration-version.mjs",
+    "build": "tsc -p tsconfig.json",
+    "predev:api": "node scripts/generate-migration-version.mjs",
+    "dev:api": "tsx watch api/src/main.ts",
+    "start:api": "node dist/api/src/main.js",
+    "start:worker": "node dist/worker/src/main.js",
+    "predev:worker": "node scripts/generate-migration-version.mjs",
+    "dev:worker": "tsx watch worker/src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test:integration": "npm run build && node --test --test-concurrency=1 dist/tests/*.integration.js",
+    "db:generate": "prisma generate --schema prisma/schema.prisma && node scripts/generate-migration-version.mjs",
+    "db:migrate": "prisma migrate deploy --schema prisma/schema.prisma",
+    "contracts": "npm run build && node dist/scripts/openapi.js && openapi-typescript ../contracts/openapi.json -o ../packages/contracts/src/api.d.ts",
+    "communications:check": "node dist/scripts/communications-smoke.js",
+    "payments:preflight": "node dist/scripts/payment-preflight.js",
+    "payments:smoke": "node dist/scripts/payment-smoke.js",
+    "payhere:partial-refund-probe": "node dist/scripts/payhere-partial-refund-probe.js",
+    "ai:smoke": "node dist/scripts/ai-model-smoke.js",
+    "smtp:smoke": "node dist/scripts/smtp-smoke.js",
+    "sms:smoke": "node dist/scripts/sms-delivery-smoke.js",
+    "sms:provider-audit": "node dist/scripts/sms-provider-audit.js",
+    "equipment:coverage": "node dist/scripts/equipment-reference-coverage.js",
+    "chat:smoke": "node dist/scripts/chat-websocket-smoke.js",
+    "support:smoke": "node dist/scripts/support-websocket-smoke.js",
+    "recommendations:capture": "node dist/scripts/capture-recommendation-evaluation.js",
+    "recommendations:evaluate": "node dist/scripts/evaluate-recommendations.js",
+    "verification:smoke": "node dist/scripts/verification-pdf-smoke.js",
+    "payout-statements:smoke": "node dist/scripts/payout-statement-smoke.js",
+    "release:check": "node dist/scripts/release-readiness-check.js",
+    "outbox:ping": "node dist/scripts/ping.js",
+    "admin:create": "node dist/scripts/bootstrap-admin.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1161.0",
+    "@nestjs/common": "12.3.2",
+    "@nestjs/core": "12.3.2",
+    "@nestjs/platform-express": "12.3.2",
+    "@nestjs/swagger": "12.0.5",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bullmq": "5.63.0",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.14.2",
+    "dejavu-fonts-ttf": "2.37.3",
+    "ioredis": "5.8.2",
+    "jose": "6.2.15",
+    "jspdf": "4.2.1",
+    "nodemailer": "10.3.1",
+    "pdfkit": "0.21.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "sharp": "0.35.5",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.5",
+    "@types/node": "24.10.0",
+    "@types/pdfkit": "0.17.7",
+    "openapi-typescript": "7.13.0",
+    "prisma": "7.10.1",
+    "socket.io-client": "4.8.4",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}
