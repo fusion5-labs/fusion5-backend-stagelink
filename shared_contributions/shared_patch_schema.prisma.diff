@@ -1,0 +1,303 @@
+--- previous/backend/prisma/schema.prisma
++++ stage0/backend/prisma/schema.prisma
+@@ -0,0 +1,300 @@
++// Cumulative, generated integration snapshot for stage 0.
++// NOT an original historical schema revision. All migrations remain untouched.
++
++generator client {
++  provider = "prisma-client"
++  output = "../generated/prisma"
++  moduleFormat = "esm"
++  importFileExtension = "js"
++}
++
++datasource db {
++  provider = "postgresql"
++}
++
++enum AuthRole {
++  customer
++  artist
++  renter
++  admin
++}
++
++enum GigStatus {
++  draft
++  published
++  paused
++  archived
++}
++
++enum RentalStatus {
++  draft
++  published
++  paused
++  archived
++}
++
++enum RentalKind {
++  equipment
++  venue
++  bundle
++}
++
++enum InventoryStatus {
++  available
++  out
++  inspection
++  maintenance
++  quarantined
++  retired
++}
++
++enum SavedItemKind {
++  artist
++  gig
++  rental
++}
++
++enum ProviderDecision {
++  accepted
++  rejected
++}
++
++enum ReservationResource {
++  artist
++  equipment
++  venue
++}
++
++enum JournalAccountKind {
++  clearing
++  available
++  reserved
++}
++
++enum JournalPurpose {
++  service
++  deposit
++}
++
++enum PaymentPurpose {
++  advance
++  balance
++  deposit
++}
++
++enum PaymentOrderStatus {
++  open
++  pending
++  failed
++  cancelled
++  paid
++  review
++}
++
++enum RefundRequestStatus {
++  requested
++  declined
++  approved
++}
++
++enum StripeRefundState {
++  uncertain
++  pending
++  failed
++  succeeded
++}
++
++enum PayHereRefundState {
++  uncertain
++  pending
++  failed
++  succeeded
++}
++
++enum ManualPayHereRefundDecision {
++  flagged
++  confirmed
++}
++
++enum StripePayoutTransferState {
++  uncertain
++  transferred
++  review_required
++  rejected
++}
++
++enum BookingDocumentKind {
++  invoice
++  receipt
++  settlement
++}
++
++enum BookingDocumentStatus {
++  pending
++  ready
++  failed
++}
++
++enum BookingReviewStatus {
++  pending
++  published
++  hidden
++}
++
++enum InspectionPhase {
++  dispatch
++  return
++  clearance
++}
++
++enum InspectionStage {
++  dispatch_draft
++  dispatch_ack
++  out
++  return_draft
++  return_ack
++  quarantined
++  clearance_draft
++  cleared
++  abandoned
++}
++
++enum DamageClaimResponse {
++  accepted
++  disputed
++}
++
++enum AiGenerationStatus {
++  processing
++  succeeded
++  failed
++  refused
++  unavailable
++}
++
++enum ListingEmbeddingState {
++  processing
++  ready
++  failed
++}
++
++enum VerificationStatus {
++  pending
++  approved
++  rejected
++}
++
++enum SupportStatus {
++  open
++  resolved
++}
++
++enum SupportEntryKind {
++  reply
++  note
++  status
++  assignment
++}
++
++enum ArbitrationMode {
++  refund
++  provider
++  split
++}
++
++enum ReminderStatus {
++  queued
++  sending
++  accepted
++  failed
++  unknown
++  cancelled
++}
++
++enum SmsReminderStatus {
++  queued
++  sending
++  accepted
++  delivered
++  failed
++  unknown
++  cancelled
++}
++
++enum NotificationKind {
++  provider_decision
++  agreement
++  payment
++  completion
++  arbitration
++  support
++  booking_request
++  quotation
++}
++
++enum SystemAuditAction {
++  maintenance
++  announcement_publish
++  announcement_unpublish
++  announcement_cache_invalidate
++  sessions_revoke
++}
++
++enum PromotionalCampaignState {
++  draft
++  scheduled
++  cancelled
++}
++
++enum CampaignDeliveryStatus {
++  queued
++  sending
++  accepted
++  failed
++  unknown
++  skipped
++}
++
++enum SmsCampaignDeliveryStatus {
++  queued
++  sending
++  accepted
++  delivered
++  failed
++  unknown
++  skipped
++}
++
++model OutboxEvent {
++  id             String    @id @default(uuid()) @db.Uuid
++  topic          String
++  payload        Json
++  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
++  availableAt    DateTime  @default(now()) @map("available_at") @db.Timestamptz(3)
++  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz(3)
++  enqueuedAt     DateTime? @map("enqueued_at") @db.Timestamptz(3)
++  processedAt    DateTime? @map("processed_at") @db.Timestamptz(3)
++  deadLetteredAt DateTime? @map("dead_lettered_at") @db.Timestamptz(3)
++  attempts       Int       @default(0)
++  lastErrorCode  String?   @map("last_error_code")
++  consumedEvents ConsumedEvent[]
++  receipt FoundationReceipt?
++  @@map("outbox_events")
++}
++
++model ConsumedEvent {
++  consumer    String
++  eventId     String    @map("event_id") @db.Uuid
++  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(3)
++  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
++  @@id([consumer, eventId])
++  @@map("consumed_events")
++}
++
++model FoundationReceipt {
++  eventId    String   @id @map("event_id") @db.Uuid
++  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
++  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
++  @@map("foundation_receipts")
++}
++
