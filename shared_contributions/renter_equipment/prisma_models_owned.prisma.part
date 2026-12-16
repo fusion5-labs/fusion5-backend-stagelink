@@ -1,0 +1,196 @@
+// Exact model blocks from the uploaded final Prisma schema.
+// DO NOT copy this file over backend/prisma/schema.prisma; cross-model relations require integration.
+
+model DamageClaim {
+  id String @id @default(uuid()) @db.Uuid
+  bookingId String @unique @map("booking_id") @db.Uuid
+  inspectionId String @map("inspection_id") @db.Uuid
+  reportRevision Int @map("report_revision")
+  depositOrderId String? @unique @map("deposit_order_id") @db.Uuid
+  depositMinor Int @map("deposit_minor")
+  proposedMinor Int @map("proposed_minor")
+  reason String @db.VarChar(2000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  response DamageClaimResponse?
+  responseReason String? @map("response_reason") @db.VarChar(2000)
+  respondedAt DateTime? @map("responded_at") @db.Timestamptz(3)
+  deductionMinor Int? @map("deduction_minor")
+  refundMinor Int? @map("refund_minor")
+  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
+  resolvedBy String? @map("resolved_by") @db.Uuid
+  resolutionReason String? @map("resolution_reason") @db.VarChar(2000)
+  reservationId String? @unique @map("reservation_id") @db.Uuid
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  report EquipmentInspectionReport @relation(fields: [inspectionId, reportRevision], references: [inspectionId, revision], onDelete: Restrict, map: "damage_claims_report_fkey")
+  depositOrder PaymentOrder? @relation(fields: [depositOrderId], references: [id], onDelete: Restrict)
+  resolver AuthUser? @relation(fields: [resolvedBy], references: [id], onDelete: Restrict)
+  reservation JournalTransaction? @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+  stripeExecution StripeRefundExecution?
+  payHereExecution PayHereRefundExecution?
+  manualPayHereRefunds ManualPayHereRefundEvidence[]
+  deductionPayout PayoutOrder?
+  @@map("damage_claims")
+}
+
+model EquipmentInspection {
+  id String @id @default(uuid()) @db.Uuid
+  bookingId String @unique @map("booking_id") @db.Uuid
+  stage InspectionStage @default(dispatch_draft)
+  revision Int @default(1)
+  accessories Json
+  draft Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  units EquipmentInspectionUnit[]
+  reports EquipmentInspectionReport[]
+  @@map("equipment_inspections")
+}
+
+model EquipmentInspectionPhoto {
+  inspectionId String @map("inspection_id") @db.Uuid
+  reportRevision Int @map("report_revision")
+  assetId String @map("asset_id") @db.Uuid
+  report EquipmentInspectionReport @relation(fields: [inspectionId, reportRevision], references: [inspectionId, revision], onDelete: Restrict)
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  @@id([inspectionId, reportRevision, assetId])
+  @@index([assetId])
+  @@map("equipment_inspection_photos")
+}
+
+model EquipmentInspectionReport {
+  inspectionId String @map("inspection_id") @db.Uuid
+  revision Int
+  phase InspectionPhase
+  evidence Json
+  submittedBy String @map("submitted_by") @db.Uuid
+  submittedAt DateTime @default(now()) @map("submitted_at") @db.Timestamptz(3)
+  decidedBy String? @map("decided_by") @db.Uuid
+  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
+  decision String? @db.VarChar(12)
+  correctionReason String? @map("correction_reason") @db.VarChar(500)
+  inspection EquipmentInspection @relation(fields: [inspectionId], references: [id], onDelete: Restrict)
+  submitter AuthUser @relation("InspectionSubmitter", fields: [submittedBy], references: [id], onDelete: Restrict)
+  decider AuthUser? @relation("InspectionDecider", fields: [decidedBy], references: [id], onDelete: Restrict)
+  photos EquipmentInspectionPhoto[]
+  damageClaims DamageClaim[]
+  @@id([inspectionId, revision])
+  @@map("equipment_inspection_reports")
+}
+
+model EquipmentInspectionUnit {
+  inspectionId String @map("inspection_id") @db.Uuid
+  unitId String @map("unit_id") @db.Uuid
+  releasedAt DateTime? @map("released_at") @db.Timestamptz(3)
+  inspection EquipmentInspection @relation(fields: [inspectionId], references: [id], onDelete: Restrict)
+  unit InventoryUnit @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  @@id([inspectionId, unitId])
+  @@map("equipment_inspection_units")
+}
+
+model EquipmentSpecSource {
+  id String @id @default(uuid()) @db.Uuid
+  manufacturer String @db.VarChar(120)
+  manufacturerKey String @map("manufacturer_key")
+  model String @db.VarChar(120)
+  modelKey String @map("model_key")
+  specs Json
+  url String @db.VarChar(2048)
+  title String @db.VarChar(200)
+  locator String? @db.VarChar(160)
+  approvedBy String @map("approved_by") @db.Uuid
+  approvedAt DateTime @default(now()) @map("approved_at") @db.Timestamptz(3)
+  retiredBy String? @map("retired_by") @db.Uuid
+  retiredAt DateTime? @map("retired_at") @db.Timestamptz(3)
+  retirementReason String? @map("retirement_reason") @db.VarChar(500)
+  approver AuthUser @relation("EquipmentSourceApprover", fields: [approvedBy], references: [id], onDelete: Restrict)
+  retirer AuthUser? @relation("EquipmentSourceRetirer", fields: [retiredBy], references: [id], onDelete: Restrict)
+  generations AiGenerationJob[]
+  @@map("equipment_spec_sources")
+}
+
+model InventoryMovement {
+  id BigInt @id @default(autoincrement())
+  unitId String @map("unit_id") @db.Uuid
+  revision Int
+  fromStatus InventoryStatus? @map("from_status")
+  toStatus InventoryStatus @map("to_status")
+  reason String @db.VarChar(500)
+  custodyReference String? @map("custody_reference") @db.VarChar(120)
+  dueAt DateTime? @map("due_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  unit InventoryUnit @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  @@unique([unitId, revision])
+  @@map("inventory_movements")
+}
+
+model InventoryUnit {
+  id String @id @default(uuid()) @db.Uuid
+  listingId String @map("listing_id") @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+  serial String @db.VarChar(100)
+  revision Int @default(1)
+  status InventoryStatus @default(available)
+  custodyReference String? @map("custody_reference") @db.VarChar(120)
+  dueAt DateTime? @map("due_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+  listing RentalListing @relation(fields: [listingId, ownerId], references: [id, ownerId], onDelete: Restrict)
+  movements InventoryMovement[]
+  inspectionUnits EquipmentInspectionUnit[]
+  @@unique([ownerId, serial])
+  @@index([ownerId, id])
+  @@index([listingId, status])
+  @@map("inventory_units")
+}
+
+model RentalGalleryItem {
+  id String @id @default(uuid()) @db.Uuid
+  listingId String @map("listing_id") @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+  portfolioItemId String @map("portfolio_item_id") @db.Uuid
+  revision Int @default(1)
+  caption String @db.VarChar(240)
+  position Int
+  listing RentalListing @relation(fields: [listingId, ownerId], references: [id, ownerId], onDelete: Cascade)
+  portfolioItem PortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  @@unique([listingId, portfolioItemId])
+  @@index([portfolioItemId])
+  @@map("rental_gallery_items")
+}
+
+model RentalListing {
+  kind RentalKind @default(equipment)
+  id String @id @default(uuid()) @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+  revision Int @default(1)
+  publishedVersion Int? @map("published_version")
+  status RentalStatus @default(draft)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+  owner AuthUser @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  versions RentalListingVersion[] @relation("RentalVersions")
+  publication RentalListingVersion? @relation("RentalPublication", fields: [id, publishedVersion], references: [listingId, version], onDelete: Restrict)
+  inventory InventoryUnit[]
+  gallery RentalGalleryItem[]
+  @@unique([id, ownerId])
+  @@index([ownerId, status])
+  @@map("rental_listings")
+}
+
+model RentalListingVersion {
+  listingId String @map("listing_id") @db.Uuid
+  version Int
+  title String @db.VarChar(120)
+  description String @db.VarChar(2000)
+  category String @db.VarChar(40)
+  dailyRateMinor Int @map("daily_rate_minor")
+  hourlyRateMinor Int? @map("hourly_rate_minor")
+  weeklyRateMinor Int? @map("weekly_rate_minor")
+  venueCapacity Int? @map("venue_capacity")
+  bundleItems Json @default("[]") @map("bundle_items")
+  depositPolicy Json @default("{\"mode\":\"none\",\"currency\":\"LKR\"}") @map("deposit_policy")
+  stockQuantity Int @map("stock_quantity")
+  specs Json @default("{}")
+  listing RentalListing @relation("RentalVersions", fields: [listingId], references: [id], onDelete: Restrict)
+  publications RentalListing[] @relation("RentalPublication")
+  @@id([listingId, version])
+  @@map("rental_listing_versions")
+}
