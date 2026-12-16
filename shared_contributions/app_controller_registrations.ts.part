@@ -1,4 +1,13 @@
-// Verbatim final AppModule controller registrations for Base / initial first commit
+// Verbatim final AppModule controller registrations for Kodikara — Visitor & Customer
 // Each is wired into backend/api/src/app.ts. These are reference fragments, not a standalone module.
 
-  HealthController,
+  makeAuthController(auth),
+  makeSmsContactsController(auth),
+  ...makeProfileControllers(auth),
+  ...makeMediaControllers(auth, mediaStore),
+  DiscoveryIntentController,
+  makePublicFeedController(dependencies.db),
+  makeEventBriefController(auth),
+  makeSavedItemsController(auth),
+  makeDraftsController(auth),
+  makeInquiriesController(auth),
