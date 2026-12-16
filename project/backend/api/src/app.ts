@@ -8,6 +8,19 @@ import type { Application, Request, Response, NextFunction } from 'express';
 import type { Config } from '../../shared/config.js';
 import { closeResources, readiness, resources, type Resources } from '../../shared/resources.js';
 import { log } from '../../shared/log.js';
+import { AuthService } from './auth/service.js';
+import { makeSmsContactsController } from './operations/sms-contacts.js';
+import { makeAuthController } from './auth/controller.js';
+import { makeProfileControllers } from './profiles/controller.js';
+import { makeMediaControllers } from './media/controller.js';
+import { DiscoveryIntentController } from './catalog/discovery-intent.js';
+import { makePublicFeedController } from './catalog/public-feed.js';
+import { makeEventBriefController } from './events/briefs.js';
+import { makeSavedItemsController } from './catalog/saved-items.js';
+import { makeDraftsController } from './events/drafts.js';
+import { makeInquiriesController } from './events/inquiries.js';
+import { MediaStore } from '../../shared/media-store.js';
+import { PublicError } from './auth/errors.js';
 
 class LiveResponse {
   @ApiProperty({ type: String, enum: ['alive'] }) status!: string;
@@ -36,9 +49,9 @@ class Errors implements ExceptionFilter {
   catch(error: unknown, host: ArgumentsHost) {
     const res = host.switchToHttp().getResponse<Response>();
     const status = error instanceof HttpException ? error.getStatus() : 500;
-    const code = status === 401 ? 'UNAUTHORIZED' : status === 403 ? 'FORBIDDEN' : status === 429 ? 'RATE_LIMITED' : status === 404 ? 'NOT_FOUND' : status === 400 ? 'BAD_REQUEST' :
+    const code = error instanceof PublicError ? error.code : status === 401 ? 'UNAUTHORIZED' : status === 403 ? 'FORBIDDEN' : status === 429 ? 'RATE_LIMITED' : status === 404 ? 'NOT_FOUND' : status === 400 ? 'BAD_REQUEST' :
       status === 503 ? 'DEPENDENCIES_UNAVAILABLE' : 'INTERNAL_ERROR';
-    const message = status === 401 ? 'Sign in again to continue.' : status === 403 ? 'Access denied.' : status === 429 ? 'Too many attempts.' : status === 404 ? 'Resource not found' : status === 400 ? 'Invalid request' :
+    const message = error instanceof PublicError ? error.publicMessage : status === 401 ? 'Sign in again to continue.' : status === 403 ? 'Access denied.' : status === 429 ? 'Too many attempts.' : status === 404 ? 'Resource not found' : status === 400 ? 'Invalid request' :
       status === 503 ? 'Required services are unavailable' : 'An unexpected error occurred';
     res.status(status).json({ statusCode: status, code, message, requestId: res.locals.requestId });
   }
@@ -60,9 +73,11 @@ export async function createApp(config: Config, dependencies: Resources = resour
       return health;
     }
   }
-  @Module({ controllers: [HealthController] })
+  const auth = new AuthService(config, dependencies);
+  const mediaStore = new MediaStore(config);
+  @Module({ controllers: [HealthController, makeAuthController(auth), makeSmsContactsController(auth), ...makeProfileControllers(auth), ...makeMediaControllers(auth, mediaStore), DiscoveryIntentController, makePublicFeedController(dependencies.db), makeEventBriefController(auth), makeSavedItemsController(auth), makeDraftsController(auth), makeInquiriesController(auth)] })
   class AppModule {
-    async onApplicationShutdown() { await closeResources(dependencies); }
+    async onApplicationShutdown() { mediaStore.close(); await closeResources(dependencies); }
   }
   const app = await NestFactory.create(AppModule, { logger: false, rawBody: true });
   const http: Application = app.getHttpAdapter().getInstance();
