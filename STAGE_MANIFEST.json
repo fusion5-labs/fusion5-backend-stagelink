@@ -1,189 +1,429 @@
 {
-  "stage": 3,
-  "stage_name": "03_Member3_Disanayaka_Renter_Equipment",
-  "role": "Disanayaka — Renter & Equipment",
-  "suggested_branch": "feature-renter",
+  "stage": 1,
+  "stage_name": "01_Member1_Kodikara_Visitor_Customer",
+  "role": "Kodikara — Visitor & Customer",
+  "suggested_branch": "feature-visitor",
   "operations": [
     {
       "path": "backend/api/src/app.ts",
       "action": "write",
-      "sha256": "44bf87d4a9fb50f6791260d6855483534ad2fe4c3a4ebe3205e7a4d2d1fcd40b",
-      "previous_sha256": "e949b61f391d8826bebf0c930aeec5c12769efacebb4af000cfbb3c25c3ea4f7",
+      "sha256": "965cc62382c5481688cb40db9b1e816e03db0244c328649fa8fe84836eb01334",
+      "previous_sha256": "a18ca07b79a0e15d390d09a9cad1c29d3dd1328eae454c8eb0de784f6f5ba003",
       "allowed_integrated_sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c"
     },
     {
-      "path": "backend/api/src/bookings/.gitkeep",
+      "path": "backend/api/src/auth/.gitkeep",
       "action": "delete",
       "sha256": null,
       "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
     },
     {
-      "path": "backend/api/src/bookings/damage-claims.ts",
+      "path": "backend/api/src/auth/controller.ts",
       "action": "write",
-      "sha256": "f9fe0392e56c651c5ba1747ab9e410180204f154ba015e954891ab187b160258",
+      "sha256": "8570066611626b29dabed5b1b606df964e7183981956a699a8f0cd6b7d501841",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/bookings/inspection-state.ts",
+      "path": "backend/api/src/auth/errors.ts",
       "action": "write",
-      "sha256": "70b1c504137179efb4cadb02d086be3e6d060998be1c6cce2fc125a40dc70f92",
+      "sha256": "ee9a716698e9c2f18834d48e8033e3771b091d1a54d74059bacee2fdaaac4ca9",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/bookings/inspections.ts",
+      "path": "backend/api/src/auth/rate-limit.ts",
       "action": "write",
-      "sha256": "c638af439d2e680c2a1b0e5601be8ebd0bafa0d92681024d52348ac5c105456b",
+      "sha256": "b9328690a4809b689cbd3b75cbc0ec6e1442b66fdf9d85d53b2b164f2147a3f3",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/deposit-policy.ts",
+      "path": "backend/api/src/auth/schemas.ts",
       "action": "write",
-      "sha256": "389c3a874ed1335eea38c57b5a0f3259105e7ca635d6dfbbe383a5e5347e71ec",
+      "sha256": "6954c2a09b0e930c8382fa9af9c43c058d84cdca28790f4a3bd62c6be4fc78c6",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/equipment-specs.ts",
+      "path": "backend/api/src/auth/security.ts",
       "action": "write",
-      "sha256": "4e6591a738c55dad579ed161fd63798d186bfc2c992e614204e80b184b6ddd75",
+      "sha256": "3a14442c43ff1b8753800562d65557a3e79b3c29cea584a62aeba912097ec2fd",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/inventory-state.ts",
+      "path": "backend/api/src/auth/service.ts",
       "action": "write",
-      "sha256": "82550d04f8378be2174e11382a16d72b50bd4d993b9f3a759a6293c16fa24c9c",
+      "sha256": "9cbbb4bdaf3b024aa3cef4082369c9954fc0902177694e36bd3be631435c186c",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/inventory.ts",
+      "path": "backend/api/src/catalog/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/catalog/discovery-intent.ts",
       "action": "write",
-      "sha256": "127f15837a64ce5373ee51d7dcfd76bb3f65500d20d537b4bac9242cb2829cfa",
+      "sha256": "1781d019b6a33c61594b6ca422155de9c17a01a09e13ea053da70b45918fd0f0",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/rental-gallery.ts",
+      "path": "backend/api/src/catalog/public-feed.ts",
       "action": "write",
-      "sha256": "5e4232d7599f274449fe905532b45231fae7a68f0812df8f41232f520e188a8f",
+      "sha256": "9f759dde959a89ac33f27611a0f2b3f204e39510508da052ce30ca2a1542ba30",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/rentals.ts",
+      "path": "backend/api/src/catalog/saved-items.ts",
       "action": "write",
-      "sha256": "39482b52c998017ede20b8faf8e9b93d5700b435d67a1bd432719c55e137c3a1",
+      "sha256": "baf1bfb1dc5fc10cab871aee4e33e167a150f3bb206dc5d039133e6c78900de3",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261113020000_equipment_listings/migration.sql",
+      "path": "backend/api/src/catalog/search.ts",
       "action": "write",
-      "sha256": "5d6522856e305d445b9420bce45c4517ac04021e0a7027a6766942de8fd91c0e",
+      "sha256": "1f20f771fe05d89a1346bc7407d78292ab54b1248164b5fefca2829bafbf5825",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261113030000_rental_options/migration.sql",
+      "path": "backend/api/src/events/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/events/brief-details.ts",
       "action": "write",
-      "sha256": "9893c6db58429ffa9437e1ac8b9ba52b2952bda016813b23eaa177519fff75f4",
+      "sha256": "dc7f451015d531a71dafcad89aee9d4c02c75c3c6f2a80c35411f5b399fdc881",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261113040000_rental_deposit_policy/migration.sql",
+      "path": "backend/api/src/events/brief-location.ts",
       "action": "write",
-      "sha256": "1a304776a4f8bb70a1afa4848fb0c71ef19e66ea51f3d77c32017cf793564ae5",
+      "sha256": "4307f177967e84503fecaf5078a7a14928fc22b3a140310c8a8e65fd6a82f878",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261113050000_serial_inventory/migration.sql",
+      "path": "backend/api/src/events/briefs.ts",
       "action": "write",
-      "sha256": "2a39dc6dec2ce2737702cc26dfe33a77b05df1769490b247cb248892b87bf10a",
+      "sha256": "90429a2b7717788f6bcd2790abb5abf58fb49dab7795d6db529c20513b69d867",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261113060000_rental_gallery/migration.sql",
+      "path": "backend/api/src/events/drafts.ts",
       "action": "write",
-      "sha256": "c941b480dc3a30c4797fa91887b31bbdf4cfdbd073b4c72e855a8ff4b9de1e6e",
+      "sha256": "e29a44b863f591f8cdf49212fdf560488a250e73bc530a5339141509e366f433",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261114001500_equipment_inspections/migration.sql",
+      "path": "backend/api/src/events/inquiries.ts",
       "action": "write",
-      "sha256": "4a34fc78cb13b103ba4006c65b192a26e4637ae0ce648172c53b01d15e27dce9",
+      "sha256": "def4234b5778bc5f3583440b41ba445c18809fa208eb37babc7acc0f48534cd3",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261114003000_deposit_claims/migration.sql",
+      "path": "backend/api/src/media/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/media/controller.ts",
       "action": "write",
-      "sha256": "2d35715ea88144cf5ab344acad7d599e261dc68d673b6738e1dbda1d7f298d47",
+      "sha256": "857d13b9569f50fc51760d2291ca40e31bf2204f1b8a2d9c85713141e6f932c4",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261115150000_sourced_equipment_specs/migration.sql",
+      "path": "backend/api/src/media/schemas.ts",
       "action": "write",
-      "sha256": "d30bcca6318f0d2f2041f2b59c30510697d3a6dd7053e870a72c13624cd282ff",
+      "sha256": "95a03b43558e79ede613d9804d6e77f9fae96145be1ca4cfdef3cac0665750a0",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261210090000_event_brief_rental_matches/migration.sql",
+      "path": "backend/api/src/media/service.ts",
       "action": "write",
-      "sha256": "8e0cda97c41417f5c34917bce092967bc411f99902b892a268c57c655357b2bd",
+      "sha256": "fd17d3f28b8cc00c2f32a65360cab6ac899b29b1920d05e94aa4e4069b1a6c6f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/operations/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/operations/sms-contacts.ts",
+      "action": "write",
+      "sha256": "bfc84ad9ed0f50e0f4069227b36a13f415ae82d800022f575ed51759e7fee881",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/profiles/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/profiles/controller.ts",
+      "action": "write",
+      "sha256": "c9da5555cec2dc87862d738d113ebc3f813181a85d7e83fc42bf9521c89a53fe",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/profiles/schemas.ts",
+      "action": "write",
+      "sha256": "cb5df4d104ed903f60f178ab5d2bfaab2ae2ceeff40c6ee83c719f0033b561d9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/profiles/service.ts",
+      "action": "write",
+      "sha256": "71542f1dd9f5b7c59a1bfbeb31680d1a5852d033b1eca2ed15999ea8353ce43a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261102000000_auth/migration.sql",
+      "action": "write",
+      "sha256": "c914331bbaae96753dda71c80b84466bd7c6e2d30ec9d29351760f3c915948ea",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261102010000_profiles/migration.sql",
+      "action": "write",
+      "sha256": "b02c41c699839761a3ceeedc4b8cbde6d52778f569a7e4268ca365f4aae7650a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261103010000_media/migration.sql",
+      "action": "write",
+      "sha256": "acfc0cc4c4ccb6f2a95032240ecfea8004947b9ada60995ae3ef7e8d1eb9e9de",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113080000_event_briefs/migration.sql",
+      "action": "write",
+      "sha256": "0989796ea6ce7e3f0e1e65c8bf44504fd14d130609d6042ae085929da5cabfcd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113090000_approved_search_location/migration.sql",
+      "action": "write",
+      "sha256": "50169f06984228629765f9c599650284806ea5c78c1c887f2dbd965b40e9cdf2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113100000_saved_items/migration.sql",
+      "action": "write",
+      "sha256": "6560874f37ea3a5844c6c62af23b6e9967d8f3a54f4d5e2f5582ab6217846edd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113110000_private_drafts/migration.sql",
+      "action": "write",
+      "sha256": "0b17b7743f38dd20e99736d6c9e8da76b5a7423a2ef10704db17a7f3dd5343a2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113120000_inquiries/migration.sql",
+      "action": "write",
+      "sha256": "63a33ecb159b3b27a3e42afe40ae8fe026462dba7c354534c4ed8268c8c25950",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120170000_sms_verification/migration.sql",
+      "action": "write",
+      "sha256": "6326a3b08ec54db4448041f0d8c45d9c999deafe6ea5141b5f7fc3aa894e4634",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261129010000_scrub_failed_auth_mail/migration.sql",
+      "action": "write",
+      "sha256": "ea579a1fe2c241a842baa68cdf66633c151e0f7ddd5bd92ce1197b215042259a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261129020000_event_brief_matching_radius/migration.sql",
+      "action": "write",
+      "sha256": "c04125105728f02f792152b0c32c3f643d6e2c0e37762799f3eabecc9452ba8a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261210111500_event_brief_details/migration.sql",
+      "action": "write",
+      "sha256": "4dbbb1b16da3306675aa62cc80925bb2a7ac6f177a6f232b95fa04497c8c301f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261213234000_email_delivery_message_ids/migration.sql",
+      "action": "write",
+      "sha256": "885ccb346f42f7bd234c527505fd9a656fa4163808e20c731007e0f101b83448",
       "previous_sha256": null
     },
     {
       "path": "backend/prisma/schema.prisma",
       "action": "write",
-      "sha256": "2953f7d1b09ceeb3e990523ab33a7b56dbd31edf576326b8fdd2013c8f22479a",
-      "previous_sha256": "30f73bbbcf071c75583d83a8355f14c4e21225c0671cc97fe7185ff17b30dce2",
+      "sha256": "f69cdbe592009aad852950666c8e134d17aedf0c135b854015bc12ccad98c535",
+      "previous_sha256": "e6ae36c0dc0a0fb30ad87f2b1b24fc5eb8a3693825738fd805cc9bd4765b23ed",
       "allowed_integrated_sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929"
     },
     {
-      "path": "backend/scripts/equipment-reference-coverage.ts",
+      "path": "backend/scripts/email-dkim.ts",
       "action": "write",
-      "sha256": "a7a94fd56a4ff17c5465f675a54eb27bcfbb6c4b58727c3d9aaa0e3c7540e2d4",
+      "sha256": "4d3168d66360d2e3cd6e8446a968d0ff24fd23b60bfa5a49fd5a4b651eaad6df",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/equipment-reference-bundle.ts",
+      "path": "backend/scripts/sms-provider-audit.ts",
       "action": "write",
-      "sha256": "393c13be6f89e1618b119fe13f57c4ac0bb9e29434502e655b76e12339dd92ea",
+      "sha256": "e011d2353914b9c557702f04a1296be9ef517b4941d86ec53ed7aaf75d4de8d9",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/deposit-policy.test.ts",
+      "path": "backend/scripts/smtp-smoke.ts",
       "action": "write",
-      "sha256": "41b354cbceb28e6c1051db322dbae094718d0625ce815e804654db93a43976ea",
+      "sha256": "0e3c87afbd49dad2f3a07a0d15d0d72054d79424c6bfe028db9c2fd6e9bfd08d",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/equipment-reference-coverage.test.ts",
+      "path": "backend/shared/auth-mail.ts",
       "action": "write",
-      "sha256": "af503741980237919da2acf23cc9a48eac61de25dd67cefe6730cb4e0eb9d34b",
+      "sha256": "32ff9d79e38da05589dd2e29f1233e232fe0328e45f9840bb6cef722f148b163",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/inspection-state.test.ts",
+      "path": "backend/shared/media-processing.ts",
       "action": "write",
-      "sha256": "92703b09dfac6d1ba420b7a1858948f4e12505a765f996ae2b10fef87140cc1a",
+      "sha256": "8730abc6477671d3ac4b6394bb24c6438e8970a6d2cd5f51ed51f23486a2adbb",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/inventory-state.test.ts",
+      "path": "backend/shared/media-store.ts",
       "action": "write",
-      "sha256": "6f764530be94f4f1cbd69598d7bd4de845b3b393cc161caed299c51f6ef8b2d5",
+      "sha256": "2e9aea2d9d792c12737b4539b94c637f4988e1bd81cb02ef0f31e1ef8f84ce4d",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/rentals.integration.ts",
+      "path": "backend/shared/sms-consent.ts",
       "action": "write",
-      "sha256": "ee3dcc824d27e71c9b37ef455057ee568b3da7e07a5a152668d1fca899d6b37a",
+      "sha256": "4515e8839be2681b6d35eff6394f863a737956299542dc1b0ba7c41c38a90cb7",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/Equipment-Reference-Bundle.md",
+      "path": "backend/shared/sms-verification.ts",
       "action": "write",
-      "sha256": "b51c1130755dbd9bfb1526d3c7bd411db4bcae861515e5d0c0681666964c94fe",
+      "sha256": "0634170aab07392db98f5258b30c57d5bf1d64a6d25f8be3a27fc1c9397036a5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/sms.ts",
+      "action": "write",
+      "sha256": "b2d999a19a5aaf0f3275b797cb6e62dc79d11fa077da8c777c80ced43e50e9f5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/auth-security.test.ts",
+      "action": "write",
+      "sha256": "0085fc5f36b2d2f66eafb7d7744da531cf47d715bc0451c3c203514b27662d3c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/auth.integration.ts",
+      "action": "write",
+      "sha256": "1c9ea755d6432250a5ab4ac24a33fd443386cf758c00e4809e7bc2205601f5cc",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/discovery-intent.test.ts",
+      "action": "write",
+      "sha256": "a78f01e275b77388f85e3ccf7f59931a08428cdee1530b271f62f0f1f1a122eb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/event-briefs.integration.ts",
+      "action": "write",
+      "sha256": "c1ba1c39efe7b9ed1eb8b3593841015d6fdbf26376bbbea2fbadd4fdcaeb467d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/media.integration.ts",
+      "action": "write",
+      "sha256": "8cea039e84874b10355c286d5b3aa1f80720a3fb8034ba4085df178a84697d44",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/media.test.ts",
+      "action": "write",
+      "sha256": "0eaf82bb9b4e516e62357cb358ed32d5864b60f93bde9458360320a3bf17af41",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/profiles.integration.ts",
+      "action": "write",
+      "sha256": "472f162eacfdcacf28d749cb424a0c2513c3ef0efe5e17ffd2af8690039e51b6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/sms-opt-out.integration.ts",
+      "action": "write",
+      "sha256": "643df47c665d21ebd56fbf9364cc27ffb245e87c82f1555a9080f857c5f9205f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/sms-verification.integration.ts",
+      "action": "write",
+      "sha256": "1e2ebb5605ceaa5ca07eec63003e918ba606b0ad0cf8be78c8a47a1deb2b458c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/smtp-dkim.test.ts",
+      "action": "write",
+      "sha256": "f2d5d36ad1bf75e41322deda20d82a3ae5edb9abab882cc1f5c3a1ed03d91c1b",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/ADR-002-accounts.md",
+      "action": "write",
+      "sha256": "12d23ab6aea781b8bb97065c9efcdf18ef066d51b80ec345f7f21606acc751f5",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/ADR-003-profiles.md",
+      "action": "write",
+      "sha256": "aaa3c26ccea98af868151493cb2ba768210d16f1040efb7b675f2afcbf051b19",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/ADR-004-media.md",
+      "action": "write",
+      "sha256": "3d6246f2e650e4b0dbf97f43425e7a9b825104b942922fe6c1552719f74e3160",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/SMS-Contact-Verification.md",
+      "action": "write",
+      "sha256": "acb7f97fd4b93a616bfcc0cca0ff59e985385915021aa4811861da6507485037",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/auth-validation.json",
+      "action": "write",
+      "sha256": "53276087328dd74b56eb392d0fb1b54cb24c02420b9ccd4d459718678140b849",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/media-validation.json",
+      "action": "write",
+      "sha256": "7187b19fad69e0902938ee83c898645c0b09b8dc8284bf871e188bdc6ac86c0d",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/profiles-validation.json",
+      "action": "write",
+      "sha256": "31db13e1a8cc5a21403fb8379d004f67ae86466956416635c06d7275704b57e9",
       "previous_sha256": null
     }
   ],
-  "dedicated_file_count": 26,
+  "dedicated_file_count": 61,
   "shared_snapshot_file_count": 2,
-  "placeholder_deletions": 1,
+  "placeholder_deletions": 6,
   "source_snapshot_sha256": "d4607d39f0a91b247650107447b03cf40824ed96bf7b9f1dd35e2afba569244e",
   "manifest_version": 2
 }
