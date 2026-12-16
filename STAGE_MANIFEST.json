@@ -1,371 +1,189 @@
 {
-  "stage": 0,
-  "stage_name": "00_Base_Project_Scaffolding",
-  "role": "Base / initial first commit",
-  "suggested_branch": "main",
+  "stage": 3,
+  "stage_name": "03_Member3_Disanayaka_Renter_Equipment",
+  "role": "Disanayaka — Renter & Equipment",
+  "suggested_branch": "feature-renter",
   "operations": [
-    {
-      "path": ".dockerignore",
-      "action": "write",
-      "sha256": "77a1532d05a052c22cd77cafc6297deec84bfeabda186f9c97f2dca5ecd95e4e",
-      "previous_sha256": null
-    },
-    {
-      "path": ".github/workflows/backend.yml",
-      "action": "write",
-      "sha256": "7c15e38f10c1731f73694c0f96e8540f8e36c30d149449a4a4fc5c14a0d1ebcd",
-      "previous_sha256": null
-    },
-    {
-      "path": ".gitignore",
-      "action": "write",
-      "sha256": "34e97b2f19461f3784f7bd0f54079ec70b74fcfb81f59c570b0a77d737495cf8",
-      "previous_sha256": null
-    },
-    {
-      "path": "AGENTS.md",
-      "action": "write",
-      "sha256": "6eabebe82d0f90258f9cd68338a7a4b98da8811129af4e1af4747a7c653e6ada",
-      "previous_sha256": null
-    },
-    {
-      "path": "README.md",
-      "action": "write",
-      "sha256": "45c44c7752a39571c6a4c61a1d6b0a62fc1a4d14d327490daae57bbff0866273",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "d46316928468bc446852257b0a9590d5b7edae748074526615930c6112a422e9"
-    },
-    {
-      "path": "backend/.env.example",
-      "action": "write",
-      "sha256": "b4e3d923183a4a4149403c85e0a007e8868a4ecd8e99dd6f4a07bd9b9623313e",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/.node-version",
-      "action": "write",
-      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/Dockerfile",
-      "action": "write",
-      "sha256": "e5c376a099a2ae9ed77134b2e6ea7297817a598ba0319896d9236bee7ffb6265",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/ai/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/ai/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
     {
       "path": "backend/api/src/app.ts",
       "action": "write",
-      "sha256": "a18ca07b79a0e15d390d09a9cad1c29d3dd1328eae454c8eb0de784f6f5ba003",
-      "previous_sha256": null,
+      "sha256": "44bf87d4a9fb50f6791260d6855483534ad2fe4c3a4ebe3205e7a4d2d1fcd40b",
+      "previous_sha256": "e949b61f391d8826bebf0c930aeec5c12769efacebb4af000cfbb3c25c3ea4f7",
       "allowed_integrated_sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c"
     },
     {
-      "path": "backend/api/src/auth/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/availability/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
       "path": "backend/api/src/bookings/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/bookings/damage-claims.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "f9fe0392e56c651c5ba1747ab9e410180204f154ba015e954891ab187b160258",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/.gitkeep",
+      "path": "backend/api/src/bookings/inspection-state.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "70b1c504137179efb4cadb02d086be3e6d060998be1c6cce2fc125a40dc70f92",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/events/.gitkeep",
+      "path": "backend/api/src/bookings/inspections.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "c638af439d2e680c2a1b0e5601be8ebd0bafa0d92681024d52348ac5c105456b",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/main.ts",
+      "path": "backend/api/src/catalog/deposit-policy.ts",
       "action": "write",
-      "sha256": "b3a40bdc8018ace3813f6e4efe527f6a15619ef4dfb8e7cc89bc3127079b0a8f",
+      "sha256": "389c3a874ed1335eea38c57b5a0f3259105e7ca635d6dfbbe383a5e5347e71ec",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/media/.gitkeep",
+      "path": "backend/api/src/catalog/equipment-specs.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "4e6591a738c55dad579ed161fd63798d186bfc2c992e614204e80b184b6ddd75",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/operations/.gitkeep",
+      "path": "backend/api/src/catalog/inventory-state.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "82550d04f8378be2174e11382a16d72b50bd4d993b9f3a759a6293c16fa24c9c",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/payments/.gitkeep",
+      "path": "backend/api/src/catalog/inventory.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "127f15837a64ce5373ee51d7dcfd76bb3f65500d20d537b4bac9242cb2829cfa",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/profiles/.gitkeep",
+      "path": "backend/api/src/catalog/rental-gallery.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "5e4232d7599f274449fe905532b45231fae7a68f0812df8f41232f520e188a8f",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/support/.gitkeep",
+      "path": "backend/api/src/catalog/rentals.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "39482b52c998017ede20b8faf8e9b93d5700b435d67a1bd432719c55e137c3a1",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/verification/.gitkeep",
+      "path": "backend/prisma/migrations/20261113020000_equipment_listings/migration.sql",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "5d6522856e305d445b9420bce45c4517ac04021e0a7027a6766942de8fd91c0e",
       "previous_sha256": null
     },
     {
-      "path": "backend/package-lock.json",
+      "path": "backend/prisma/migrations/20261113030000_rental_options/migration.sql",
       "action": "write",
-      "sha256": "a0433c24d1593d644766a3875f88962b7d9ffacd52d1640ebc97ca2bf450b1cd",
+      "sha256": "9893c6db58429ffa9437e1ac8b9ba52b2952bda016813b23eaa177519fff75f4",
       "previous_sha256": null
     },
     {
-      "path": "backend/package.json",
+      "path": "backend/prisma/migrations/20261113040000_rental_deposit_policy/migration.sql",
       "action": "write",
-      "sha256": "44555779af1a3a41b280e767bda7362eacb4f604af0ebfad51cbd7993a39d46f",
+      "sha256": "1a304776a4f8bb70a1afa4848fb0c71ef19e66ea51f3d77c32017cf793564ae5",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma.config.ts",
+      "path": "backend/prisma/migrations/20261113050000_serial_inventory/migration.sql",
       "action": "write",
-      "sha256": "f33a7b4fdb905fd54fcd6ade54e278f4a849dde770b5541a5796364be7269558",
+      "sha256": "2a39dc6dec2ce2737702cc26dfe33a77b05df1769490b247cb248892b87bf10a",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261101000000_foundation/migration.sql",
+      "path": "backend/prisma/migrations/20261113060000_rental_gallery/migration.sql",
       "action": "write",
-      "sha256": "33cf87c4757f80a73fd0d777b0f5fbb5afb2750e5c8d6fe5cdcfb8c4844c2590",
+      "sha256": "c941b480dc3a30c4797fa91887b31bbdf4cfdbd073b4c72e855a8ff4b9de1e6e",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/migration_lock.toml",
+      "path": "backend/prisma/migrations/20261114001500_equipment_inspections/migration.sql",
       "action": "write",
-      "sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+      "sha256": "4a34fc78cb13b103ba4006c65b192a26e4637ae0ce648172c53b01d15e27dce9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114003000_deposit_claims/migration.sql",
+      "action": "write",
+      "sha256": "2d35715ea88144cf5ab344acad7d599e261dc68d673b6738e1dbda1d7f298d47",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261115150000_sourced_equipment_specs/migration.sql",
+      "action": "write",
+      "sha256": "d30bcca6318f0d2f2041f2b59c30510697d3a6dd7053e870a72c13624cd282ff",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261210090000_event_brief_rental_matches/migration.sql",
+      "action": "write",
+      "sha256": "8e0cda97c41417f5c34917bce092967bc411f99902b892a268c57c655357b2bd",
       "previous_sha256": null
     },
     {
       "path": "backend/prisma/schema.prisma",
       "action": "write",
-      "sha256": "e6ae36c0dc0a0fb30ad87f2b1b24fc5eb8a3693825738fd805cc9bd4765b23ed",
-      "previous_sha256": null,
+      "sha256": "2953f7d1b09ceeb3e990523ab33a7b56dbd31edf576326b8fdd2013c8f22479a",
+      "previous_sha256": "30f73bbbcf071c75583d83a8355f14c4e21225c0671cc97fe7185ff17b30dce2",
       "allowed_integrated_sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929"
     },
     {
-      "path": "backend/scripts/check-integration.sh",
+      "path": "backend/scripts/equipment-reference-coverage.ts",
       "action": "write",
-      "sha256": "dd9f68af84c89a76b8c592751eae559285af5ee061b6f51b90c815427a282112",
+      "sha256": "a7a94fd56a4ff17c5465f675a54eb27bcfbb6c4b58727c3d9aaa0e3c7540e2d4",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-postgres-restore.sh",
+      "path": "backend/shared/equipment-reference-bundle.ts",
       "action": "write",
-      "sha256": "fe6bdcd6faa606af92b4cb1ef42f522d2d7a1edb7ba4adb3f62f859946f6c080",
+      "sha256": "393c13be6f89e1618b119fe13f57c4ac0bb9e29434502e655b76e12339dd92ea",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-preview-postgres-restore.sh",
+      "path": "backend/tests/deposit-policy.test.ts",
       "action": "write",
-      "sha256": "0140e5e736f1b4e813b38ee7c887c551a76045618648550db87eb5aea127f898",
+      "sha256": "41b354cbceb28e6c1051db322dbae094718d0625ce815e804654db93a43976ea",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/generate-migration-version.mjs",
+      "path": "backend/tests/equipment-reference-coverage.test.ts",
       "action": "write",
-      "sha256": "24b265aa5141b7ff695bfe26e1216d920814a4cf3d41506b872fd7298e4be02e",
+      "sha256": "af503741980237919da2acf23cc9a48eac61de25dd67cefe6730cb4e0eb9d34b",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/ping.ts",
+      "path": "backend/tests/inspection-state.test.ts",
       "action": "write",
-      "sha256": "5bf7a116a165c0e0302e11f99210f21e02f95261bf17c5a7450b57610b7812a1",
+      "sha256": "92703b09dfac6d1ba420b7a1858948f4e12505a765f996ae2b10fef87140cc1a",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/setup-env.mjs",
+      "path": "backend/tests/inventory-state.test.ts",
       "action": "write",
-      "sha256": "f725bfd720a7ba8222f16e4346c466ff2344c3b7542cf74ca2d267f68178f63f",
+      "sha256": "6f764530be94f4f1cbd69598d7bd4de845b3b393cc161caed299c51f6ef8b2d5",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/config.ts",
+      "path": "backend/tests/rentals.integration.ts",
       "action": "write",
-      "sha256": "d395f1cc899ef1d24e70dc79f49f548462f685de87cf14db13fd0d7d4ab27019",
+      "sha256": "ee3dcc824d27e71c9b37ef455057ee568b3da7e07a5a152668d1fca899d6b37a",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/database-clock.ts",
+      "path": "docs/backend/Equipment-Reference-Bundle.md",
       "action": "write",
-      "sha256": "643bae60fea124c5d900764b591a112050e7d517224c8cc3ad13e81c922139e2",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/shared/log.ts",
-      "action": "write",
-      "sha256": "868381e0b137d02779a7e8fd34c9beaefd6f1ec729249fbce21ff421547212ec",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/shared/outbox.ts",
-      "action": "write",
-      "sha256": "f8bc90bd36b44cf7abf703a705d6b655c68316f52d6216f81e3738b5c9f29b8c",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/shared/resources.ts",
-      "action": "write",
-      "sha256": "4288f992aaf558c05544a0c9f00459b1226538dcb3906cb9e0f2b9f77402a823",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/tests/browser-headers.integration.ts",
-      "action": "write",
-      "sha256": "83ee13a9b6c8514b53ba9a3d1bd471268f74f7202a9c7c8cfd6d08bf957b6ef5",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/tests/config.test.ts",
-      "action": "write",
-      "sha256": "dfead922664ee9a075a7c4b81e257b14e0013dbd01d669885caffdabf06a2d4b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/tests/outbox.integration.ts",
-      "action": "write",
-      "sha256": "703baba1c3de3ebca27c8ad67c0a13b0a91ee61b496f01ccc38d9d56fce86108",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/tests/setup-env.test.ts",
-      "action": "write",
-      "sha256": "131697eaabd395aa94a27ecdb87dd8b3441d0ccb11197b61b3a17003eb502137",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/tsconfig.json",
-      "action": "write",
-      "sha256": "c1f75b52d4f3b0142915de76f5dc5475e2902a485682e1fff150ccee9a503373",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/worker/src/main.ts",
-      "action": "write",
-      "sha256": "3038815e3cbcb74084de734577dcbc8d67a5dd84533bedc5cbc5401563f9b96f",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "340a2e02750e8b6dfb6917da77acd35b5cbc05314f740a0a80985cc7a5c88da5"
-    },
-    {
-      "path": "contracts/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "docs/backend/ADR-001-foundation.md",
-      "action": "write",
-      "sha256": "403aab2f5cac70ba0d1ca35deb729c9982b01450692f643e12fbb36f4c8e31fd",
-      "previous_sha256": null
-    },
-    {
-      "path": "docs/backend/HOSTING.md",
-      "action": "write",
-      "sha256": "bfcc2966d893381ccee10d218bd46b4a67e3dd7a3dcebe9a52c2e1f9752ea4bd",
-      "previous_sha256": null
-    },
-    {
-      "path": "docs/backend/baseline.json",
-      "action": "write",
-      "sha256": "27842ad25be99c404eb616b82d2e33a6d8a0c8da6719ce470d205dad368a40eb",
-      "previous_sha256": null
-    },
-    {
-      "path": "docs/backend/foundation-validation.json",
-      "action": "write",
-      "sha256": "f298f6b0f4375c07cb9f8d791134245f8a63fb58b94c77204819c50773aa12ef",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/.env.example",
-      "action": "write",
-      "sha256": "ad1a3b42f5bfe6d5c0f646df10c7ee68c68e2a5bdefa7d013073a1b7e4034a7a",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/Caddyfile.stagelink",
-      "action": "write",
-      "sha256": "63287b72e48bd25a36be127d9dbc3e3d44efa4ffc2d5e481d70b4ab0e5b40d33",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.backend.yml",
-      "action": "write",
-      "sha256": "ddfffef1d32a810f562d9b9fa7ce9b866bb8e114bcc65c2983e015e12095db5f",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.hosted.yml",
-      "action": "write",
-      "sha256": "6547f91ac5f9c043c4c0f8aa1dc084108b97d58ecfa5b99d322dc5eb09d78e3b",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.preview-funnel.yml",
-      "action": "write",
-      "sha256": "0bf81f1bda44c315cd12b5c84b8e6e04ad647cd866dad9e79db89765d849b24f",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.smtp-relay.yml",
-      "action": "write",
-      "sha256": "c60eb4dd69efdb5a7e7ba0472c82bc19e686478fbdf64f716d751f0946d194b0",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.test.yml",
-      "action": "write",
-      "sha256": "48f1ce62e473e6c8ec9f4543d187d3b3c3ab0702d4d1739f1a23d45ea7265605",
-      "previous_sha256": null
-    },
-    {
-      "path": "packages/contracts/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "b51c1130755dbd9bfb1526d3c7bd411db4bcae861515e5d0c0681666964c94fe",
       "previous_sha256": null
     }
   ],
-  "dedicated_file_count": 40,
-  "shared_snapshot_file_count": 3,
-  "placeholder_deletions": 0,
+  "dedicated_file_count": 26,
+  "shared_snapshot_file_count": 2,
+  "placeholder_deletions": 1,
   "source_snapshot_sha256": "d4607d39f0a91b247650107447b03cf40824ed96bf7b9f1dd35e2afba569244e",
   "manifest_version": 2
 }
