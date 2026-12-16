@@ -1,371 +1,429 @@
 {
-  "stage": 0,
-  "stage_name": "00_Base_Project_Scaffolding",
-  "role": "Base / initial first commit",
-  "suggested_branch": "main",
+  "stage": 1,
+  "stage_name": "01_Member1_Kodikara_Visitor_Customer",
+  "role": "Kodikara — Visitor & Customer",
+  "suggested_branch": "feature-visitor",
   "operations": [
-    {
-      "path": ".dockerignore",
-      "action": "write",
-      "sha256": "77a1532d05a052c22cd77cafc6297deec84bfeabda186f9c97f2dca5ecd95e4e",
-      "previous_sha256": null
-    },
-    {
-      "path": ".github/workflows/backend.yml",
-      "action": "write",
-      "sha256": "7c15e38f10c1731f73694c0f96e8540f8e36c30d149449a4a4fc5c14a0d1ebcd",
-      "previous_sha256": null
-    },
-    {
-      "path": ".gitignore",
-      "action": "write",
-      "sha256": "34e97b2f19461f3784f7bd0f54079ec70b74fcfb81f59c570b0a77d737495cf8",
-      "previous_sha256": null
-    },
-    {
-      "path": "AGENTS.md",
-      "action": "write",
-      "sha256": "6eabebe82d0f90258f9cd68338a7a4b98da8811129af4e1af4747a7c653e6ada",
-      "previous_sha256": null
-    },
-    {
-      "path": "README.md",
-      "action": "write",
-      "sha256": "45c44c7752a39571c6a4c61a1d6b0a62fc1a4d14d327490daae57bbff0866273",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "d46316928468bc446852257b0a9590d5b7edae748074526615930c6112a422e9"
-    },
-    {
-      "path": "backend/.env.example",
-      "action": "write",
-      "sha256": "b4e3d923183a4a4149403c85e0a007e8868a4ecd8e99dd6f4a07bd9b9623313e",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/.node-version",
-      "action": "write",
-      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/Dockerfile",
-      "action": "write",
-      "sha256": "e5c376a099a2ae9ed77134b2e6ea7297817a598ba0319896d9236bee7ffb6265",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/ai/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/ai/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
     {
       "path": "backend/api/src/app.ts",
       "action": "write",
-      "sha256": "a18ca07b79a0e15d390d09a9cad1c29d3dd1328eae454c8eb0de784f6f5ba003",
-      "previous_sha256": null,
+      "sha256": "965cc62382c5481688cb40db9b1e816e03db0244c328649fa8fe84836eb01334",
+      "previous_sha256": "a18ca07b79a0e15d390d09a9cad1c29d3dd1328eae454c8eb0de784f6f5ba003",
       "allowed_integrated_sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c"
     },
     {
       "path": "backend/api/src/auth/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/auth/controller.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "8570066611626b29dabed5b1b606df964e7183981956a699a8f0cd6b7d501841",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/availability/.gitkeep",
+      "path": "backend/api/src/auth/errors.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "ee9a716698e9c2f18834d48e8033e3771b091d1a54d74059bacee2fdaaac4ca9",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/bookings/.gitkeep",
+      "path": "backend/api/src/auth/rate-limit.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "b9328690a4809b689cbd3b75cbc0ec6e1442b66fdf9d85d53b2b164f2147a3f3",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/auth/schemas.ts",
+      "action": "write",
+      "sha256": "6954c2a09b0e930c8382fa9af9c43c058d84cdca28790f4a3bd62c6be4fc78c6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/auth/security.ts",
+      "action": "write",
+      "sha256": "3a14442c43ff1b8753800562d65557a3e79b3c29cea584a62aeba912097ec2fd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/auth/service.ts",
+      "action": "write",
+      "sha256": "9cbbb4bdaf3b024aa3cef4082369c9954fc0902177694e36bd3be631435c186c",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/catalog/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/catalog/discovery-intent.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "1781d019b6a33c61594b6ca422155de9c17a01a09e13ea053da70b45918fd0f0",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/catalog/public-feed.ts",
+      "action": "write",
+      "sha256": "9f759dde959a89ac33f27611a0f2b3f204e39510508da052ce30ca2a1542ba30",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/catalog/saved-items.ts",
+      "action": "write",
+      "sha256": "baf1bfb1dc5fc10cab871aee4e33e167a150f3bb206dc5d039133e6c78900de3",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/catalog/search.ts",
+      "action": "write",
+      "sha256": "1f20f771fe05d89a1346bc7407d78292ab54b1248164b5fefca2829bafbf5825",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/events/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/events/brief-details.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "dc7f451015d531a71dafcad89aee9d4c02c75c3c6f2a80c35411f5b399fdc881",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/main.ts",
+      "path": "backend/api/src/events/brief-location.ts",
       "action": "write",
-      "sha256": "b3a40bdc8018ace3813f6e4efe527f6a15619ef4dfb8e7cc89bc3127079b0a8f",
+      "sha256": "4307f177967e84503fecaf5078a7a14928fc22b3a140310c8a8e65fd6a82f878",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/events/briefs.ts",
+      "action": "write",
+      "sha256": "90429a2b7717788f6bcd2790abb5abf58fb49dab7795d6db529c20513b69d867",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/events/drafts.ts",
+      "action": "write",
+      "sha256": "e29a44b863f591f8cdf49212fdf560488a250e73bc530a5339141509e366f433",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/events/inquiries.ts",
+      "action": "write",
+      "sha256": "def4234b5778bc5f3583440b41ba445c18809fa208eb37babc7acc0f48534cd3",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/media/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/media/controller.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "857d13b9569f50fc51760d2291ca40e31bf2204f1b8a2d9c85713141e6f932c4",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/media/schemas.ts",
+      "action": "write",
+      "sha256": "95a03b43558e79ede613d9804d6e77f9fae96145be1ca4cfdef3cac0665750a0",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/media/service.ts",
+      "action": "write",
+      "sha256": "fd17d3f28b8cc00c2f32a65360cab6ac899b29b1920d05e94aa4e4069b1a6c6f",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/operations/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
     },
     {
-      "path": "backend/api/src/payments/.gitkeep",
+      "path": "backend/api/src/operations/sms-contacts.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "bfc84ad9ed0f50e0f4069227b36a13f415ae82d800022f575ed51759e7fee881",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/profiles/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/profiles/controller.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "c9da5555cec2dc87862d738d113ebc3f813181a85d7e83fc42bf9521c89a53fe",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/support/.gitkeep",
+      "path": "backend/api/src/profiles/schemas.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "cb5df4d104ed903f60f178ab5d2bfaab2ae2ceeff40c6ee83c719f0033b561d9",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/verification/.gitkeep",
+      "path": "backend/api/src/profiles/service.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "71542f1dd9f5b7c59a1bfbeb31680d1a5852d033b1eca2ed15999ea8353ce43a",
       "previous_sha256": null
     },
     {
-      "path": "backend/package-lock.json",
+      "path": "backend/prisma/migrations/20261102000000_auth/migration.sql",
       "action": "write",
-      "sha256": "a0433c24d1593d644766a3875f88962b7d9ffacd52d1640ebc97ca2bf450b1cd",
+      "sha256": "c914331bbaae96753dda71c80b84466bd7c6e2d30ec9d29351760f3c915948ea",
       "previous_sha256": null
     },
     {
-      "path": "backend/package.json",
+      "path": "backend/prisma/migrations/20261102010000_profiles/migration.sql",
       "action": "write",
-      "sha256": "44555779af1a3a41b280e767bda7362eacb4f604af0ebfad51cbd7993a39d46f",
+      "sha256": "b02c41c699839761a3ceeedc4b8cbde6d52778f569a7e4268ca365f4aae7650a",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma.config.ts",
+      "path": "backend/prisma/migrations/20261103010000_media/migration.sql",
       "action": "write",
-      "sha256": "f33a7b4fdb905fd54fcd6ade54e278f4a849dde770b5541a5796364be7269558",
+      "sha256": "acfc0cc4c4ccb6f2a95032240ecfea8004947b9ada60995ae3ef7e8d1eb9e9de",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261101000000_foundation/migration.sql",
+      "path": "backend/prisma/migrations/20261113080000_event_briefs/migration.sql",
       "action": "write",
-      "sha256": "33cf87c4757f80a73fd0d777b0f5fbb5afb2750e5c8d6fe5cdcfb8c4844c2590",
+      "sha256": "0989796ea6ce7e3f0e1e65c8bf44504fd14d130609d6042ae085929da5cabfcd",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/migration_lock.toml",
+      "path": "backend/prisma/migrations/20261113090000_approved_search_location/migration.sql",
       "action": "write",
-      "sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+      "sha256": "50169f06984228629765f9c599650284806ea5c78c1c887f2dbd965b40e9cdf2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113100000_saved_items/migration.sql",
+      "action": "write",
+      "sha256": "6560874f37ea3a5844c6c62af23b6e9967d8f3a54f4d5e2f5582ab6217846edd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113110000_private_drafts/migration.sql",
+      "action": "write",
+      "sha256": "0b17b7743f38dd20e99736d6c9e8da76b5a7423a2ef10704db17a7f3dd5343a2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113120000_inquiries/migration.sql",
+      "action": "write",
+      "sha256": "63a33ecb159b3b27a3e42afe40ae8fe026462dba7c354534c4ed8268c8c25950",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120170000_sms_verification/migration.sql",
+      "action": "write",
+      "sha256": "6326a3b08ec54db4448041f0d8c45d9c999deafe6ea5141b5f7fc3aa894e4634",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261129010000_scrub_failed_auth_mail/migration.sql",
+      "action": "write",
+      "sha256": "ea579a1fe2c241a842baa68cdf66633c151e0f7ddd5bd92ce1197b215042259a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261129020000_event_brief_matching_radius/migration.sql",
+      "action": "write",
+      "sha256": "c04125105728f02f792152b0c32c3f643d6e2c0e37762799f3eabecc9452ba8a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261210111500_event_brief_details/migration.sql",
+      "action": "write",
+      "sha256": "4dbbb1b16da3306675aa62cc80925bb2a7ac6f177a6f232b95fa04497c8c301f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261213234000_email_delivery_message_ids/migration.sql",
+      "action": "write",
+      "sha256": "885ccb346f42f7bd234c527505fd9a656fa4163808e20c731007e0f101b83448",
       "previous_sha256": null
     },
     {
       "path": "backend/prisma/schema.prisma",
       "action": "write",
-      "sha256": "e6ae36c0dc0a0fb30ad87f2b1b24fc5eb8a3693825738fd805cc9bd4765b23ed",
-      "previous_sha256": null,
+      "sha256": "f69cdbe592009aad852950666c8e134d17aedf0c135b854015bc12ccad98c535",
+      "previous_sha256": "e6ae36c0dc0a0fb30ad87f2b1b24fc5eb8a3693825738fd805cc9bd4765b23ed",
       "allowed_integrated_sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929"
     },
     {
-      "path": "backend/scripts/check-integration.sh",
+      "path": "backend/scripts/email-dkim.ts",
       "action": "write",
-      "sha256": "dd9f68af84c89a76b8c592751eae559285af5ee061b6f51b90c815427a282112",
+      "sha256": "4d3168d66360d2e3cd6e8446a968d0ff24fd23b60bfa5a49fd5a4b651eaad6df",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-postgres-restore.sh",
+      "path": "backend/scripts/sms-provider-audit.ts",
       "action": "write",
-      "sha256": "fe6bdcd6faa606af92b4cb1ef42f522d2d7a1edb7ba4adb3f62f859946f6c080",
+      "sha256": "e011d2353914b9c557702f04a1296be9ef517b4941d86ec53ed7aaf75d4de8d9",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-preview-postgres-restore.sh",
+      "path": "backend/scripts/smtp-smoke.ts",
       "action": "write",
-      "sha256": "0140e5e736f1b4e813b38ee7c887c551a76045618648550db87eb5aea127f898",
+      "sha256": "0e3c87afbd49dad2f3a07a0d15d0d72054d79424c6bfe028db9c2fd6e9bfd08d",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/generate-migration-version.mjs",
+      "path": "backend/shared/auth-mail.ts",
       "action": "write",
-      "sha256": "24b265aa5141b7ff695bfe26e1216d920814a4cf3d41506b872fd7298e4be02e",
+      "sha256": "32ff9d79e38da05589dd2e29f1233e232fe0328e45f9840bb6cef722f148b163",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/ping.ts",
+      "path": "backend/shared/media-processing.ts",
       "action": "write",
-      "sha256": "5bf7a116a165c0e0302e11f99210f21e02f95261bf17c5a7450b57610b7812a1",
+      "sha256": "8730abc6477671d3ac4b6394bb24c6438e8970a6d2cd5f51ed51f23486a2adbb",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/setup-env.mjs",
+      "path": "backend/shared/media-store.ts",
       "action": "write",
-      "sha256": "f725bfd720a7ba8222f16e4346c466ff2344c3b7542cf74ca2d267f68178f63f",
+      "sha256": "2e9aea2d9d792c12737b4539b94c637f4988e1bd81cb02ef0f31e1ef8f84ce4d",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/config.ts",
+      "path": "backend/shared/sms-consent.ts",
       "action": "write",
-      "sha256": "d395f1cc899ef1d24e70dc79f49f548462f685de87cf14db13fd0d7d4ab27019",
+      "sha256": "4515e8839be2681b6d35eff6394f863a737956299542dc1b0ba7c41c38a90cb7",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/database-clock.ts",
+      "path": "backend/shared/sms-verification.ts",
       "action": "write",
-      "sha256": "643bae60fea124c5d900764b591a112050e7d517224c8cc3ad13e81c922139e2",
+      "sha256": "0634170aab07392db98f5258b30c57d5bf1d64a6d25f8be3a27fc1c9397036a5",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/log.ts",
+      "path": "backend/shared/sms.ts",
       "action": "write",
-      "sha256": "868381e0b137d02779a7e8fd34c9beaefd6f1ec729249fbce21ff421547212ec",
+      "sha256": "b2d999a19a5aaf0f3275b797cb6e62dc79d11fa077da8c777c80ced43e50e9f5",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/outbox.ts",
+      "path": "backend/tests/auth-security.test.ts",
       "action": "write",
-      "sha256": "f8bc90bd36b44cf7abf703a705d6b655c68316f52d6216f81e3738b5c9f29b8c",
+      "sha256": "0085fc5f36b2d2f66eafb7d7744da531cf47d715bc0451c3c203514b27662d3c",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/resources.ts",
+      "path": "backend/tests/auth.integration.ts",
       "action": "write",
-      "sha256": "4288f992aaf558c05544a0c9f00459b1226538dcb3906cb9e0f2b9f77402a823",
+      "sha256": "1c9ea755d6432250a5ab4ac24a33fd443386cf758c00e4809e7bc2205601f5cc",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/browser-headers.integration.ts",
+      "path": "backend/tests/discovery-intent.test.ts",
       "action": "write",
-      "sha256": "83ee13a9b6c8514b53ba9a3d1bd471268f74f7202a9c7c8cfd6d08bf957b6ef5",
+      "sha256": "a78f01e275b77388f85e3ccf7f59931a08428cdee1530b271f62f0f1f1a122eb",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/config.test.ts",
+      "path": "backend/tests/event-briefs.integration.ts",
       "action": "write",
-      "sha256": "dfead922664ee9a075a7c4b81e257b14e0013dbd01d669885caffdabf06a2d4b",
+      "sha256": "c1ba1c39efe7b9ed1eb8b3593841015d6fdbf26376bbbea2fbadd4fdcaeb467d",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/outbox.integration.ts",
+      "path": "backend/tests/media.integration.ts",
       "action": "write",
-      "sha256": "703baba1c3de3ebca27c8ad67c0a13b0a91ee61b496f01ccc38d9d56fce86108",
+      "sha256": "8cea039e84874b10355c286d5b3aa1f80720a3fb8034ba4085df178a84697d44",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/setup-env.test.ts",
+      "path": "backend/tests/media.test.ts",
       "action": "write",
-      "sha256": "131697eaabd395aa94a27ecdb87dd8b3441d0ccb11197b61b3a17003eb502137",
+      "sha256": "0eaf82bb9b4e516e62357cb358ed32d5864b60f93bde9458360320a3bf17af41",
       "previous_sha256": null
     },
     {
-      "path": "backend/tsconfig.json",
+      "path": "backend/tests/profiles.integration.ts",
       "action": "write",
-      "sha256": "c1f75b52d4f3b0142915de76f5dc5475e2902a485682e1fff150ccee9a503373",
+      "sha256": "472f162eacfdcacf28d749cb424a0c2513c3ef0efe5e17ffd2af8690039e51b6",
       "previous_sha256": null
     },
     {
-      "path": "backend/worker/src/main.ts",
+      "path": "backend/tests/sms-opt-out.integration.ts",
       "action": "write",
-      "sha256": "3038815e3cbcb74084de734577dcbc8d67a5dd84533bedc5cbc5401563f9b96f",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "340a2e02750e8b6dfb6917da77acd35b5cbc05314f740a0a80985cc7a5c88da5"
-    },
-    {
-      "path": "contracts/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "643df47c665d21ebd56fbf9364cc27ffb245e87c82f1555a9080f857c5f9205f",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/ADR-001-foundation.md",
+      "path": "backend/tests/sms-verification.integration.ts",
       "action": "write",
-      "sha256": "403aab2f5cac70ba0d1ca35deb729c9982b01450692f643e12fbb36f4c8e31fd",
+      "sha256": "1e2ebb5605ceaa5ca07eec63003e918ba606b0ad0cf8be78c8a47a1deb2b458c",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/HOSTING.md",
+      "path": "backend/tests/smtp-dkim.test.ts",
       "action": "write",
-      "sha256": "bfcc2966d893381ccee10d218bd46b4a67e3dd7a3dcebe9a52c2e1f9752ea4bd",
+      "sha256": "f2d5d36ad1bf75e41322deda20d82a3ae5edb9abab882cc1f5c3a1ed03d91c1b",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/baseline.json",
+      "path": "docs/backend/ADR-002-accounts.md",
       "action": "write",
-      "sha256": "27842ad25be99c404eb616b82d2e33a6d8a0c8da6719ce470d205dad368a40eb",
+      "sha256": "12d23ab6aea781b8bb97065c9efcdf18ef066d51b80ec345f7f21606acc751f5",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/foundation-validation.json",
+      "path": "docs/backend/ADR-003-profiles.md",
       "action": "write",
-      "sha256": "f298f6b0f4375c07cb9f8d791134245f8a63fb58b94c77204819c50773aa12ef",
+      "sha256": "aaa3c26ccea98af868151493cb2ba768210d16f1040efb7b675f2afcbf051b19",
       "previous_sha256": null
     },
     {
-      "path": "infra/.env.example",
+      "path": "docs/backend/ADR-004-media.md",
       "action": "write",
-      "sha256": "ad1a3b42f5bfe6d5c0f646df10c7ee68c68e2a5bdefa7d013073a1b7e4034a7a",
+      "sha256": "3d6246f2e650e4b0dbf97f43425e7a9b825104b942922fe6c1552719f74e3160",
       "previous_sha256": null
     },
     {
-      "path": "infra/Caddyfile.stagelink",
+      "path": "docs/backend/SMS-Contact-Verification.md",
       "action": "write",
-      "sha256": "63287b72e48bd25a36be127d9dbc3e3d44efa4ffc2d5e481d70b4ab0e5b40d33",
+      "sha256": "acb7f97fd4b93a616bfcc0cca0ff59e985385915021aa4811861da6507485037",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.backend.yml",
+      "path": "docs/backend/auth-validation.json",
       "action": "write",
-      "sha256": "ddfffef1d32a810f562d9b9fa7ce9b866bb8e114bcc65c2983e015e12095db5f",
+      "sha256": "53276087328dd74b56eb392d0fb1b54cb24c02420b9ccd4d459718678140b849",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.hosted.yml",
+      "path": "docs/backend/media-validation.json",
       "action": "write",
-      "sha256": "6547f91ac5f9c043c4c0f8aa1dc084108b97d58ecfa5b99d322dc5eb09d78e3b",
+      "sha256": "7187b19fad69e0902938ee83c898645c0b09b8dc8284bf871e188bdc6ac86c0d",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.preview-funnel.yml",
+      "path": "docs/backend/profiles-validation.json",
       "action": "write",
-      "sha256": "0bf81f1bda44c315cd12b5c84b8e6e04ad647cd866dad9e79db89765d849b24f",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.smtp-relay.yml",
-      "action": "write",
-      "sha256": "c60eb4dd69efdb5a7e7ba0472c82bc19e686478fbdf64f716d751f0946d194b0",
-      "previous_sha256": null
-    },
-    {
-      "path": "infra/compose.test.yml",
-      "action": "write",
-      "sha256": "48f1ce62e473e6c8ec9f4543d187d3b3c3ab0702d4d1739f1a23d45ea7265605",
-      "previous_sha256": null
-    },
-    {
-      "path": "packages/contracts/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "31db13e1a8cc5a21403fb8379d004f67ae86466956416635c06d7275704b57e9",
       "previous_sha256": null
     }
   ],
-  "dedicated_file_count": 40,
-  "shared_snapshot_file_count": 3,
-  "placeholder_deletions": 0,
+  "dedicated_file_count": 61,
+  "shared_snapshot_file_count": 2,
+  "placeholder_deletions": 6,
   "source_snapshot_sha256": "d4607d39f0a91b247650107447b03cf40824ed96bf7b9f1dd35e2afba569244e",
   "manifest_version": 2
 }
