@@ -1,4 +1,8 @@
-// Verbatim final AppModule controller registrations for Base / initial first commit
+// Verbatim final AppModule controller registrations for Disanayaka — Renter & Equipment
 // Each is wired into backend/api/src/app.ts. These are reference fragments, not a standalone module.
 
-  HealthController,
+  ...makeRentalControllers(auth),
+  makeInventoryController(auth),
+  ...makeRentalGalleryControllers(auth),
+  makeInspectionsController(auth),
+  makeDamageClaimsController(auth),

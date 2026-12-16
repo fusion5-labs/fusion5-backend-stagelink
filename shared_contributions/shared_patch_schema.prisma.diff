@@ -1,303 +1,247 @@
 --- previous/backend/prisma/schema.prisma
-+++ stage0/backend/prisma/schema.prisma
-@@ -0,0 +1,300 @@
-+// Cumulative, generated integration snapshot for stage 0.
-+// NOT an original historical schema revision. All migrations remain untouched.
-+
-+generator client {
-+  provider = "prisma-client"
-+  output = "../generated/prisma"
-+  moduleFormat = "esm"
-+  importFileExtension = "js"
++++ stage3/backend/prisma/schema.prisma
+@@ -1,4 +1,4 @@
+-// Cumulative, generated integration snapshot for stage 2.
++// Cumulative, generated integration snapshot for stage 3.
+ // NOT an original historical schema revision. All migrations remain untouched.
+ 
+ generator client {
+@@ -317,6 +317,7 @@
+   portfolio PortfolioItem[]
+   avatar AvatarBinding?
+   artistGigs ArtistGig[]
++  rentals RentalListing[]
+   eventBriefs EventBrief[]
+   savedItems SavedItem[]
+   privateDrafts PrivateDraft[]
+@@ -324,10 +325,15 @@
+   providerInquiries Inquiry[] @relation("InquiryProvider")
+   inquiryMessages InquiryMessage[]
+   availability AvailabilityCalendar?
++  submittedInspections EquipmentInspectionReport[] @relation("InspectionSubmitter")
++  decidedInspections EquipmentInspectionReport[] @relation("InspectionDecider")
+   marketingEmailPreference MarketingEmailPreference?
+   smsContact SmsContact?
+   smsVerifications SmsVerification[]
+   smsConsentEvents SmsConsentEvent[]
++  approvedEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceApprover")
++  retiredEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceRetirer")
++  resolvedDamageClaims DamageClaim[]
+   @@index([createdAt])
+   @@map("auth_users")
+ }
+@@ -479,6 +485,7 @@
+   portfolio PortfolioItem[]
+   avatars AvatarBinding[]
+   holds AssetHold[]
++  inspectionPhotos EquipmentInspectionPhoto[]
+   @@index([status,availableAt])
+   @@index([ownerId,createdAt])
+   @@map("assets")
+@@ -499,6 +506,7 @@
+   updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+   owner AuthUser @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+   asset Asset? @relation(fields:[assetId],references:[id],onDelete:Restrict)
++  rentalGallery RentalGalleryItem[]
+   @@index([ownerId,kind])
+   @@index([status,updatedAt])
+   @@map("portfolio_items")
+@@ -546,6 +554,93 @@
+   publications ArtistGig[] @relation("GigPublication")
+   @@id([gigId, version])
+   @@map("artist_gig_versions")
 +}
 +
-+datasource db {
-+  provider = "postgresql"
++model RentalListing {
++  kind RentalKind @default(equipment)
++  id String @id @default(uuid()) @db.Uuid
++  ownerId String @map("owner_id") @db.Uuid
++  revision Int @default(1)
++  publishedVersion Int? @map("published_version")
++  status RentalStatus @default(draft)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  owner AuthUser @relation(fields: [ownerId], references: [id], onDelete: Restrict)
++  versions RentalListingVersion[] @relation("RentalVersions")
++  publication RentalListingVersion? @relation("RentalPublication", fields: [id, publishedVersion], references: [listingId, version], onDelete: Restrict)
++  inventory InventoryUnit[]
++  gallery RentalGalleryItem[]
++  @@unique([id, ownerId])
++  @@index([ownerId, status])
++  @@map("rental_listings")
 +}
 +
-+enum AuthRole {
-+  customer
-+  artist
-+  renter
-+  admin
++model RentalListingVersion {
++  listingId String @map("listing_id") @db.Uuid
++  version Int
++  title String @db.VarChar(120)
++  description String @db.VarChar(2000)
++  category String @db.VarChar(40)
++  dailyRateMinor Int @map("daily_rate_minor")
++  hourlyRateMinor Int? @map("hourly_rate_minor")
++  weeklyRateMinor Int? @map("weekly_rate_minor")
++  venueCapacity Int? @map("venue_capacity")
++  bundleItems Json @default("[]") @map("bundle_items")
++  depositPolicy Json @default("{\"mode\":\"none\",\"currency\":\"LKR\"}") @map("deposit_policy")
++  stockQuantity Int @map("stock_quantity")
++  specs Json @default("{}")
++  listing RentalListing @relation("RentalVersions", fields: [listingId], references: [id], onDelete: Restrict)
++  publications RentalListing[] @relation("RentalPublication")
++  @@id([listingId, version])
++  @@map("rental_listing_versions")
 +}
 +
-+enum GigStatus {
-+  draft
-+  published
-+  paused
-+  archived
++model InventoryUnit {
++  id String @id @default(uuid()) @db.Uuid
++  listingId String @map("listing_id") @db.Uuid
++  ownerId String @map("owner_id") @db.Uuid
++  serial String @db.VarChar(100)
++  revision Int @default(1)
++  status InventoryStatus @default(available)
++  custodyReference String? @map("custody_reference") @db.VarChar(120)
++  dueAt DateTime? @map("due_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  listing RentalListing @relation(fields: [listingId, ownerId], references: [id, ownerId], onDelete: Restrict)
++  movements InventoryMovement[]
++  inspectionUnits EquipmentInspectionUnit[]
++  @@unique([ownerId, serial])
++  @@index([ownerId, id])
++  @@index([listingId, status])
++  @@map("inventory_units")
 +}
 +
-+enum RentalStatus {
-+  draft
-+  published
-+  paused
-+  archived
++model InventoryMovement {
++  id BigInt @id @default(autoincrement())
++  unitId String @map("unit_id") @db.Uuid
++  revision Int
++  fromStatus InventoryStatus? @map("from_status")
++  toStatus InventoryStatus @map("to_status")
++  reason String @db.VarChar(500)
++  custodyReference String? @map("custody_reference") @db.VarChar(120)
++  dueAt DateTime? @map("due_at") @db.Timestamptz(3)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  unit InventoryUnit @relation(fields: [unitId], references: [id], onDelete: Restrict)
++  @@unique([unitId, revision])
++  @@map("inventory_movements")
 +}
 +
-+enum RentalKind {
-+  equipment
-+  venue
-+  bundle
++model RentalGalleryItem {
++  id String @id @default(uuid()) @db.Uuid
++  listingId String @map("listing_id") @db.Uuid
++  ownerId String @map("owner_id") @db.Uuid
++  portfolioItemId String @map("portfolio_item_id") @db.Uuid
++  revision Int @default(1)
++  caption String @db.VarChar(240)
++  position Int
++  listing RentalListing @relation(fields: [listingId, ownerId], references: [id, ownerId], onDelete: Cascade)
++  portfolioItem PortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
++  @@unique([listingId, portfolioItemId])
++  @@index([portfolioItemId])
++  @@map("rental_gallery_items")
+ }
+ 
+ model EventBrief {
+@@ -648,6 +743,104 @@
+   @@map("availability_blocks")
+ }
+ 
++model EquipmentInspection {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  stage InspectionStage @default(dispatch_draft)
++  revision Int @default(1)
++  accessories Json
++  draft Json?
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  units EquipmentInspectionUnit[]
++  reports EquipmentInspectionReport[]
++  @@map("equipment_inspections")
 +}
 +
-+enum InventoryStatus {
-+  available
-+  out
-+  inspection
-+  maintenance
-+  quarantined
-+  retired
++model EquipmentInspectionUnit {
++  inspectionId String @map("inspection_id") @db.Uuid
++  unitId String @map("unit_id") @db.Uuid
++  releasedAt DateTime? @map("released_at") @db.Timestamptz(3)
++  inspection EquipmentInspection @relation(fields: [inspectionId], references: [id], onDelete: Restrict)
++  unit InventoryUnit @relation(fields: [unitId], references: [id], onDelete: Restrict)
++  @@id([inspectionId, unitId])
++  @@map("equipment_inspection_units")
 +}
 +
-+enum SavedItemKind {
-+  artist
-+  gig
-+  rental
++model EquipmentInspectionReport {
++  inspectionId String @map("inspection_id") @db.Uuid
++  revision Int
++  phase InspectionPhase
++  evidence Json
++  submittedBy String @map("submitted_by") @db.Uuid
++  submittedAt DateTime @default(now()) @map("submitted_at") @db.Timestamptz(3)
++  decidedBy String? @map("decided_by") @db.Uuid
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  decision String? @db.VarChar(12)
++  correctionReason String? @map("correction_reason") @db.VarChar(500)
++  inspection EquipmentInspection @relation(fields: [inspectionId], references: [id], onDelete: Restrict)
++  submitter AuthUser @relation("InspectionSubmitter", fields: [submittedBy], references: [id], onDelete: Restrict)
++  decider AuthUser? @relation("InspectionDecider", fields: [decidedBy], references: [id], onDelete: Restrict)
++  photos EquipmentInspectionPhoto[]
++  damageClaims DamageClaim[]
++  @@id([inspectionId, revision])
++  @@map("equipment_inspection_reports")
 +}
 +
-+enum ProviderDecision {
-+  accepted
-+  rejected
++model EquipmentInspectionPhoto {
++  inspectionId String @map("inspection_id") @db.Uuid
++  reportRevision Int @map("report_revision")
++  assetId String @map("asset_id") @db.Uuid
++  report EquipmentInspectionReport @relation(fields: [inspectionId, reportRevision], references: [inspectionId, revision], onDelete: Restrict)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([inspectionId, reportRevision, assetId])
++  @@index([assetId])
++  @@map("equipment_inspection_photos")
 +}
 +
-+enum ReservationResource {
-+  artist
-+  equipment
-+  venue
++model DamageClaim {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  inspectionId String @map("inspection_id") @db.Uuid
++  reportRevision Int @map("report_revision")
++  depositOrderId String? @unique @map("deposit_order_id") @db.Uuid
++  depositMinor Int @map("deposit_minor")
++  proposedMinor Int @map("proposed_minor")
++  reason String @db.VarChar(2000)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  response DamageClaimResponse?
++  responseReason String? @map("response_reason") @db.VarChar(2000)
++  respondedAt DateTime? @map("responded_at") @db.Timestamptz(3)
++  deductionMinor Int? @map("deduction_minor")
++  refundMinor Int? @map("refund_minor")
++  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
++  resolvedBy String? @map("resolved_by") @db.Uuid
++  resolutionReason String? @map("resolution_reason") @db.VarChar(2000)
++  reservationId String? @unique @map("reservation_id") @db.Uuid
++  report EquipmentInspectionReport @relation(fields: [inspectionId, reportRevision], references: [inspectionId, revision], onDelete: Restrict, map: "damage_claims_report_fkey")
++  resolver AuthUser? @relation(fields: [resolvedBy], references: [id], onDelete: Restrict)
++  @@map("damage_claims")
 +}
 +
-+enum JournalAccountKind {
-+  clearing
-+  available
-+  reserved
++model EquipmentSpecSource {
++  id String @id @default(uuid()) @db.Uuid
++  manufacturer String @db.VarChar(120)
++  manufacturerKey String @map("manufacturer_key")
++  model String @db.VarChar(120)
++  modelKey String @map("model_key")
++  specs Json
++  url String @db.VarChar(2048)
++  title String @db.VarChar(200)
++  locator String? @db.VarChar(160)
++  approvedBy String @map("approved_by") @db.Uuid
++  approvedAt DateTime @default(now()) @map("approved_at") @db.Timestamptz(3)
++  retiredBy String? @map("retired_by") @db.Uuid
++  retiredAt DateTime? @map("retired_at") @db.Timestamptz(3)
++  retirementReason String? @map("retirement_reason") @db.VarChar(500)
++  approver AuthUser @relation("EquipmentSourceApprover", fields: [approvedBy], references: [id], onDelete: Restrict)
++  retirer AuthUser? @relation("EquipmentSourceRetirer", fields: [retiredBy], references: [id], onDelete: Restrict)
++  @@map("equipment_spec_sources")
 +}
 +
-+enum JournalPurpose {
-+  service
-+  deposit
-+}
-+
-+enum PaymentPurpose {
-+  advance
-+  balance
-+  deposit
-+}
-+
-+enum PaymentOrderStatus {
-+  open
-+  pending
-+  failed
-+  cancelled
-+  paid
-+  review
-+}
-+
-+enum RefundRequestStatus {
-+  requested
-+  declined
-+  approved
-+}
-+
-+enum StripeRefundState {
-+  uncertain
-+  pending
-+  failed
-+  succeeded
-+}
-+
-+enum PayHereRefundState {
-+  uncertain
-+  pending
-+  failed
-+  succeeded
-+}
-+
-+enum ManualPayHereRefundDecision {
-+  flagged
-+  confirmed
-+}
-+
-+enum StripePayoutTransferState {
-+  uncertain
-+  transferred
-+  review_required
-+  rejected
-+}
-+
-+enum BookingDocumentKind {
-+  invoice
-+  receipt
-+  settlement
-+}
-+
-+enum BookingDocumentStatus {
-+  pending
-+  ready
-+  failed
-+}
-+
-+enum BookingReviewStatus {
-+  pending
-+  published
-+  hidden
-+}
-+
-+enum InspectionPhase {
-+  dispatch
-+  return
-+  clearance
-+}
-+
-+enum InspectionStage {
-+  dispatch_draft
-+  dispatch_ack
-+  out
-+  return_draft
-+  return_ack
-+  quarantined
-+  clearance_draft
-+  cleared
-+  abandoned
-+}
-+
-+enum DamageClaimResponse {
-+  accepted
-+  disputed
-+}
-+
-+enum AiGenerationStatus {
-+  processing
-+  succeeded
-+  failed
-+  refused
-+  unavailable
-+}
-+
-+enum ListingEmbeddingState {
-+  processing
-+  ready
-+  failed
-+}
-+
-+enum VerificationStatus {
-+  pending
-+  approved
-+  rejected
-+}
-+
-+enum SupportStatus {
-+  open
-+  resolved
-+}
-+
-+enum SupportEntryKind {
-+  reply
-+  note
-+  status
-+  assignment
-+}
-+
-+enum ArbitrationMode {
-+  refund
-+  provider
-+  split
-+}
-+
-+enum ReminderStatus {
-+  queued
-+  sending
-+  accepted
-+  failed
-+  unknown
-+  cancelled
-+}
-+
-+enum SmsReminderStatus {
-+  queued
-+  sending
-+  accepted
-+  delivered
-+  failed
-+  unknown
-+  cancelled
-+}
-+
-+enum NotificationKind {
-+  provider_decision
-+  agreement
-+  payment
-+  completion
-+  arbitration
-+  support
-+  booking_request
-+  quotation
-+}
-+
-+enum SystemAuditAction {
-+  maintenance
-+  announcement_publish
-+  announcement_unpublish
-+  announcement_cache_invalidate
-+  sessions_revoke
-+}
-+
-+enum PromotionalCampaignState {
-+  draft
-+  scheduled
-+  cancelled
-+}
-+
-+enum CampaignDeliveryStatus {
-+  queued
-+  sending
-+  accepted
-+  failed
-+  unknown
-+  skipped
-+}
-+
-+enum SmsCampaignDeliveryStatus {
-+  queued
-+  sending
-+  accepted
-+  delivered
-+  failed
-+  unknown
-+  skipped
-+}
-+
-+model OutboxEvent {
-+  id             String    @id @default(uuid()) @db.Uuid
-+  topic          String
-+  payload        Json
-+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-+  availableAt    DateTime  @default(now()) @map("available_at") @db.Timestamptz(3)
-+  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz(3)
-+  enqueuedAt     DateTime? @map("enqueued_at") @db.Timestamptz(3)
-+  processedAt    DateTime? @map("processed_at") @db.Timestamptz(3)
-+  deadLetteredAt DateTime? @map("dead_lettered_at") @db.Timestamptz(3)
-+  attempts       Int       @default(0)
-+  lastErrorCode  String?   @map("last_error_code")
-+  consumedEvents ConsumedEvent[]
-+  receipt FoundationReceipt?
-+  @@map("outbox_events")
-+}
-+
-+model ConsumedEvent {
-+  consumer    String
-+  eventId     String    @map("event_id") @db.Uuid
-+  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(3)
-+  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-+  @@id([consumer, eventId])
-+  @@map("consumed_events")
-+}
-+
-+model FoundationReceipt {
-+  eventId    String   @id @map("event_id") @db.Uuid
-+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
-+  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-+  @@map("foundation_receipts")
-+}
-+
+ model SmsContact {
+   userId String @id @map("user_id") @db.Uuid
+   revision Int @default(1)
