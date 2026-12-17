@@ -1,4 +1,16 @@
-// Verbatim final AppModule controller registrations for Base / initial first commit
+// Verbatim final AppModule controller registrations for Hettiarachchi — Admin & AI
 // Each is wired into backend/api/src/app.ts. These are reference fragments, not a standalone module.
 
-  HealthController,
+  makeAiOperationsController(auth),
+  makePromptController(auth),
+  makeGenerationsController(auth),
+  makeEquipmentSourcesController(auth),
+  makeListingEmbeddingsController(auth),
+  makeRecommendationController(auth),
+  makeVerificationController(auth),
+  makeSupportController(auth, change => realtime?.notifySupport(change)),
+  makeCommunicationsController(auth),
+  makeSmsCampaignController(auth),
+  ...makeSystemControllers(auth),
+  ...makeCampaignControllers(auth),
+  makeAnalyticsController(auth),

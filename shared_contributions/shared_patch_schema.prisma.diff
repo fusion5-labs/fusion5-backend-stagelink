@@ -1,25 +1,391 @@
 --- previous/backend/prisma/schema.prisma
-+++ stage0/backend/prisma/schema.prisma
-@@ -0,0 +1,300 @@
-+// Cumulative, generated integration snapshot for stage 0.
-+// NOT an original historical schema revision. All migrations remain untouched.
-+
-+generator client {
-+  provider = "prisma-client"
-+  output = "../generated/prisma"
-+  moduleFormat = "esm"
-+  importFileExtension = "js"
-+}
-+
-+datasource db {
-+  provider = "postgresql"
-+}
-+
++++ stage5/backend/prisma/schema.prisma
+@@ -1,6 +1,3 @@
+-// Cumulative, generated integration snapshot for stage 4.
+-// NOT an original historical schema revision. All migrations remain untouched.
+-
+ generator client {
+   provider = "prisma-client"
+   output = "../generated/prisma"
+@@ -10,259 +7,6 @@
+ 
+ datasource db {
+   provider = "postgresql"
+-}
+-
+-enum AuthRole {
+-  customer
+-  artist
+-  renter
+-  admin
+-}
+-
+-enum GigStatus {
+-  draft
+-  published
+-  paused
+-  archived
+-}
+-
+-enum RentalStatus {
+-  draft
+-  published
+-  paused
+-  archived
+-}
+-
+-enum RentalKind {
+-  equipment
+-  venue
+-  bundle
+-}
+-
+-enum InventoryStatus {
+-  available
+-  out
+-  inspection
+-  maintenance
+-  quarantined
+-  retired
+-}
+-
+-enum SavedItemKind {
+-  artist
+-  gig
+-  rental
+-}
+-
+-enum ProviderDecision {
+-  accepted
+-  rejected
+-}
+-
+-enum ReservationResource {
+-  artist
+-  equipment
+-  venue
+-}
+-
+-enum JournalAccountKind {
+-  clearing
+-  available
+-  reserved
+-}
+-
+-enum JournalPurpose {
+-  service
+-  deposit
+-}
+-
+-enum PaymentPurpose {
+-  advance
+-  balance
+-  deposit
+-}
+-
+-enum PaymentOrderStatus {
+-  open
+-  pending
+-  failed
+-  cancelled
+-  paid
+-  review
+-}
+-
+-enum RefundRequestStatus {
+-  requested
+-  declined
+-  approved
+-}
+-
+-enum StripeRefundState {
+-  uncertain
+-  pending
+-  failed
+-  succeeded
+-}
+-
+-enum PayHereRefundState {
+-  uncertain
+-  pending
+-  failed
+-  succeeded
+-}
+-
+-enum ManualPayHereRefundDecision {
+-  flagged
+-  confirmed
+-}
+-
+-enum StripePayoutTransferState {
+-  uncertain
+-  transferred
+-  review_required
+-  rejected
+-}
+-
+-enum BookingDocumentKind {
+-  invoice
+-  receipt
+-  settlement
+-}
+-
+-enum BookingDocumentStatus {
+-  pending
+-  ready
+-  failed
+-}
+-
+-enum BookingReviewStatus {
+-  pending
+-  published
+-  hidden
+-}
+-
+-enum InspectionPhase {
+-  dispatch
+-  return
+-  clearance
+-}
+-
+-enum InspectionStage {
+-  dispatch_draft
+-  dispatch_ack
+-  out
+-  return_draft
+-  return_ack
+-  quarantined
+-  clearance_draft
+-  cleared
+-  abandoned
+-}
+-
+-enum DamageClaimResponse {
+-  accepted
+-  disputed
+-}
+-
+-enum AiGenerationStatus {
+-  processing
+-  succeeded
+-  failed
+-  refused
+-  unavailable
+-}
+-
+-enum ListingEmbeddingState {
+-  processing
+-  ready
+-  failed
+-}
+-
+-enum VerificationStatus {
+-  pending
+-  approved
+-  rejected
+-}
+-
+-enum SupportStatus {
+-  open
+-  resolved
+-}
+-
+-enum SupportEntryKind {
+-  reply
+-  note
+-  status
+-  assignment
+-}
+-
+-enum ArbitrationMode {
+-  refund
+-  provider
+-  split
+-}
+-
+-enum ReminderStatus {
+-  queued
+-  sending
+-  accepted
+-  failed
+-  unknown
+-  cancelled
+-}
+-
+-enum SmsReminderStatus {
+-  queued
+-  sending
+-  accepted
+-  delivered
+-  failed
+-  unknown
+-  cancelled
+-}
+-
+-enum NotificationKind {
+-  provider_decision
+-  agreement
+-  payment
+-  completion
+-  arbitration
+-  support
+-  booking_request
+-  quotation
+-}
+-
+-enum SystemAuditAction {
+-  maintenance
+-  announcement_publish
+-  announcement_unpublish
+-  announcement_cache_invalidate
+-  sessions_revoke
+-}
+-
+-enum PromotionalCampaignState {
+-  draft
+-  scheduled
+-  cancelled
+-}
+-
+-enum CampaignDeliveryStatus {
+-  queued
+-  sending
+-  accepted
+-  failed
+-  unknown
+-  skipped
+-}
+-
+-enum SmsCampaignDeliveryStatus {
+-  queued
+-  sending
+-  accepted
+-  delivered
+-  failed
+-  unknown
+-  skipped
+ }
+ 
+ model OutboxEvent {
+@@ -291,6 +35,7 @@
+   @@map("consumed_events")
+ }
+ 
++// Harmless internal effect; not a business record or production fixture.
+ model FoundationReceipt {
+   eventId    String   @id @map("event_id") @db.Uuid
+   receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+@@ -298,6 +43,12 @@
+   @@map("foundation_receipts")
+ }
+ 
 +enum AuthRole {
 +  customer
 +  artist
 +  renter
 +  admin
++}
+ model AuthUser {
+   id String @id @default(uuid()) @db.Uuid
+   email String @unique @db.VarChar(200)
+@@ -336,9 +87,15 @@
+   decidedQuotations BookingQuotation[] @relation("QuotationDecider")
+   createdPayouts PayoutOrder[]
+   payoutHoldEvents BookingPayoutHold[]
++  reviewModerations BookingReviewModeration[]
+   submittedInspections EquipmentInspectionReport[] @relation("InspectionSubmitter")
+   decidedInspections EquipmentInspectionReport[] @relation("InspectionDecider")
+   marketingEmailPreference MarketingEmailPreference?
++  createdCampaigns PromotionalCampaign[] @relation("CampaignCreator")
++  scheduledCampaigns PromotionalCampaign[] @relation("CampaignScheduler")
++  cancelledCampaigns PromotionalCampaign[] @relation("CampaignCanceller")
++  campaignRecipients PromotionalCampaignRecipient[]
++  systemAuditEntries SystemAuditEntry[]
+   bookingReminders BookingReminder[]
+   bookingSmsReminders BookingSmsReminder[]
+   notifications Notification[]
+@@ -347,6 +104,10 @@
+   smsVerifications SmsVerification[]
+   smsConsentEvents SmsConsentEvent[]
+   smsReminderCancellations SmsReminderCancellation[]
++  createdSmsCampaigns SmsCampaign[] @relation("SmsCampaignCreator")
++  scheduledSmsCampaigns SmsCampaign[] @relation("SmsCampaignScheduler")
++  cancelledSmsCampaigns SmsCampaign[] @relation("SmsCampaignCanceller")
++  smsCampaignRecipients SmsCampaignRecipient[]
+   reminderActions ReminderAdminAction[]
+   paymentRecoveries PaymentRecoveryAction[]
+   stripeRefundExecutions StripeRefundExecution[]
+@@ -370,8 +131,17 @@
+   dismissedDisputes BookingDispute[] @relation("DisputeDismisser")
+   arbitrationDecisions ArbitrationDecision[] @relation("ArbitrationReviewer")
+   arbitrationAllocations ArbitrationDecision[] @relation("ArbitrationProvider")
++  ownedSupportCases SupportCase[] @relation("SupportOwner")
++  assignedSupportCases SupportCase[] @relation("SupportAssignee")
++  supportEntries SupportEntry[] @relation("SupportActor")
++  supportAssignments SupportEntry[] @relation("SupportEntryAssignee")
++  matchingVersions MatchingVersion[]
++  promptVersions AiPromptVersion[]
++  aiGenerations AiGenerationJob[]
+   approvedEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceApprover")
+   retiredEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceRetirer")
++  verificationCases VerificationCase[] @relation("VerificationProvider")
++  reviewedVerificationCases VerificationCase[] @relation("VerificationReviewer")
+   resolvedDamageClaims DamageClaim[]
+   decidedRefunds RefundRequest[]
+   checkIns BookingCheckIn[]
+@@ -384,7 +154,6 @@
+   @@index([createdAt])
+   @@map("auth_users")
+ }
+-
+ model AuthSession {
+   id String @id @default(uuid()) @db.Uuid
+   userId String @map("user_id") @db.Uuid
+@@ -397,7 +166,6 @@
+   @@index([userId, revokedAt])
+   @@map("auth_sessions")
+ }
+-
+ model AuthRefresh {
+   id String @id @default(uuid()) @db.Uuid
+   sessionId String @map("session_id") @db.Uuid
+@@ -409,7 +177,6 @@
+   @@index([sessionId])
+   @@map("auth_refresh_credentials")
+ }
+-
+ model AuthToken {
+   id String @id @default(uuid()) @db.Uuid
+   userId String @map("user_id") @db.Uuid
+@@ -423,7 +190,6 @@
+   @@index([userId,purpose,usedAt])
+   @@map("auth_tokens")
+ }
+-
+ model AuthMail {
+   id String @id @default(uuid()) @db.Uuid
+   userId String @map("user_id") @db.Uuid
+@@ -593,6 +359,8 @@
+   bookingAttachments BookingMessageAttachment[]
+   reviewPhotos BookingReviewPhoto[]
+   inspectionPhotos EquipmentInspectionPhoto[]
++  verificationDocuments VerificationDocument[]
++  supportAttachments SupportAttachment[]
+   disputeAttachments BookingDisputeAttachment[]
+   @@index([status,availableAt])
+   @@index([ownerId,createdAt])
+@@ -628,6 +396,7 @@
+   @@map("avatar_bindings")
+ }
+ 
++// Internal-only references. Future booking/KYC/support modules set holds in their own authorized transactions.
+ model AssetHold {
+   id String @id @default(uuid()) @db.Uuid
+   assetId String @map("asset_id") @db.Uuid
+@@ -635,6 +404,13 @@
+   until DateTime @db.Timestamptz(3)
+   asset Asset @relation(fields:[assetId],references:[id],onDelete:Restrict)
+   @@map("asset_holds")
 +}
 +
 +enum GigStatus {
@@ -27,6 +393,16 @@
 +  published
 +  paused
 +  archived
+ }
+ 
+ model ArtistGig {
+@@ -660,8 +436,22 @@
+   packages Json @default("[]")
+   gig ArtistGig @relation("GigVersions", fields: [gigId], references: [id], onDelete: Restrict)
+   publications ArtistGig[] @relation("GigPublication")
++  embeddings ListingEmbedding[]
+   @@id([gigId, version])
+   @@map("artist_gig_versions")
 +}
 +
 +enum RentalStatus {
@@ -40,8 +416,13 @@
 +  equipment
 +  venue
 +  bundle
-+}
-+
+ }
+ 
+ model RentalListing {
+@@ -702,6 +492,15 @@
+   @@map("rental_listing_versions")
+ }
+ 
 +enum InventoryStatus {
 +  available
 +  out
@@ -51,21 +432,80 @@
 +  retired
 +}
 +
+ model InventoryUnit {
+   id String @id @default(uuid()) @db.Uuid
+   listingId String @map("listing_id") @db.Uuid
+@@ -751,6 +550,17 @@
+   @@map("rental_gallery_items")
+ }
+ 
++model PublicAnnouncement {
++  id String @id @default(uuid()) @db.Uuid
++  title String @db.VarChar(120)
++  body String @db.VarChar(1000)
++  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
++  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
++  endsAt DateTime? @map("ends_at") @db.Timestamptz(3)
++  @@index([startsAt, id])
++  @@map("public_announcements")
++}
++
+ model EventBrief {
+   id String @id @default(uuid()) @db.Uuid
+   ownerId String @map("owner_id") @db.Uuid
+@@ -769,8 +579,15 @@
+   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+   updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+   owner AuthUser @relation(fields: [ownerId], references: [id], onDelete: Cascade)
++  recommendationRuns RecommendationRun[]
+   @@index([ownerId, id])
+   @@map("event_briefs")
++}
++
 +enum SavedItemKind {
 +  artist
 +  gig
 +  rental
+ }
+ 
+ model SavedItem {
+@@ -850,6 +667,11 @@
+   calendar AvailabilityCalendar @relation(fields: [ownerId], references: [ownerId], onDelete: Cascade)
+   @@index([ownerId, startsAt])
+   @@map("availability_blocks")
 +}
 +
 +enum ProviderDecision {
 +  accepted
 +  rejected
-+}
-+
+ }
+ 
+ model Booking {
+@@ -869,6 +691,7 @@
+   review BookingReview?
+   inspection EquipmentInspection?
+   damageClaim DamageClaim?
++  supportCases SupportCase[]
+   dispute BookingDispute?
+   reminders BookingReminder[]
+   smsReminders BookingSmsReminder[]
+@@ -903,6 +726,12 @@
+   @@map("bookings")
+ }
+ 
 +enum ReservationResource {
 +  artist
 +  equipment
 +  venue
++}
++
+ model BookingReservationLine {
+   bookingId String @map("booking_id") @db.Uuid
+   resource ReservationResource
+@@ -981,6 +810,17 @@
+   @@unique([messageId, position])
+   @@index([assetId])
+   @@map("booking_message_attachments")
 +}
 +
 +enum JournalAccountKind {
@@ -77,8 +517,13 @@
 +enum JournalPurpose {
 +  service
 +  deposit
-+}
-+
+ }
+ 
+ model FinancialAccount {
+@@ -1047,6 +887,21 @@
+   @@map("journal_entries")
+ }
+ 
 +enum PaymentPurpose {
 +  advance
 +  balance
@@ -94,12 +539,26 @@
 +  review
 +}
 +
+ model PaymentOrder {
+   id String @id @default(uuid()) @db.Uuid
+   bookingId String @map("booking_id") @db.Uuid
+@@ -1213,6 +1068,12 @@
+   @@map("booking_completions")
+ }
+ 
 +enum RefundRequestStatus {
 +  requested
 +  declined
 +  approved
 +}
 +
+ model RefundRequest {
+   id String @id @default(uuid()) @db.Uuid
+   bookingId String @unique @map("booking_id") @db.Uuid
+@@ -1244,6 +1105,13 @@
+   @@map("refund_items")
+ }
+ 
 +enum StripeRefundState {
 +  uncertain
 +  pending
@@ -107,6 +566,13 @@
 +  succeeded
 +}
 +
+ model StripeRefundExecution {
+   id String @id @default(uuid()) @db.Uuid
+   requestId String? @map("request_id") @db.Uuid
+@@ -1273,6 +1141,13 @@
+   @@map("stripe_refund_executions")
+ }
+ 
 +enum PayHereRefundState {
 +  uncertain
 +  pending
@@ -114,17 +580,39 @@
 +  succeeded
 +}
 +
+ model PayHereRefundExecution {
+   id String @id @default(uuid()) @db.Uuid
+   requestId String? @map("request_id") @db.Uuid
+@@ -1315,6 +1190,11 @@
+   actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
+   journal JournalTransaction @relation(fields: [journalId], references: [id], onDelete: Restrict)
+   @@map("payhere_refund_recoveries")
++}
++
 +enum ManualPayHereRefundDecision {
 +  flagged
 +  confirmed
-+}
-+
+ }
+ 
+ model ManualPayHereRefundEvidence {
+@@ -1448,6 +1328,13 @@
+   @@map("manual_sandbox_payout_reversals")
+ }
+ 
 +enum StripePayoutTransferState {
 +  uncertain
 +  transferred
 +  review_required
 +  rejected
 +}
++
+ model StripePayoutTransfer {
+   id String @id @default(uuid()) @db.Uuid
+   payoutId String @map("payout_id") @db.Uuid
+@@ -1514,6 +1401,19 @@
+   @@map("stripe_payout_transfer_events")
+ }
+ 
 +
 +enum BookingDocumentKind {
 +  invoice
@@ -138,10 +626,47 @@
 +  failed
 +}
 +
+ model BookingDocument {
+   id String @id @default(uuid()) @db.Uuid
+   bookingId String @map("booking_id") @db.Uuid
+@@ -1533,6 +1433,12 @@
+   @@map("booking_documents")
+ }
+ 
 +enum BookingReviewStatus {
 +  pending
 +  published
 +  hidden
++}
++
+ model BookingReview {
+   id String @id @default(uuid()) @db.Uuid
+   bookingId String @unique @map("booking_id") @db.Uuid
+@@ -1545,6 +1451,7 @@
+   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+   booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+   photos BookingReviewPhoto[]
++  moderations BookingReviewModeration[]
+   @@index([targetKind, targetId, status, id])
+   @@index([status, id])
+   @@map("booking_reviews")
+@@ -1560,6 +1467,37 @@
+   @@unique([reviewId, position])
+   @@index([assetId])
+   @@map("booking_review_photos")
++}
++
++model BookingReviewModeration {
++  reviewId String @map("review_id") @db.Uuid
++  revision Int
++  status BookingReviewStatus
++  reason String @db.VarChar(500)
++  actorId String @map("actor_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  review BookingReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@id([reviewId, revision])
++  @@map("booking_review_moderations")
 +}
 +
 +enum InspectionPhase {
@@ -160,11 +685,86 @@
 +  clearance_draft
 +  cleared
 +  abandoned
+ }
+ 
+ model EquipmentInspection {
+@@ -1615,6 +1553,11 @@
+   @@id([inspectionId, reportRevision, assetId])
+   @@index([assetId])
+   @@map("equipment_inspection_photos")
 +}
 +
 +enum DamageClaimResponse {
 +  accepted
 +  disputed
+ }
+ 
+ model DamageClaim {
+@@ -1648,6 +1591,102 @@
+   @@map("damage_claims")
+ }
+ 
++model MatchingVersion {
++  revision Int @id
++  genre Int
++  budget Int
++  location Int
++  rating Int
++  actorId String? @map("actor_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  actor AuthUser? @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  runs RecommendationRun[]
++  @@map("matching_versions")
++}
++
++model AiModelCall {
++  id String @id @default(uuid()) @db.Uuid
++  capability String @db.VarChar(32)
++  provider String @db.VarChar(32)
++  model String @db.VarChar(100)
++  outcome String @db.VarChar(12)
++  latencyMs Int @map("latency_ms")
++  inputTokens Int? @map("input_tokens")
++  outputTokens Int? @map("output_tokens")
++  cachedInputTokens Int? @map("cached_input_tokens")
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  promptKey String? @map("prompt_key") @db.VarChar(20)
++  promptVersion Int? @map("prompt_version")
++  templateRevision Int? @map("template_revision")
++  promptSource String? @map("prompt_source") @db.VarChar(12)
++  generationId String? @map("generation_id") @db.Uuid
++  generation AiGenerationJob? @relation(fields: [generationId], references: [id], onDelete: SetNull)
++  prompt AiPromptVersion? @relation(fields: [promptKey, promptVersion], references: [key, version], onDelete: Restrict, map: "ai_model_call_prompt_version_fkey")
++  @@index([createdAt])
++  @@index([generationId])
++  @@map("ai_model_calls")
++}
++
++model AiPromptTemplate {
++  key String @id @db.VarChar(20)
++  revision Int @default(1)
++  draft String? @db.VarChar(3000)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  versions AiPromptVersion[]
++  @@map("ai_prompt_templates")
++}
++
++model AiPromptVersion {
++  key String @db.VarChar(20)
++  version Int
++  body String @db.VarChar(3000)
++  reason String @db.VarChar(500)
++  actorId String? @map("actor_id") @db.Uuid
++  rolledBackFrom Int? @map("rolled_back_from")
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  template AiPromptTemplate @relation(fields: [key], references: [key], onDelete: Restrict)
++  actor AuthUser? @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  rollbackSource AiPromptVersion? @relation("PromptRollback", fields: [key, rolledBackFrom], references: [key, version], onDelete: Restrict)
++  rollbacks AiPromptVersion[] @relation("PromptRollback")
++  @@id([key, version])
++  modelCalls AiModelCall[]
++  generations AiGenerationJob[]
++  @@map("ai_prompt_versions")
 +}
 +
 +enum AiGenerationStatus {
@@ -175,16 +775,121 @@
 +  unavailable
 +}
 +
++model AiGenerationJob {
++  id String @id @default(uuid()) @db.Uuid
++  ownerId String @map("owner_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  requestHash String @map("request_hash") @db.Char(64)
++  kind String @db.VarChar(20)
++  promptVersion Int? @map("prompt_version")
++  templateRevision Int? @map("template_revision")
++  equipmentSourceId String? @map("equipment_source_id") @db.Uuid
++  status AiGenerationStatus @default(processing)
++  suggestion Json?
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
++  completedAt DateTime? @map("completed_at") @db.Timestamptz(3)
++  owner AuthUser @relation(fields: [ownerId], references: [id], onDelete: Cascade)
++  prompt AiPromptVersion? @relation(fields: [kind, promptVersion], references: [key, version], onDelete: Restrict)
++  equipmentSource EquipmentSpecSource? @relation(fields: [equipmentSourceId], references: [id], onDelete: Restrict)
++  calls AiModelCall[]
++  @@unique([ownerId, requestKey])
++  @@index([createdAt])
++  @@index([ownerId, createdAt])
++  @@index([equipmentSourceId])
++  @@map("ai_generation_jobs")
++}
++
+ model EquipmentSpecSource {
+   id String @id @default(uuid()) @db.Uuid
+   manufacturer String @db.VarChar(120)
+@@ -1665,7 +1704,162 @@
+   retirementReason String? @map("retirement_reason") @db.VarChar(500)
+   approver AuthUser @relation("EquipmentSourceApprover", fields: [approvedBy], references: [id], onDelete: Restrict)
+   retirer AuthUser? @relation("EquipmentSourceRetirer", fields: [retiredBy], references: [id], onDelete: Restrict)
++  generations AiGenerationJob[]
+   @@map("equipment_spec_sources")
++}
++
 +enum ListingEmbeddingState {
 +  processing
 +  ready
 +  failed
 +}
 +
++model ListingEmbedding {
++  gigId String @map("gig_id") @db.Uuid
++  gigVersion Int @map("gig_version")
++  model String @db.VarChar(100)
++  inputVersion String @map("input_version") @db.VarChar(32)
++  state ListingEmbeddingState @default(processing)
++  vector Float[] @default([])
++  attemptId String @map("attempt_id") @db.Uuid
++  startedAt DateTime @map("started_at") @db.Timestamptz(3)
++  indexedAt DateTime? @map("indexed_at") @db.Timestamptz(3)
++  gig ArtistGigVersion @relation(fields: [gigId, gigVersion], references: [gigId, version], onDelete: Cascade)
++  @@id([gigId, gigVersion, model, inputVersion])
++  @@map("listing_embeddings")
++}
++
++model RecommendationRun {
++  id String @id @default(uuid()) @db.Uuid
++  briefId String @map("brief_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  briefRevision Int @map("brief_revision")
++  weightsRevision Int @map("weights_revision")
++  genres Json
++  method String @db.VarChar(24)
++  results Json
++  rentalResults Json @default("[]") @map("rental_results")
++  semanticRequested Boolean @default(false) @map("semantic_requested")
++  semanticPendingUntil DateTime? @map("semantic_pending_until") @db.Timestamptz(3)
++  semanticProvenance Json? @map("semantic_provenance")
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  brief EventBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
++  weights MatchingVersion @relation(fields: [weightsRevision], references: [revision], onDelete: Restrict)
++  @@unique([briefId, requestKey])
++  @@map("recommendation_runs")
++}
++
 +enum VerificationStatus {
 +  pending
 +  approved
 +  rejected
++}
++
++model VerificationCase {
++  id String @id @default(uuid()) @db.Uuid
++  providerId String @map("provider_id") @db.Uuid
++  kind AuthRole
++  requestKey String @map("request_key") @db.Uuid
++  version Int
++  subject String @db.VarChar(140)
++  body String @db.VarChar(2000)
++  status VerificationStatus @default(pending)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  decidedBy String? @map("decided_by") @db.Uuid
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  reason String? @db.VarChar(2000)
++  provider AuthUser @relation("VerificationProvider", fields: [providerId], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation("VerificationReviewer", fields: [decidedBy], references: [id], onDelete: Restrict)
++  documents VerificationDocument[]
++  @@unique([providerId, kind, version])
++  @@unique([providerId, requestKey])
++  @@index([status, id])
++  @@map("verification_cases")
++}
++
++model VerificationDocument {
++  caseId String @map("case_id") @db.Uuid
++  assetId String @map("asset_id") @db.Uuid
++  position Int
++  case VerificationCase @relation(fields: [caseId], references: [id], onDelete: Restrict)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([caseId, assetId])
++  @@unique([caseId, position])
++  @@index([assetId])
++  @@map("verification_documents")
 +}
 +
 +enum SupportStatus {
@@ -199,10 +904,72 @@
 +  assignment
 +}
 +
++model SupportCase {
++  id String @id @default(uuid()) @db.Uuid
++  ownerId String @map("owner_id") @db.Uuid
++  bookingId String? @map("booking_id") @db.Uuid
++  assigneeId String? @map("assignee_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  subject String @db.VarChar(140)
++  body String @db.VarChar(2000)
++  status SupportStatus @default(open)
++  revision Int @default(1)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  owner AuthUser @relation("SupportOwner", fields: [ownerId], references: [id], onDelete: Restrict)
++  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  assignee AuthUser? @relation("SupportAssignee", fields: [assigneeId], references: [id], onDelete: Restrict)
++  entries SupportEntry[]
++  attachments SupportAttachment[]
++  @@unique([ownerId, requestKey])
++  @@index([ownerId, id])
++  @@index([status, id])
++  @@map("support_cases")
++}
++
++model SupportEntry {
++  id BigInt @id @default(autoincrement())
++  caseId String @map("case_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  requestKey String? @map("request_key") @db.Uuid
++  kind SupportEntryKind
++  staff Boolean
++  body String @db.VarChar(2000)
++  revision Int?
++  assigneeId String? @map("assignee_id") @db.Uuid
++  status SupportStatus?
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  case SupportCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
++  actor AuthUser @relation("SupportActor", fields: [actorId], references: [id], onDelete: Restrict)
++  assignee AuthUser? @relation("SupportEntryAssignee", fields: [assigneeId], references: [id], onDelete: Restrict)
++  @@unique([caseId, actorId, requestKey])
++  @@unique([caseId, revision])
++  @@index([caseId, id])
++  @@map("support_entries")
++}
++
++model SupportAttachment {
++  caseId String @map("case_id") @db.Uuid
++  assetId String @map("asset_id") @db.Uuid
++  position Int
++  case SupportCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([caseId, assetId])
++  @@unique([caseId, position])
++  @@index([assetId])
++  @@map("support_attachments")
++}
++
 +enum ArbitrationMode {
 +  refund
 +  provider
 +  split
+ }
+ 
+ model BookingDispute {
+@@ -1774,6 +1968,15 @@
+   manualPayHereRefunds ManualPayHereRefundEvidence[]
+   @@id([decisionId, orderId])
+   @@map("arbitration_sources")
 +}
 +
 +enum ReminderStatus {
@@ -212,6 +979,13 @@
 +  failed
 +  unknown
 +  cancelled
+ }
+ 
+ model BookingReminder {
+@@ -1809,6 +2012,16 @@
+   actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
+   @@index([reminderId])
+   @@map("reminder_admin_actions")
 +}
 +
 +enum SmsReminderStatus {
@@ -222,8 +996,13 @@
 +  failed
 +  unknown
 +  cancelled
-+}
-+
+ }
+ 
+ model BookingSmsReminder {
+@@ -1834,6 +2047,17 @@
+   @@map("booking_sms_reminders")
+ }
+ 
 +enum NotificationKind {
 +  provider_decision
 +  agreement
@@ -235,6 +1014,22 @@
 +  quotation
 +}
 +
+ model Notification {
+   id BigInt @id @default(autoincrement())
+   recipientId String @map("recipient_id") @db.Uuid
+@@ -1906,6 +2130,35 @@
+   @@map("sms_consent_events")
+ }
+ 
++model SystemSetting {
++  id Int @id
++  maintenance Boolean @default(false)
++  maintenanceMessage String? @map("maintenance_message") @db.VarChar(500)
++  revision Int @default(1)
++  announcementCacheVersion BigInt @default(0) @map("announcement_cache_version")
++  @@map("system_settings")
++}
++
 +enum SystemAuditAction {
 +  maintenance
 +  announcement_publish
@@ -243,10 +1038,49 @@
 +  sessions_revoke
 +}
 +
++model SystemAuditEntry {
++  id BigInt @id @default(autoincrement())
++  actorId String @map("actor_id") @db.Uuid
++  action SystemAuditAction
++  targetId String? @map("target_id") @db.Uuid
++  reason String @db.VarChar(500)
++  details Json
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@map("system_audit_entries")
++}
++
+ model MarketingEmailPreference {
+   userId String @id @map("user_id") @db.Uuid
+   consentEmail String? @map("consent_email") @db.VarChar(200)
+@@ -1915,6 +2168,106 @@
+   @@map("marketing_email_preferences")
+ }
+ 
 +enum PromotionalCampaignState {
 +  draft
 +  scheduled
 +  cancelled
++}
++
++model PromotionalCampaign {
++  id String @id @default(uuid()) @db.Uuid
++  createdBy String @map("created_by") @db.Uuid
++  subject String @db.VarChar(140)
++  body String @db.VarChar(4000)
++  recipientLimit Int @map("recipient_limit")
++  state PromotionalCampaignState @default(draft)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  scheduledFor DateTime? @map("scheduled_for") @db.Timestamptz(3)
++  scheduledBy String? @map("scheduled_by") @db.Uuid
++  cancelledBy String? @map("cancelled_by") @db.Uuid
++  cancellationReason String? @map("cancellation_reason") @db.VarChar(500)
++  cancelledAt DateTime? @map("cancelled_at") @db.Timestamptz(3)
++  creator AuthUser @relation("CampaignCreator", fields: [createdBy], references: [id], onDelete: Restrict)
++  scheduler AuthUser? @relation("CampaignScheduler", fields: [scheduledBy], references: [id], onDelete: Restrict)
++  canceller AuthUser? @relation("CampaignCanceller", fields: [cancelledBy], references: [id], onDelete: Restrict)
++  recipients PromotionalCampaignRecipient[]
++  @@map("promotional_campaigns")
 +}
 +
 +enum CampaignDeliveryStatus {
@@ -256,6 +1090,43 @@
 +  failed
 +  unknown
 +  skipped
++}
++
++model PromotionalCampaignRecipient {
++  campaignId String @map("campaign_id") @db.Uuid
++  userId String @map("user_id") @db.Uuid
++  consentRevision Int @map("consent_revision")
++  deliveryStatus CampaignDeliveryStatus @default(queued) @map("delivery_status")
++  claimedAt DateTime? @map("claimed_at") @db.Timestamptz(3)
++  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
++  deliveryCode String? @map("delivery_code") @db.VarChar(48)
++  smtpMessageId String? @map("smtp_message_id") @db.VarChar(400)
++  campaign PromotionalCampaign @relation(fields: [campaignId], references: [id], onDelete: Restrict)
++  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
++  @@id([campaignId, userId])
++  @@index([userId])
++  @@index([deliveryStatus, campaignId], map: "campaign_recipient_delivery_idx")
++  @@index([claimedAt], map: "campaign_recipient_claim_idx")
++  @@map("promotional_campaign_recipients")
++}
++
++model SmsCampaign {
++  id String @id @db.Uuid
++  body String @db.VarChar(100)
++  recipientLimit Int @map("recipient_limit")
++  state PromotionalCampaignState @default(draft)
++  createdBy String @map("created_by") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  scheduledFor DateTime? @map("scheduled_for") @db.Timestamptz(3)
++  scheduledBy String? @map("scheduled_by") @db.Uuid
++  cancelledBy String? @map("cancelled_by") @db.Uuid
++  cancelledAt DateTime? @map("cancelled_at") @db.Timestamptz(3)
++  cancellationReason String? @map("cancellation_reason") @db.VarChar(500)
++  creator AuthUser @relation("SmsCampaignCreator", fields: [createdBy], references: [id], onDelete: Restrict)
++  scheduler AuthUser? @relation("SmsCampaignScheduler", fields: [scheduledBy], references: [id], onDelete: Restrict)
++  canceller AuthUser? @relation("SmsCampaignCanceller", fields: [cancelledBy], references: [id], onDelete: Restrict)
++  recipients SmsCampaignRecipient[]
++  @@map("sms_campaigns")
 +}
 +
 +enum SmsCampaignDeliveryStatus {
@@ -268,36 +1139,29 @@
 +  skipped
 +}
 +
-+model OutboxEvent {
-+  id             String    @id @default(uuid()) @db.Uuid
-+  topic          String
-+  payload        Json
-+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-+  availableAt    DateTime  @default(now()) @map("available_at") @db.Timestamptz(3)
-+  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz(3)
-+  enqueuedAt     DateTime? @map("enqueued_at") @db.Timestamptz(3)
-+  processedAt    DateTime? @map("processed_at") @db.Timestamptz(3)
-+  deadLetteredAt DateTime? @map("dead_lettered_at") @db.Timestamptz(3)
-+  attempts       Int       @default(0)
-+  lastErrorCode  String?   @map("last_error_code")
-+  consumedEvents ConsumedEvent[]
-+  receipt FoundationReceipt?
-+  @@map("outbox_events")
++model SmsCampaignRecipient {
++  campaignId String @map("campaign_id") @db.Uuid
++  userId String @map("user_id") @db.Uuid
++  contactRevision Int @map("contact_revision")
++  status SmsCampaignDeliveryStatus @default(queued)
++  targetDigest String? @map("target_digest") @db.Char(64)
++  providerId String? @unique @map("provider_id") @db.VarChar(120)
++  sendingAt DateTime? @map("sending_at") @db.Timestamptz(3)
++  checkedAt DateTime? @map("checked_at") @db.Timestamptz(3)
++  lastCode String? @map("last_code") @db.VarChar(80)
++  campaign SmsCampaign @relation(fields: [campaignId], references: [id], onDelete: Restrict)
++  user AuthUser @relation(fields: [userId], references: [id], onDelete: Restrict)
++  @@id([campaignId, userId])
++  @@index([status, campaignId])
++  @@index([sendingAt])
++  @@map("sms_campaign_recipients")
 +}
 +
-+model ConsumedEvent {
-+  consumer    String
-+  eventId     String    @map("event_id") @db.Uuid
-+  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(3)
-+  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-+  @@id([consumer, eventId])
-+  @@map("consumed_events")
-+}
-+
-+model FoundationReceipt {
-+  eventId    String   @id @map("event_id") @db.Uuid
-+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
-+  event OutboxEvent @relation(fields: [eventId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-+  @@map("foundation_receipts")
-+}
-+
+ model SmsReminderCancellation {
+   reminderId String @id @map("reminder_id") @db.Uuid
+   actorId String @map("actor_id") @db.Uuid
+@@ -1925,4 +2278,3 @@
+   @@index([actorId, createdAt])
+   @@map("sms_reminder_cancellations")
+ }
+-

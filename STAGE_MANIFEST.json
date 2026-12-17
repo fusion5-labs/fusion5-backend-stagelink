@@ -1,371 +1,691 @@
 {
-  "stage": 0,
-  "stage_name": "00_Base_Project_Scaffolding",
-  "role": "Base / initial first commit",
-  "suggested_branch": "main",
+  "stage": 5,
+  "stage_name": "05_Member5_Hettiarachchi_Admin_AI",
+  "role": "Hettiarachchi — Admin & AI",
+  "suggested_branch": "feature-admin",
   "operations": [
-    {
-      "path": ".dockerignore",
-      "action": "write",
-      "sha256": "77a1532d05a052c22cd77cafc6297deec84bfeabda186f9c97f2dca5ecd95e4e",
-      "previous_sha256": null
-    },
-    {
-      "path": ".github/workflows/backend.yml",
-      "action": "write",
-      "sha256": "7c15e38f10c1731f73694c0f96e8540f8e36c30d149449a4a4fc5c14a0d1ebcd",
-      "previous_sha256": null
-    },
-    {
-      "path": ".gitignore",
-      "action": "write",
-      "sha256": "34e97b2f19461f3784f7bd0f54079ec70b74fcfb81f59c570b0a77d737495cf8",
-      "previous_sha256": null
-    },
-    {
-      "path": "AGENTS.md",
-      "action": "write",
-      "sha256": "6eabebe82d0f90258f9cd68338a7a4b98da8811129af4e1af4747a7c653e6ada",
-      "previous_sha256": null
-    },
     {
       "path": "README.md",
       "action": "write",
-      "sha256": "45c44c7752a39571c6a4c61a1d6b0a62fc1a4d14d327490daae57bbff0866273",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "d46316928468bc446852257b0a9590d5b7edae748074526615930c6112a422e9"
+      "sha256": "d46316928468bc446852257b0a9590d5b7edae748074526615930c6112a422e9",
+      "previous_sha256": "45c44c7752a39571c6a4c61a1d6b0a62fc1a4d14d327490daae57bbff0866273"
     },
     {
-      "path": "backend/.env.example",
+      "path": "backend/ai/.dockerignore",
       "action": "write",
-      "sha256": "b4e3d923183a4a4149403c85e0a007e8868a4ecd8e99dd6f4a07bd9b9623313e",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/.node-version",
-      "action": "write",
-      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/Dockerfile",
-      "action": "write",
-      "sha256": "e5c376a099a2ae9ed77134b2e6ea7297817a598ba0319896d9236bee7ffb6265",
+      "sha256": "372c63b6ef2fa02335d6ae12ddd8161e15f7ce6c3b90980335221971b4309a48",
       "previous_sha256": null
     },
     {
       "path": "backend/ai/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/ai/Dockerfile",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "105674f4b0744485a62ec8d2dd309355fe6341ee3ef4b60d3d5e687dba7febb1",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/app/__init__.py",
+      "action": "write",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/app/embeddings.py",
+      "action": "write",
+      "sha256": "e8f723cae5d6b584757f1f96a388fc36c91fe687131bfdc6391c6b6e70de86b5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/app/main.py",
+      "action": "write",
+      "sha256": "ad0fa69150a9d17fb0a9fe22f43239ae9abce4bf3d0abd07f841b8fa250bea65",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/app/preview.py",
+      "action": "write",
+      "sha256": "3f2205ebc39a4c238c791998225bbec606ff46f607b4c74e110303d0d2031f4e",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/pyproject.toml",
+      "action": "write",
+      "sha256": "ff638d3b04f804fbe5bedffef92a1b5d187df8a3c10756f94f5b9d59ef66d2be",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/tests/test_embeddings.py",
+      "action": "write",
+      "sha256": "9d0eeacd7f735c3e590e3f01c4de978e99ca459c71dc3ee86e5e353388ded376",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/tests/test_health.py",
+      "action": "write",
+      "sha256": "f8fa5760ad35942747add3382b77151eaaf5b04e71eb60b2a58fc69df37d39d9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/tests/test_preview.py",
+      "action": "write",
+      "sha256": "612f8ece745664f4048461c00e65f260e72a589677c1a5218b3a066171db353d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/ai/uv.lock",
+      "action": "write",
+      "sha256": "16d5ffebe1101c3c0e90e78ea5361807157d20278b34137d19183d8f1cb04151",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/ai/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/ai/embedding-client.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "f4010357c7929a7279e9fa6414eb0efedcbb203f5049c3889f909320598a392c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/equipment-sources.ts",
+      "action": "write",
+      "sha256": "fcf8860bda911db9bbf773bd4a20495ed8c16620a3a2c21a3246912c6505157b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/generations.ts",
+      "action": "write",
+      "sha256": "8491fec8b4a2ca6f14e9ad722b86ab830b092a6b8e6172dc8de2cf57da2fd9e3",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/listing-embeddings.ts",
+      "action": "write",
+      "sha256": "768af8381caf38c427176f1579a97b1e4c68445b414c9c521006b5ee8e0c0138",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/operations.ts",
+      "action": "write",
+      "sha256": "432946ae00e9a6a34a572f9b0af33108694cba57d4f4ac7f682c369f73f90d04",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/preview.ts",
+      "action": "write",
+      "sha256": "031e7b8d09d287c81d75f6f60e4dd0a58673d929d88dadc5dd46ea65cdbb8292",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/prompts.ts",
+      "action": "write",
+      "sha256": "1cf8b47981ae480c734e5eb421594dfc17852d8d39868582b2a1a3ae61684e9f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/recommendation-calendar.ts",
+      "action": "write",
+      "sha256": "89b7a9ddbde1dcf97091996eefdd6b3a4f6b051a4a0ff973d76bfd602d85015e",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/recommendations.ts",
+      "action": "write",
+      "sha256": "4ac48ee1203e0493847436e1969ccc13d0caa1f936565096a52f1c6daa53810a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/rental-recommendations.ts",
+      "action": "write",
+      "sha256": "396fd284e62f048dd6a92101860cdcff5677a726589cfc0720a1d30822a1d544",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/ai/semantic-ranking.ts",
+      "action": "write",
+      "sha256": "2b26945326b3396262e787a970ed0f36fa223bf7cdfe2e5afd07b391a82d2f8a",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/app.ts",
       "action": "write",
-      "sha256": "a18ca07b79a0e15d390d09a9cad1c29d3dd1328eae454c8eb0de784f6f5ba003",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c"
+      "sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c",
+      "previous_sha256": "b18e153d289ac62208105ac23d1ab1bbdcf1492cb25a29930def04bdb9962b93"
     },
     {
-      "path": "backend/api/src/auth/.gitkeep",
+      "path": "backend/api/src/operations/analytics.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "6abe6cb72a3679241d60b4ab262f5a025d9113752a9b2d6686120b6fde01f738",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/availability/.gitkeep",
+      "path": "backend/api/src/operations/campaigns.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "1e2f10b1a8c6764890dc6e781826c5068f8c7cb5b7e0f898c9a833aeb90866a6",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/bookings/.gitkeep",
+      "path": "backend/api/src/operations/communications.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "2b2b5fca6b514690325b23783aec7dac9f18a56746241ecaa682bee1c0b4ab5a",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/catalog/.gitkeep",
+      "path": "backend/api/src/operations/maintenance.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "4fb7c45246f6b77cd23d54f37ac4a0f84dc2c7a3be093ac46f1c42cc1b67bdf9",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/events/.gitkeep",
+      "path": "backend/api/src/operations/sms-campaigns.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "9a5fefba9f43229ebe4de4c7b5bc27bd5135f7b39ec988a232317d1f91662f01",
       "previous_sha256": null
     },
     {
-      "path": "backend/api/src/main.ts",
+      "path": "backend/api/src/operations/system.ts",
       "action": "write",
-      "sha256": "b3a40bdc8018ace3813f6e4efe527f6a15619ef4dfb8e7cc89bc3127079b0a8f",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/media/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/operations/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/payments/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
-      "previous_sha256": null
-    },
-    {
-      "path": "backend/api/src/profiles/.gitkeep",
-      "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "14828e1ab9ef59b580ca11d68651af0d829a344862c73a6707ea79813a80c895",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/support/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/support/cases.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "5e7fd1564c6ef1e7f6e56b3645d2887db36dcf9b33313a6999a6174ec399c4b6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/support/realtime.ts",
+      "action": "write",
+      "sha256": "6e99ef83c8fe02632a87285ea7a66ad285374bd14d6adab67127f40099f76293",
       "previous_sha256": null
     },
     {
       "path": "backend/api/src/verification/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/verification/cases.ts",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "58cf5712cfd0ce42399147ff74750efe00fc66f31d66aa8319b9a7fdac751f1b",
       "previous_sha256": null
     },
     {
-      "path": "backend/package-lock.json",
+      "path": "backend/prisma/migrations/20261113070000_public_announcements/migration.sql",
       "action": "write",
-      "sha256": "a0433c24d1593d644766a3875f88962b7d9ffacd52d1640ebc97ca2bf450b1cd",
+      "sha256": "664e6a80e9a0901ca646cb6d250add04cdbbde78fecedf3af4a00d0d1333485c",
       "previous_sha256": null
     },
     {
-      "path": "backend/package.json",
+      "path": "backend/prisma/migrations/20261113150000_provider_decisions/migration.sql",
       "action": "write",
-      "sha256": "44555779af1a3a41b280e767bda7362eacb4f604af0ebfad51cbd7993a39d46f",
+      "sha256": "7712ac605a0ac91535512c4296fe72e7626ee4a7071d768f00eb9233c79c620c",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma.config.ts",
+      "path": "backend/prisma/migrations/20261114004500_ai_operations/migration.sql",
       "action": "write",
-      "sha256": "f33a7b4fdb905fd54fcd6ade54e278f4a849dde770b5541a5796364be7269558",
+      "sha256": "4370df21336684f601c23fab17ae1ca808f2f03e5df0bbc4b2d030ecbecf6d8e",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/20261101000000_foundation/migration.sql",
+      "path": "backend/prisma/migrations/20261114010000_ai_prompt_versions/migration.sql",
       "action": "write",
-      "sha256": "33cf87c4757f80a73fd0d777b0f5fbb5afb2750e5c8d6fe5cdcfb8c4844c2590",
+      "sha256": "d668b4cc2f4f630504f4031d4aa506af1188219c82cbcb78034362c8ca2b3d02",
       "previous_sha256": null
     },
     {
-      "path": "backend/prisma/migrations/migration_lock.toml",
+      "path": "backend/prisma/migrations/20261114011500_recommendation_runs/migration.sql",
       "action": "write",
-      "sha256": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+      "sha256": "fbac644f2dd0439681ae79d166d470044cd17617cecd1345ce8c5f10ca586265",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114013000_provider_verification/migration.sql",
+      "action": "write",
+      "sha256": "4a9e4b8c24b8618912a2932e3d88816e54f526df6fa088a6e58981ab64f1c446",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114014500_support_cases/migration.sql",
+      "action": "write",
+      "sha256": "685ff0ba155c885aa40eb53bf722e8d8b73d3b527ef94ef047ac76efbe8bf092",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114024500_system_controls/migration.sql",
+      "action": "write",
+      "sha256": "710877f96582ad45ac81f656e6ba16d78151bf19e099097502ed332081e32928",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114030000_promotional_campaigns/migration.sql",
+      "action": "write",
+      "sha256": "63cc41ad36d6837d2788700ea0a2c4621eaf89814751f90c573387b42afe2cc5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114031500_analytics_indexes/migration.sql",
+      "action": "write",
+      "sha256": "68245d5abf11fdcfb256d239ab4109316f582b0a4617e5becc0feb0e595e2a0a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114033000_campaign_delivery/migration.sql",
+      "action": "write",
+      "sha256": "6422ff89298ac578913ce87379c63c243a84e5fcf751c610e6c451ea71730ac8",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261115090000_ai_preview_usage/migration.sql",
+      "action": "write",
+      "sha256": "088f91b3ca7eff348d5dbf70babf72d525aff2056c00954b899ed3d0a6b32fe0",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261115120000_ai_usage_nullable_tokens/migration.sql",
+      "action": "write",
+      "sha256": "6972138840f7dc90fef33e2406b391ee4fe65aa33c665fd0e21b7c4f97b88a35",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261115130000_artist_generation_jobs/migration.sql",
+      "action": "write",
+      "sha256": "097af6560bd23b8b34f668e1c025458a8104f333f6518156abdfb875d68fa680",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116100000_listing_embeddings/migration.sql",
+      "action": "write",
+      "sha256": "8258446b1c3777d71bbc7af38ee62ff1543b5ac174a576c115ec9b7dd927b089",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116113000_semantic_recommendations/migration.sql",
+      "action": "write",
+      "sha256": "9896e55a1e9e89ba38568c2c62f7e8f170160b3c17da91974cbec7723290ef63",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261121010000_promotional_sms/migration.sql",
+      "action": "write",
+      "sha256": "3c617769dc08d762f76e79e49492f52afb5c3f71dca269dc3682c44cadc77730",
       "previous_sha256": null
     },
     {
       "path": "backend/prisma/schema.prisma",
       "action": "write",
-      "sha256": "e6ae36c0dc0a0fb30ad87f2b1b24fc5eb8a3693825738fd805cc9bd4765b23ed",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929"
+      "sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929",
+      "previous_sha256": "167266b73f5341209321cd3304e089b83d036edef41e1b5aca569764b6f5ddaa"
     },
     {
-      "path": "backend/scripts/check-integration.sh",
+      "path": "backend/scripts/ai-model-smoke.ts",
       "action": "write",
-      "sha256": "dd9f68af84c89a76b8c592751eae559285af5ee061b6f51b90c815427a282112",
+      "sha256": "921caebddcff20c3c78c985a729a018822f537c2642917a4b2190283f3fe5ee0",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-postgres-restore.sh",
+      "path": "backend/scripts/bootstrap-admin.ts",
       "action": "write",
-      "sha256": "fe6bdcd6faa606af92b4cb1ef42f522d2d7a1edb7ba4adb3f62f859946f6c080",
+      "sha256": "a7d608bea114e563448311eb6619431faff0263bbcce6c610c2856d5e382ca10",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/check-preview-postgres-restore.sh",
+      "path": "backend/scripts/capture-recommendation-evaluation.ts",
       "action": "write",
-      "sha256": "0140e5e736f1b4e813b38ee7c887c551a76045618648550db87eb5aea127f898",
+      "sha256": "70b5ab4dc2919464dd13b22c2235ddce60ad7e92d37df4315b1c0782a8610b6e",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/generate-migration-version.mjs",
+      "path": "backend/scripts/communications-smoke.ts",
       "action": "write",
-      "sha256": "24b265aa5141b7ff695bfe26e1216d920814a4cf3d41506b872fd7298e4be02e",
+      "sha256": "d55c32013850bda1427776c7f56f9c4d14fd7e498231c06c84c2d2c00ddadd6b",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/ping.ts",
+      "path": "backend/scripts/evaluate-recommendations.ts",
       "action": "write",
-      "sha256": "5bf7a116a165c0e0302e11f99210f21e02f95261bf17c5a7450b57610b7812a1",
+      "sha256": "2c6a65941338eef6a33b86cbad295c702b855e12959b51fed138acf8f280fec9",
       "previous_sha256": null
     },
     {
-      "path": "backend/scripts/setup-env.mjs",
+      "path": "backend/scripts/openapi.ts",
       "action": "write",
-      "sha256": "f725bfd720a7ba8222f16e4346c466ff2344c3b7542cf74ca2d267f68178f63f",
+      "sha256": "1e4cce4dd5b325f07ed8419ebb116add3c0f757a4592bd5c0739a0172c690aa3",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/config.ts",
+      "path": "backend/scripts/release-readiness-check.ts",
       "action": "write",
-      "sha256": "d395f1cc899ef1d24e70dc79f49f548462f685de87cf14db13fd0d7d4ab27019",
+      "sha256": "5e8eb89b0640e1928abde607f6e8d65908feabc76014d2f2a5a6f81efbee83d7",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/database-clock.ts",
+      "path": "backend/scripts/support-websocket-smoke.ts",
       "action": "write",
-      "sha256": "643bae60fea124c5d900764b591a112050e7d517224c8cc3ad13e81c922139e2",
+      "sha256": "a9923460b96190e7345b7dd1b500424f42b9011168feb1e4cd34edee018700f5",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/log.ts",
+      "path": "backend/scripts/verification-pdf-smoke.ts",
       "action": "write",
-      "sha256": "868381e0b137d02779a7e8fd34c9beaefd6f1ec729249fbce21ff421547212ec",
+      "sha256": "9585468806b1c4fbe021975cbeec4431c6946bc5e3920b7f6e2015b42daa1be0",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/outbox.ts",
+      "path": "backend/shared/ai-health.ts",
       "action": "write",
-      "sha256": "f8bc90bd36b44cf7abf703a705d6b655c68316f52d6216f81e3738b5c9f29b8c",
+      "sha256": "b9e3052ca2502f0025a09b565cf9745de46572542c8ba4c23f99f67c3fb25633",
       "previous_sha256": null
     },
     {
-      "path": "backend/shared/resources.ts",
+      "path": "backend/shared/campaign-delivery.ts",
       "action": "write",
-      "sha256": "4288f992aaf558c05544a0c9f00459b1226538dcb3906cb9e0f2b9f77402a823",
+      "sha256": "47255946f6e25ca16b9bdddf68434e69ed77e68c39c38b6bb39c0e6fe917605e",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/browser-headers.integration.ts",
+      "path": "backend/shared/communications.ts",
       "action": "write",
-      "sha256": "83ee13a9b6c8514b53ba9a3d1bd471268f74f7202a9c7c8cfd6d08bf957b6ef5",
+      "sha256": "ace09d40d1047bab1bc48f4b1842d7f59e1157a8816ea2d282c6e112606edf94",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/config.test.ts",
+      "path": "backend/shared/promotional-sms.ts",
       "action": "write",
-      "sha256": "dfead922664ee9a075a7c4b81e257b14e0013dbd01d669885caffdabf06a2d4b",
+      "sha256": "0a9d505d6dcafd6a28ad8bb1fc8bd7bfdf94f4617a57a561da2f512cb1f06123",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/outbox.integration.ts",
+      "path": "backend/shared/promotional-unsubscribe.ts",
       "action": "write",
-      "sha256": "703baba1c3de3ebca27c8ad67c0a13b0a91ee61b496f01ccc38d9d56fce86108",
+      "sha256": "a6c9fdb2a3de2530e1b201a8334f6aa5bf77cafac359a7aded8c4298bddb0372",
       "previous_sha256": null
     },
     {
-      "path": "backend/tests/setup-env.test.ts",
+      "path": "backend/tests/ai-generations.integration.ts",
       "action": "write",
-      "sha256": "131697eaabd395aa94a27ecdb87dd8b3441d0ccb11197b61b3a17003eb502137",
+      "sha256": "c285a5680082117f8b26ec7c4dd7d599135786d955a1651af9ff44c025247a5a",
       "previous_sha256": null
     },
     {
-      "path": "backend/tsconfig.json",
+      "path": "backend/tests/ai-model-smoke.test.ts",
       "action": "write",
-      "sha256": "c1f75b52d4f3b0142915de76f5dc5475e2902a485682e1fff150ccee9a503373",
+      "sha256": "6e4a1aeda35854a9fd4a182da2625ee76e14b9977976cf014b03a6b2eb29de4c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/ai-operations.test.ts",
+      "action": "write",
+      "sha256": "c54a3a8dd97b9a2141fcb82a9475841b2a2ae34088dc2fee74d813e951a530aa",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/ai-preview.integration.ts",
+      "action": "write",
+      "sha256": "82d2d954f15deb341236455cdc9fc216ad59060900091ac1419165c02484374a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/ai-prompts.test.ts",
+      "action": "write",
+      "sha256": "8b554050313d5c28c2ddcb59c2a885cf4b33a7af54445fcb461e118633859060",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/analytics.test.ts",
+      "action": "write",
+      "sha256": "18e5ef7bac9423d295fd8f30f14ae16deda382e34fccbe8cfe9dbd9343cbf424",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/artist-recommendation-availability.integration.ts",
+      "action": "write",
+      "sha256": "115fc2b232821820b9e67ab4d0e4541f5a5d9657dd03cd0a4572ccc19b7f16c4",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/campaigns.test.ts",
+      "action": "write",
+      "sha256": "b5ab61c8dce16a5745a3cedbbe3c537cd2466d800773c589eb9bea41deaafda8",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/communications.integration.ts",
+      "action": "write",
+      "sha256": "121bc0a81aa0d1491d7d76dc39127b83702a90e3ceac09440dd36a8b2efc7814",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/communications.test.ts",
+      "action": "write",
+      "sha256": "f02d5e2d18f6cfc7730c25f39656f7942c87c7e2fdf2644696c9cd0c8ac4855b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/equipment-sources.integration.ts",
+      "action": "write",
+      "sha256": "b0787d623108c022e7068e00f39fa8166fabfef770b85dfba4c763b271b2d79f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/listing-embeddings.integration.ts",
+      "action": "write",
+      "sha256": "05000e5e72cfc349f56718e55ea6d11f3e04dd36cade8b6bf9708b0c3b9eef81",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/maintenance-cancellation.integration.ts",
+      "action": "write",
+      "sha256": "a2c237eba0a163bf947239ba6d3a2017c382a41615ec389f7ec0bc87f5c68407",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/maintenance.test.ts",
+      "action": "write",
+      "sha256": "a27bd30e846f7db90231517a88c5386bcd92eb07d3f032507b75202284f72efc",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/promotional-sms.integration.ts",
+      "action": "write",
+      "sha256": "b14e7a407a10b44ed30c92478bb2104ce36185b7bd0da3452f5fbc6fd93a01fc",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/promotional-sms.test.ts",
+      "action": "write",
+      "sha256": "af6ce1ae29732d957b9d3a6053f7cacb7c46a7dc499e49458606cb6c640bc74c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/release-readiness-check.test.ts",
+      "action": "write",
+      "sha256": "56412e1a67175e255cb68dc93c791a90e798829fdd9f1edc3e0805d795d55718",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/rental-recommendations.integration.ts",
+      "action": "write",
+      "sha256": "c6d8c187047a76a019a71c736273a515e306824a99f6da1675eeff1566323ec3",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/representative-ranking.integration.ts",
+      "action": "write",
+      "sha256": "587fdc2c6bbdc7cf842dcf9777fef90eb92c1a72c09dc841486939cdd1fe63a8",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/semantic-ranking.test.ts",
+      "action": "write",
+      "sha256": "a5d9396f1ba6fb435f019508f98f0baad28849fb31514399b385d0281f5713ee",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/semantic-recommendations.integration.ts",
+      "action": "write",
+      "sha256": "24ac2bb34fec01ed2ff01e3f26fd0c0a4ad9fe2360c239d8a037670fa099c0c9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/sms-delivery-smoke.test.ts",
+      "action": "write",
+      "sha256": "dd21c1592fe8ca2bb0a78f0f44afb6ef4328983b61d01913d77184556f1b0874",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/support-assignee.integration.ts",
+      "action": "write",
+      "sha256": "068f4304b7706cff0159648d806246f7a5df43845d1119317d3290718cf4f2bd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/support-pdf.integration.ts",
+      "action": "write",
+      "sha256": "2d1a601ffb93c8cc475b905880e6a92dc449b7bf3097b19998f8b833eb51b1d4",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/support-realtime.integration.ts",
+      "action": "write",
+      "sha256": "ec49807a16c995089d3ad907ee6594aed96a6b8bbc4683f4af20d0d2169df270",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/system-controls.integration.ts",
+      "action": "write",
+      "sha256": "d9e53d67bdd2dc5175a4f5127610a7ef1781c11c9df08505bebc0de14cf6d22f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/verification-pdf-smoke.test.ts",
+      "action": "write",
+      "sha256": "8adcb9550021cc9eb64780343843883ca4789a2bd4c959c8d2aad1e77a250c45",
       "previous_sha256": null
     },
     {
       "path": "backend/worker/src/main.ts",
       "action": "write",
-      "sha256": "3038815e3cbcb74084de734577dcbc8d67a5dd84533bedc5cbc5401563f9b96f",
-      "previous_sha256": null,
-      "allowed_integrated_sha256": "340a2e02750e8b6dfb6917da77acd35b5cbc05314f740a0a80985cc7a5c88da5"
+      "sha256": "340a2e02750e8b6dfb6917da77acd35b5cbc05314f740a0a80985cc7a5c88da5",
+      "previous_sha256": "43c3eb0323153d8ceb7354977bb1d1c1d723383ea0aa99b59623b55ec6c591ad"
     },
     {
       "path": "contracts/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "contracts/openapi.json",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "a693c2f1bccee25dfdfdd726b22094d10af9a20c1f1d7f56f638aae201f60aa1",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/ADR-001-foundation.md",
+      "path": "docs/backend/PROGRESS.md",
       "action": "write",
-      "sha256": "403aab2f5cac70ba0d1ca35deb729c9982b01450692f643e12fbb36f4c8e31fd",
+      "sha256": "36e6fab2391f6f21b9070481247e0cd483fca40ca2c97519fedb94258c6bc9b2",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/HOSTING.md",
+      "path": "docs/backend/Promotional-SMS.md",
       "action": "write",
-      "sha256": "bfcc2966d893381ccee10d218bd46b4a67e3dd7a3dcebe9a52c2e1f9752ea4bd",
+      "sha256": "2b57056340a4803b2b837d1d715b21c39498881652fceca03bf14249d321ab5d",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/baseline.json",
+      "path": "docs/backend/README.md",
       "action": "write",
-      "sha256": "27842ad25be99c404eb616b82d2e33a6d8a0c8da6719ce470d205dad368a40eb",
+      "sha256": "b0f3b338c44f554e2aba9ceffbdf4efe4a9a5e62344cb7a3499c4fbc92250ff8",
       "previous_sha256": null
     },
     {
-      "path": "docs/backend/foundation-validation.json",
+      "path": "docs/backend/StageLink-Backend-Implementation-Plan.md",
       "action": "write",
-      "sha256": "f298f6b0f4375c07cb9f8d791134245f8a63fb58b94c77204819c50773aa12ef",
+      "sha256": "af620dc044746391c220990f44731cdb83bce2f5ed1c771b5761cf8fdd050b18",
       "previous_sha256": null
     },
     {
-      "path": "infra/.env.example",
+      "path": "docs/backend/StageLink-Completion-Backlog.md",
       "action": "write",
-      "sha256": "ad1a3b42f5bfe6d5c0f646df10c7ee68c68e2a5bdefa7d013073a1b7e4034a7a",
+      "sha256": "bef0253f803d837af1b2b6427da4bf5287e2b0222c943a843b6f1d7179824396",
       "previous_sha256": null
     },
     {
-      "path": "infra/Caddyfile.stagelink",
+      "path": "docs/backend/Support-Assignee-Notifications.md",
       "action": "write",
-      "sha256": "63287b72e48bd25a36be127d9dbc3e3d44efa4ffc2d5e481d70b4ab0e5b40d33",
+      "sha256": "6c0b571d129f003a4d69884c4e7d564f7fd0a0e483730797652a16054bf95d57",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.backend.yml",
+      "path": "docs/backend/Support-Realtime.md",
       "action": "write",
-      "sha256": "ddfffef1d32a810f562d9b9fa7ce9b866bb8e114bcc65c2983e015e12095db5f",
+      "sha256": "d0c5207ac1bcbf7d7b643933a37ad8e3446b256d146136bb0d78c75297fe27eb",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.hosted.yml",
+      "path": "docs/backend/UI-Backend-Coverage.csv",
       "action": "write",
-      "sha256": "6547f91ac5f9c043c4c0f8aa1dc084108b97d58ecfa5b99d322dc5eb09d78e3b",
+      "sha256": "8d1ad903afd46e4ffa1139f27d3f321baf102e69e3ad6887300c676ccf4b9b4f",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.preview-funnel.yml",
+      "path": "docs/backend/backend-backlog.json",
       "action": "write",
-      "sha256": "0bf81f1bda44c315cd12b5c84b8e6e04ad647cd866dad9e79db89765d849b24f",
+      "sha256": "bded19c03e67d0e63d2d17316bdb9abb876ac611d3d4fd3978f54a6ef69eee4b",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.smtp-relay.yml",
+      "path": "docs/backend/source-action-inventory.json",
       "action": "write",
-      "sha256": "c60eb4dd69efdb5a7e7ba0472c82bc19e686478fbdf64f716d751f0946d194b0",
+      "sha256": "ec8d4581471d17cbd49469b371283d365c758fddd9fa24d1152e68d49890a190",
       "previous_sha256": null
     },
     {
-      "path": "infra/compose.test.yml",
+      "path": "docs/backend/ui-backend-coverage.json",
       "action": "write",
-      "sha256": "48f1ce62e473e6c8ec9f4543d187d3b3c3ab0702d4d1739f1a23d45ea7265605",
+      "sha256": "72c3b0ad489272837becd1c48f92062931ea1123930651212b9e54691e950f69",
       "previous_sha256": null
     },
     {
       "path": "packages/contracts/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "packages/contracts/README.md",
       "action": "write",
-      "sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b",
+      "sha256": "4e9706e2cf8d32bfa48464b19e9e76627ba89d2f8e426cfddd14f83b8be0ca5b",
+      "previous_sha256": null
+    },
+    {
+      "path": "packages/contracts/src/api.d.ts",
+      "action": "write",
+      "sha256": "710a8e50e687ecbba1a4fa207b3f6df2132ac21b30d8c3858b2e2b4f3e403658",
       "previous_sha256": null
     }
   ],
-  "dedicated_file_count": 40,
-  "shared_snapshot_file_count": 3,
-  "placeholder_deletions": 0,
+  "dedicated_file_count": 103,
+  "shared_snapshot_file_count": 4,
+  "placeholder_deletions": 6,
   "source_snapshot_sha256": "d4607d39f0a91b247650107447b03cf40824ed96bf7b9f1dd35e2afba569244e",
   "manifest_version": 2
 }

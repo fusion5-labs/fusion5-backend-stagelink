@@ -1,21 +1,17 @@
-// Matching final worker lines for Base / initial first commit
+// Matching final worker lines for Hettiarachchi — Admin & AI
 // Reference only: the cumulative executable worker is in project/backend/worker/src/main.ts at its shared stages.
 
-// final worker line 5
-import { closeResources, databaseMatchesBuild, readiness, resources } from '../../shared/resources.js';
-// final worker line 6
-import { consume, dispatchBatch, QUEUE } from '../../shared/outbox.js';
-// final worker line 26
-    return schemaCheck ??= databaseMatchesBuild(deps.db).finally(() => { schemaCheck = undefined; });
-// final worker line 45
-  const queue = new Queue(QUEUE, { connection: publisher, defaultJobOptions: {
-// final worker line 48
-  const worker = new Worker(QUEUE, async (job, token) => {
-// final worker line 58
-  queue.on('error', () => log('queue.error', { code: 'QUEUE_CONNECTION_ERROR' }));
-// final worker line 76
-      await dispatchBatch(deps.db, queue);
-// final worker line 80
-    catch { log('outbox.scan_failed', { code: 'DATABASE_OR_QUEUE_UNAVAILABLE' }); }
-// final worker line 118
-    const health = await readiness(deps);
+// final worker line 15
+import { processPromotionalSms } from '../../shared/promotional-sms.js';
+// final worker line 16
+import { processPromotionalEmail } from '../../shared/campaign-delivery.js';
+// final worker line 96
+  async function scanCampaigns() {
+// final worker line 101
+      await processPromotionalEmail(deps.db, config, mailer);
+// final worker line 102
+      await processPromotionalSms(deps.db, config);
+// final worker line 107
+  const campaignTimer = setInterval(() => void scanCampaigns(), 3000);
+// final worker line 108
+  void scanCampaigns();
