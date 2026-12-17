@@ -1,0 +1,64 @@
+--- previous/backend/api/src/app.ts
++++ stage4/backend/api/src/app.ts
+@@ -10,6 +10,10 @@
+ import { log } from '../../shared/log.js';
+ import { AuthService } from './auth/service.js';
+ import { makeSmsContactsController } from './operations/sms-contacts.js';
++import { makeNotificationsController } from './operations/notifications.js';
++import { makeSmsRemindersController } from './operations/sms-reminders.js';
++import { makeRemindersController } from './operations/reminders.js';
++import { makeArbitrationController } from './bookings/arbitration.js';
+ import { makeAuthController } from './auth/controller.js';
+ import { makeProfileControllers } from './profiles/controller.js';
+ import { makeMediaControllers } from './media/controller.js';
+@@ -26,6 +30,29 @@
+ import { makeAvailabilityControllers } from './availability/calendars.js';
+ import { makeDamageClaimsController } from './bookings/damage-claims.js';
+ import { makeInspectionsController } from './bookings/inspections.js';
++import { makeReviewsController } from './bookings/reviews.js';
++import { makeRefundsController } from './bookings/refunds.js';
++import { makeDocumentsController } from './bookings/documents.js';
++import { makeCompletionController } from './bookings/completion.js';
++import { makeBookingRequestsController } from './bookings/requests.js';
++import { makeQuotationsController } from './bookings/quotations.js';
++import { attachBookingChat } from './bookings/chat-socket.js';
++import { makeBookingChat, makeBookingMessagesController } from './bookings/messages.js';
++import { makePayoutsController } from './payments/payouts.js';
++import { makePaymentReconciliationController } from './payments/reconciliation.js';
++import { makePaymentCapabilitiesController } from './payments/capabilities.js';
++import { makePaymentOrdersController } from './payments/orders.js';
++import { makePayHereRefundExecutionController } from './payments/payhere-refunds.js';
++import { makeManualPayHereRefundController } from './payments/manual-payhere-refunds.js';
++import { makeManualArbitrationFeesController } from './payments/manual-arbitration-fees.js';
++import { makePayHereController } from './payments/payhere.js';
++import { makeStripeRefundExecutionController } from './payments/stripe-refunds.js';
++import { makeRefundAuditController } from './payments/refund-audit.js';
++import { makeStripePayoutTransfersController } from './payments/stripe-payouts.js';
++import { makeStripeDestinationsController } from './payments/stripe-destinations.js';
++import { makeStripeCapabilitiesController } from './payments/stripe-capabilities.js';
++import { makeStripeArbitrationFeesController } from './payments/stripe-arbitration-fees.js';
++import { makeStripeController } from './payments/stripe.js';
+ import { MediaStore } from '../../shared/media-store.js';
+ import { PublicError } from './auth/errors.js';
+ 
+@@ -82,8 +109,11 @@
+   }
+   const auth = new AuthService(config, dependencies);
+   const mediaStore = new MediaStore(config);
+-  @Module({ controllers: [HealthController, makeAuthController(auth), makeSmsContactsController(auth), ...makeProfileControllers(auth), ...makeMediaControllers(auth, mediaStore), ...makeGigControllers(auth), DiscoveryIntentController, ...makeRentalControllers(auth), makeInventoryController(auth), ...makeRentalGalleryControllers(auth), makePublicFeedController(dependencies.db), makeEventBriefController(auth), makeSavedItemsController(auth), makeDraftsController(auth), makeInquiriesController(auth), ...makeAvailabilityControllers(auth), makeInspectionsController(auth), makeDamageClaimsController(auth)] })
++  let realtime: ReturnType<typeof attachBookingChat> | undefined;
++  const chat = makeBookingChat(auth, change => realtime?.notify(change));
++  @Module({ controllers: [HealthController, makeAuthController(auth), makeArbitrationController(auth), makeRemindersController(auth), makeSmsRemindersController(auth), makeNotificationsController(auth), makeSmsContactsController(auth), ...makeProfileControllers(auth), ...makeMediaControllers(auth, mediaStore), ...makeGigControllers(auth), DiscoveryIntentController, ...makeRentalControllers(auth), makeInventoryController(auth), ...makeRentalGalleryControllers(auth), makePublicFeedController(dependencies.db), makeEventBriefController(auth), makeSavedItemsController(auth), makeDraftsController(auth), makeInquiriesController(auth), ...makeAvailabilityControllers(auth), makeBookingRequestsController(auth), makeQuotationsController(auth), makeBookingMessagesController(auth, chat), makeCompletionController(auth), makeRefundsController(auth), makeDocumentsController(auth, mediaStore), makeReviewsController(auth, mediaStore), makeInspectionsController(auth), makeDamageClaimsController(auth), makePaymentOrdersController(auth), makePaymentCapabilitiesController(auth), makePaymentReconciliationController(auth, mediaStore), makePayoutsController(auth), makePayHereController(auth), makePayHereRefundExecutionController(auth), makeManualPayHereRefundController(auth, mediaStore), makeStripeController(auth), makeStripeCapabilitiesController(auth), makeStripeDestinationsController(auth), makeStripePayoutTransfersController(auth), makeStripeRefundExecutionController(auth), makeRefundAuditController(auth, mediaStore), makeStripeArbitrationFeesController(auth), makeManualArbitrationFeesController(auth)] })
+   class AppModule {
++    beforeApplicationShutdown() { realtime?.close(); }
+     async onApplicationShutdown() { mediaStore.close(); await closeResources(dependencies); }
+   }
+   const app = await NestFactory.create(AppModule, { logger: false, rawBody: true });
+@@ -110,6 +140,7 @@
+   const document = openApi(app);
+   // Interactive documentation is local/development-only; committed JSON is the contract.
+   if (config.NODE_ENV !== 'production') SwaggerModule.setup('api/docs', app, document);
++  realtime = attachBookingChat(app.getHttpServer(), auth, chat);
+   app.enableShutdownHooks();
+   return { app, document };
+ }

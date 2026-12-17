@@ -1,0 +1,1121 @@
+--- previous/backend/prisma/schema.prisma
++++ stage4/backend/prisma/schema.prisma
+@@ -1,4 +1,4 @@
+-// Cumulative, generated integration snapshot for stage 3.
++// Cumulative, generated integration snapshot for stage 4.
+ // NOT an original historical schema revision. All migrations remain untouched.
+ 
+ generator client {
+@@ -312,6 +312,10 @@
+   mail AuthMail[]
+   profile MemberProfile?
+   providers ProviderProfile[]
++  payout PayoutDestination?
++  payoutVersions PayoutDestinationVersion[]
++  linkedStripeDestinations StripePayoutDestinationLink[] @relation("StripeDestinationLinker")
++  endedStripeDestinations StripePayoutDestinationLink[] @relation("StripeDestinationEnder")
+   pendingEmail PendingEmailChange?
+   assets Asset[]
+   portfolio PortfolioItem[]
+@@ -324,16 +328,59 @@
+   customerInquiries Inquiry[] @relation("InquiryCustomer")
+   providerInquiries Inquiry[] @relation("InquiryProvider")
+   inquiryMessages InquiryMessage[]
++  bookingMessages BookingMessage[]
++  bookingMessageReads BookingMessageRead[]
+   availability AvailabilityCalendar?
++  authoredQuotations BookingQuotation[] @relation("QuotationAuthor")
++  reviewedStripeCaptureRefunds StripeReviewedCaptureRefund[]
++  decidedQuotations BookingQuotation[] @relation("QuotationDecider")
++  createdPayouts PayoutOrder[]
++  payoutHoldEvents BookingPayoutHold[]
+   submittedInspections EquipmentInspectionReport[] @relation("InspectionSubmitter")
+   decidedInspections EquipmentInspectionReport[] @relation("InspectionDecider")
+   marketingEmailPreference MarketingEmailPreference?
++  bookingReminders BookingReminder[]
++  bookingSmsReminders BookingSmsReminder[]
++  notifications Notification[]
++  notificationPreferences NotificationPreference?
+   smsContact SmsContact?
+   smsVerifications SmsVerification[]
+   smsConsentEvents SmsConsentEvent[]
++  smsReminderCancellations SmsReminderCancellation[]
++  reminderActions ReminderAdminAction[]
++  paymentRecoveries PaymentRecoveryAction[]
++  stripeRefundExecutions StripeRefundExecution[]
++  stripePayoutTransfers StripePayoutTransfer[] @relation("StripeTransferSubmitter")
++  stripePayoutRetryApprovals StripePayoutTransfer[] @relation("StripeTransferRetryReviewer")
++  stripeBankPayoutSettlements StripeBankPayoutSettlement[] @relation("StripeBankSettlementActor")
++  stripeBankPayoutReviews StripeBankPayoutSettlement[] @relation("StripeBankSettlementReviewer")
++  stripeArbitrationFees StripeArbitrationFeeSettlement[] @relation("StripeArbitrationFeeActor")
++  stripeArbitrationFeeReviews StripeArbitrationFeeSettlement[] @relation("StripeArbitrationFeeReviewer")
++  payoutDestinationRepairs PayoutDestinationRepair[]
++  manualSandboxPayouts ManualSandboxPayout[] @relation("ManualSandboxPayoutRecorder")
++  manualSandboxPayoutReviews ManualSandboxPayout[] @relation("ManualSandboxPayoutReviewer")
++  manualSandboxPayoutReversals ManualSandboxPayoutReversal[]
++  payHereRefundExecutions PayHereRefundExecution[]
++  payHereRefundRecoveries PayHereRefundRecovery[]
++  manualPayHereRefundRecords ManualPayHereRefundEvidence[] @relation("ManualPayHereRefundRecorder")
++  manualPayHereRefundReviews ManualPayHereRefundEvidence[] @relation("ManualPayHereRefundReviewer")
++  manualArbitrationFees ManualArbitrationFeeSettlement[] @relation("ManualArbitrationFeeOperator")
++  manualArbitrationFeeReversals ManualArbitrationFeeSettlement[] @relation("ManualArbitrationFeeReverser")
++  openedDisputes BookingDispute[] @relation("DisputeOpener")
++  dismissedDisputes BookingDispute[] @relation("DisputeDismisser")
++  arbitrationDecisions ArbitrationDecision[] @relation("ArbitrationReviewer")
++  arbitrationAllocations ArbitrationDecision[] @relation("ArbitrationProvider")
+   approvedEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceApprover")
+   retiredEquipmentSources EquipmentSpecSource[] @relation("EquipmentSourceRetirer")
+   resolvedDamageClaims DamageClaim[]
++  decidedRefunds RefundRequest[]
++  checkIns BookingCheckIn[]
++  proposedOvertime OvertimeProposal[] @relation("OvertimeAuthor")
++  decidedOvertime OvertimeProposal[] @relation("OvertimeDecider")
++  reportedCompletions BookingCompletion[] @relation("CompletionReporter")
++  verifiedCompletions BookingCompletion[] @relation("CompletionVerifier")
++  customerBookings Booking[] @relation("BookingCustomer")
++  providerBookings Booking[] @relation("BookingProvider")
+   @@index([createdAt])
+   @@map("auth_users")
+ }
+@@ -449,6 +496,19 @@
+   @@map("pending_email_changes")
+ }
+ 
++model PayoutDestination {
++  userId String @id @map("user_id") @db.Uuid
++  revision Int @default(1)
++  sealedDetails String @map("sealed_details")
++  accountLast4 String @map("account_last4") @db.Char(4)
++  status String @default("pending")
++  reviewReason String? @map("review_reason") @db.VarChar(2000)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  user AuthUser @relation(fields:[userId], references:[id], onDelete:Cascade)
++  @@index([status,updatedAt])
++  @@map("payout_destinations")
++}
++
+ model ProfileAudit {
+   id String @id @default(uuid()) @db.Uuid
+   actorId String @map("actor_id") @db.Uuid
+@@ -460,6 +520,51 @@
+   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+   @@index([targetUserId,createdAt])
+   @@map("profile_audits")
++}
++
++model PayoutDestinationVersion {
++  userId String @map("user_id") @db.Uuid
++  revision Int
++  sealedDetails String @map("sealed_details")
++  accountLast4 String @map("account_last4") @db.Char(4)
++  status String @default("pending")
++  reviewReason String? @map("review_reason") @db.VarChar(2000)
++  reviewerId String? @map("reviewer_id") @db.Uuid
++  reviewedAt DateTime? @map("reviewed_at") @db.Timestamptz(3)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  user AuthUser @relation(fields:[userId], references:[id], onDelete:Cascade)
++  payoutOrders PayoutOrder[]
++  arbitrationDecisions ArbitrationDecision[]
++  stripeLinks StripePayoutDestinationLink[]
++  @@id([userId,revision])
++  @@map("payout_destination_versions")
++}
++
++model StripePayoutDestinationLink {
++  id String @id @default(uuid()) @db.Uuid
++  providerId String @map("provider_id") @db.Uuid
++  destinationRevision Int @map("destination_revision")
++  platformAccountId String @map("platform_account_id") @db.VarChar(150)
++  stripeAccountId String @map("stripe_account_id") @db.VarChar(150)
++  accountCountry String @map("account_country") @db.Char(2)
++  linkedBy String @map("linked_by") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  replacesId String? @map("replaces_id") @db.Uuid
++  reason String @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  endedBy String? @map("ended_by") @db.Uuid
++  endedAt DateTime? @map("ended_at") @db.Timestamptz(3)
++  endKind String? @map("end_kind") @db.VarChar(8)
++  endReason String? @map("end_reason") @db.VarChar(500)
++  destination PayoutDestinationVersion @relation(fields: [providerId, destinationRevision], references: [userId, revision], onDelete: Restrict)
++  linker AuthUser @relation("StripeDestinationLinker", fields: [linkedBy], references: [id], onDelete: Restrict)
++  ender AuthUser? @relation("StripeDestinationEnder", fields: [endedBy], references: [id], onDelete: Restrict)
++  replaces StripePayoutDestinationLink? @relation("StripeDestinationReplacement", fields: [replacesId], references: [id], onDelete: Restrict)
++  replacements StripePayoutDestinationLink[] @relation("StripeDestinationReplacement")
++  transfers StripePayoutTransfer[]
++  @@unique([providerId, requestKey])
++  @@index([providerId, createdAt(sort: Desc)], map: "stripe_payout_destination_history")
++  @@map("stripe_payout_destination_links")
+ }
+ 
+ model Asset {
+@@ -485,7 +590,10 @@
+   portfolio PortfolioItem[]
+   avatars AvatarBinding[]
+   holds AssetHold[]
++  bookingAttachments BookingMessageAttachment[]
++  reviewPhotos BookingReviewPhoto[]
+   inspectionPhotos EquipmentInspectionPhoto[]
++  disputeAttachments BookingDisputeAttachment[]
+   @@index([status,availableAt])
+   @@index([ownerId,createdAt])
+   @@map("assets")
+@@ -702,6 +810,7 @@
+   customer AuthUser @relation("InquiryCustomer", fields: [customerId], references: [id], onDelete: Restrict)
+   provider AuthUser @relation("InquiryProvider", fields: [providerId], references: [id], onDelete: Restrict)
+   messages InquiryMessage[]
++  booking Booking?
+   @@unique([customerId, requestKey])
+   @@index([customerId, id])
+   @@index([providerId, id])
+@@ -743,6 +852,716 @@
+   @@map("availability_blocks")
+ }
+ 
++model Booking {
++  agreedAt DateTime? @map("agreed_at") @db.Timestamptz(3)
++  messages BookingMessage[]
++  messageReads BookingMessageRead[]
++  quotations BookingQuotation[]
++  agreement BookingAgreement?
++  paymentOrders PaymentOrder[]
++  checkIn BookingCheckIn?
++  overtimeProposals OvertimeProposal[]
++  completion BookingCompletion?
++  refundRequest RefundRequest?
++  payoutOrders PayoutOrder[]
++  payoutHolds BookingPayoutHold[]
++  documents BookingDocument[]
++  review BookingReview?
++  inspection EquipmentInspection?
++  damageClaim DamageClaim?
++  dispute BookingDispute?
++  reminders BookingReminder[]
++  smsReminders BookingSmsReminder[]
++  cancelledAt DateTime? @map("cancelled_at") @db.Timestamptz(3)
++  cancellationReason String? @map("cancellation_reason") @db.VarChar(500)
++  providerDecision ProviderDecision? @map("provider_decision")
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  decisionReason String? @map("decision_reason") @db.VarChar(500)
++  revision Int @default(1)
++  id String @id @default(uuid()) @db.Uuid
++  customerId String @map("customer_id") @db.Uuid
++  providerId String @map("provider_id") @db.Uuid
++  inquiryId String? @unique @map("inquiry_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  requestDigest String @map("request_digest") @db.Char(64)
++  targetKind SavedItemKind @map("target_kind")
++  targetId String @map("target_id") @db.Uuid
++  targetVersion Int @map("target_version")
++  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
++  endsAt DateTime @map("ends_at") @db.Timestamptz(3)
++  holdExpiresAt DateTime @map("hold_expires_at") @db.Timestamptz(3)
++  snapshot Json
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  customer AuthUser @relation("BookingCustomer", fields: [customerId], references: [id], onDelete: Restrict)
++  provider AuthUser @relation("BookingProvider", fields: [providerId], references: [id], onDelete: Restrict)
++  inquiry Inquiry? @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
++  lines BookingReservationLine[]
++  @@unique([customerId, requestKey])
++  @@index([customerId, id])
++  @@index([providerId, id])
++  @@index([createdAt])
++  @@map("bookings")
++}
++
++model BookingReservationLine {
++  bookingId String @map("booking_id") @db.Uuid
++  resource ReservationResource
++  resourceId String @map("resource_id") @db.Uuid
++  quantity Int
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
++  @@id([bookingId, resource, resourceId])
++  @@index([resource, resourceId])
++  @@map("booking_reservation_lines")
++}
++
++model BookingQuotation {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  version Int
++  authorId String @map("author_id") @db.Uuid
++  lines Json
++  terms String @db.VarChar(4000)
++  totalMinor Int @map("total_minor")
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  decision String? @db.VarChar(8)
++  decidedBy String? @map("decided_by") @db.Uuid
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  author AuthUser @relation("QuotationAuthor", fields: [authorId], references: [id], onDelete: Restrict)
++  decider AuthUser? @relation("QuotationDecider", fields: [decidedBy], references: [id], onDelete: Restrict)
++  agreement BookingAgreement?
++  @@unique([bookingId, version])
++  @@map("booking_quotations")
++}
++
++model BookingAgreement {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  quotationId String @unique @map("quotation_id") @db.Uuid
++  artifact String
++  digest String @db.Char(64)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  quotation BookingQuotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
++  @@map("booking_agreements")
++}
++
++model BookingMessage {
++  id BigInt @id @default(autoincrement())
++  bookingId String @map("booking_id") @db.Uuid
++  authorId String @map("author_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  body String @db.VarChar(4000)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  author AuthUser @relation(fields: [authorId], references: [id], onDelete: Restrict)
++  attachments BookingMessageAttachment[]
++  @@unique([bookingId, authorId, requestKey])
++  @@index([bookingId, id])
++  @@map("booking_messages")
++}
++
++model BookingMessageRead {
++  bookingId String @map("booking_id") @db.Uuid
++  readerId String @map("reader_id") @db.Uuid
++  throughId BigInt @map("through_id")
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  reader AuthUser @relation(fields: [readerId], references: [id], onDelete: Restrict)
++  @@id([bookingId, readerId])
++  @@map("booking_message_reads")
++}
++
++model BookingMessageAttachment {
++  messageId BigInt @map("message_id")
++  assetId String @map("asset_id") @db.Uuid
++  position Int
++  message BookingMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([messageId, assetId])
++  @@unique([messageId, position])
++  @@index([assetId])
++  @@map("booking_message_attachments")
++}
++
++model FinancialAccount {
++  id String @id @default(uuid()) @db.Uuid
++  scope String @db.VarChar(120)
++  currency String @db.Char(3)
++  purpose JournalPurpose
++  kind JournalAccountKind
++  postingRevision BigInt @default(0) @map("posting_revision")
++  entries JournalEntry[]
++  stripePayoutTransfers StripePayoutTransfer[]
++  @@unique([scope, currency, purpose, kind])
++  @@unique([id, currency, purpose])
++  @@map("financial_accounts")
++}
++
++model JournalTransaction {
++  id String @id @default(uuid()) @db.Uuid
++  source String @db.VarChar(60)
++  reference String @db.VarChar(160)
++  currency String @db.Char(3)
++  purpose JournalPurpose
++  postedAt DateTime? @map("posted_at") @db.Timestamptz(3)
++  entries JournalEntry[]
++  payhereEvent PayHereEvent?
++  stripeAttempt StripeAttempt?
++  stripeCaptureEvent StripeEvent?
++  paymentRecovery PaymentRecoveryAction?
++  stripeRefundSettlement StripeRefundExecution?
++  stripeReviewedCapture StripeReviewedCaptureRefund? @relation("StripeReviewedCapture")
++  stripeReviewedCaptureRefund StripeReviewedCaptureRefund? @relation("StripeReviewedCaptureRefund")
++  stripePayoutTransfer StripePayoutTransfer?
++  stripeBankPayoutSettlement StripeBankPayoutSettlement? @relation("StripeBankSettlementJournal")
++  stripeBankPayoutReversal StripeBankPayoutSettlement? @relation("StripeBankSettlementReversal")
++  stripeArbitrationFee StripeArbitrationFeeSettlement? @relation("StripeArbitrationFeeJournal")
++  stripeArbitrationFeeReversal StripeArbitrationFeeSettlement? @relation("StripeArbitrationFeeReversal")
++  payHereRefundSettlement PayHereRefundExecution?
++  payHereRefundRecovery PayHereRefundRecovery?
++  manualPayHereRefundReservation ManualPayHereRefundEvidence[] @relation("ManualPayHereRefundReservation")
++  manualPayHereRefundSettlement ManualPayHereRefundEvidence? @relation("ManualPayHereRefundSettlement")
++  manualArbitrationFee ManualArbitrationFeeSettlement? @relation("ManualArbitrationFeeJournal")
++  manualArbitrationFeeReversal ManualArbitrationFeeSettlement? @relation("ManualArbitrationFeeReversalJournal")
++  refundReservation RefundItem?
++  payoutReservation PayoutOrder?
++  manualSandboxPayout ManualSandboxPayout?
++  manualSandboxPayoutReversal ManualSandboxPayoutReversal?
++  depositReservation DamageClaim?
++  arbitrationReservation ArbitrationDecision?
++  @@unique([source, reference])
++  @@unique([id, currency, purpose])
++  @@map("journal_transactions")
++}
++
++model JournalEntry {
++  transactionId String @map("transaction_id") @db.Uuid
++  accountId String @map("account_id") @db.Uuid
++  currency String @db.Char(3)
++  purpose JournalPurpose
++  amountMinor BigInt @map("amount_minor")
++  transaction JournalTransaction @relation(fields: [transactionId, currency, purpose], references: [id, currency, purpose], onDelete: NoAction, onUpdate: NoAction)
++  account FinancialAccount @relation(fields: [accountId, currency, purpose], references: [id, currency, purpose], onDelete: NoAction, onUpdate: NoAction)
++  @@id([transactionId, accountId])
++  @@index([accountId])
++  @@map("journal_entries")
++}
++
++model PaymentOrder {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  purpose PaymentPurpose
++  amountMinor Int @map("amount_minor")
++  currency String @default("LKR") @db.Char(3)
++  status PaymentOrderStatus @default(open)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  payhereAttempt PayHereAttempt?
++  stripeAttempt StripeAttempt?
++  recoveries PaymentRecoveryAction[]
++  stripeReviewedCaptureRefund StripeReviewedCaptureRefund?
++  refundItems RefundItem[]
++  arbitrationSource ArbitrationSource?
++  damageClaim DamageClaim?
++  manualPayHereRefunds ManualPayHereRefundEvidence[]
++  @@unique([bookingId, purpose])
++  @@map("payment_orders")
++}
++
++model StripeReviewedCaptureRefund {
++  id String @id @default(uuid()) @db.Uuid
++  orderId String @unique @map("order_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  captureId String @unique @map("capture_id") @db.Uuid
++  journalId String @unique @map("journal_id") @db.Uuid
++  providerRefundId String @unique @map("provider_refund_id") @db.VarChar(150)
++  providerPaymentIntentId String @map("provider_payment_intent_id") @db.VarChar(150)
++  providerChargeId String @map("provider_charge_id") @db.VarChar(150)
++  amountMinor Int @map("amount_minor")
++  chargeCurrency String @map("charge_currency") @db.VarChar(3)
++  chargeAmountMinor Int @map("charge_amount_minor")
++  reason String @db.VarChar(500)
++  observedAt DateTime @map("observed_at") @db.Timestamptz(3)
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  capture JournalTransaction @relation("StripeReviewedCapture", fields: [captureId], references: [id], onDelete: Restrict)
++  journal JournalTransaction @relation("StripeReviewedCaptureRefund", fields: [journalId], references: [id], onDelete: Restrict)
++
++  @@map("stripe_reviewed_capture_refunds")
++}
++
++model PaymentRecoveryAction {
++  id String @id @default(uuid()) @db.Uuid
++  orderId String @map("order_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  gateway String @db.VarChar(7)
++  attemptId String @map("attempt_id") @db.Uuid
++  providerReference String @map("provider_reference") @db.VarChar(150)
++  reason String @db.VarChar(500)
++  previousStatus PaymentOrderStatus @map("previous_status")
++  outcome String @db.VarChar(8)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  observedAt DateTime @map("observed_at") @db.Timestamptz(3)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  @@unique([orderId, requestKey])
++  @@map("payment_recovery_actions")
++}
++
++model PayHereAttempt {
++  id String @id @default(uuid()) @db.Uuid
++  orderId String @unique @map("order_id") @db.Uuid
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  events PayHereEvent[]
++  @@map("payhere_attempts")
++}
++
++model PayHereEvent {
++  attemptId String @map("attempt_id") @db.Uuid
++  statusCode String @map("status_code") @db.VarChar(2)
++  source String @default("webhook") @db.VarChar(12)
++  reportedPaymentId String @map("reported_payment_id") @db.VarChar(120)
++  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  attempt PayHereAttempt @relation(fields: [attemptId], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  @@id([attemptId, statusCode])
++  @@map("payhere_events")
++}
++
++model StripeAttempt {
++  id String @id @default(uuid()) @db.Uuid
++  orderId String @unique @map("order_id") @db.Uuid
++  chargeCurrency String @default("LKR") @map("charge_currency") @db.VarChar(3)
++  chargeAmountMinor Int? @map("charge_amount_minor")
++  currencyRateUpdatedAt DateTime? @map("currency_rate_updated_at") @db.Timestamptz(3)
++  sessionId String? @unique @map("session_id") @db.VarChar(150)
++  checkoutUrl String? @map("checkout_url") @db.VarChar(2048)
++  returnUrl String @map("return_url") @db.VarChar(2048)
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  events StripeEvent[]
++  @@map("stripe_attempts")
++}
++
++model StripeEvent {
++  id String @id @db.VarChar(150)
++  attemptId String @map("attempt_id") @db.Uuid
++  eventType String @map("event_type") @db.VarChar(80)
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
++  captureJournalId String? @unique @map("capture_journal_id") @db.Uuid
++  attempt StripeAttempt @relation(fields: [attemptId], references: [id], onDelete: Restrict)
++  captureJournal JournalTransaction? @relation(fields: [captureJournalId], references: [id], onDelete: Restrict)
++  @@index([attemptId])
++  @@map("stripe_events")
++}
++
++model BookingCheckIn {
++  bookingId String @id @map("booking_id") @db.Uuid
++  recordedBy String @map("recorded_by") @db.Uuid
++  recordedAt DateTime @map("recorded_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  recorder AuthUser @relation(fields: [recordedBy], references: [id], onDelete: Restrict)
++  @@map("booking_check_ins")
++}
++
++model OvertimeProposal {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  version Int
++  proposedBy String @map("proposed_by") @db.Uuid
++  minutes Int
++  amountMinor Int @map("amount_minor")
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  decision String? @db.VarChar(8)
++  decidedBy String? @map("decided_by") @db.Uuid
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  proposer AuthUser @relation("OvertimeAuthor", fields: [proposedBy], references: [id], onDelete: Restrict)
++  decider AuthUser? @relation("OvertimeDecider", fields: [decidedBy], references: [id], onDelete: Restrict)
++  @@unique([bookingId, requestKey])
++  @@unique([bookingId, version])
++  @@map("overtime_proposals")
++}
++
++model BookingCompletion {
++  bookingId String @id @map("booking_id") @db.Uuid
++  reportedBy String @map("reported_by") @db.Uuid
++  reportedAt DateTime @map("reported_at") @db.Timestamptz(3)
++  originalMinor Int @map("original_minor")
++  advanceMinor Int @map("advance_minor")
++  overtimeMinor Int @map("overtime_minor")
++  overtimeMinutes Int @map("overtime_minutes")
++  balanceMinor Int @map("balance_minor")
++  platformFeeMinor Int @map("platform_fee_minor")
++  verifiedBy String? @map("verified_by") @db.Uuid
++  verifiedAt DateTime? @map("verified_at") @db.Timestamptz(3)
++  verificationReason String? @map("verification_reason") @db.VarChar(500)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  reporter AuthUser @relation("CompletionReporter", fields: [reportedBy], references: [id], onDelete: Restrict)
++  verifier AuthUser? @relation("CompletionVerifier", fields: [verifiedBy], references: [id], onDelete: Restrict)
++  @@map("booking_completions")
++}
++
++model RefundRequest {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  reason String @db.VarChar(2000)
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  status RefundRequestStatus @default(requested)
++  decidedBy String? @map("decided_by") @db.Uuid
++  decidedAt DateTime? @map("decided_at") @db.Timestamptz(3)
++  decisionReason String? @map("decision_reason") @db.VarChar(2000)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation(fields: [decidedBy], references: [id], onDelete: Restrict)
++  items RefundItem[]
++  @@index([status, id])
++  @@map("refund_requests")
++}
++
++model RefundItem {
++  requestId String @map("request_id") @db.Uuid
++  orderId String @map("order_id") @db.Uuid
++  amountMinor Int @map("amount_minor")
++  reservationId String? @unique @map("reservation_id") @db.Uuid
++  request RefundRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  reservation JournalTransaction? @relation(fields: [reservationId], references: [id], onDelete: Restrict)
++  stripeExecution StripeRefundExecution?
++  payHereExecution PayHereRefundExecution?
++  @@id([requestId, orderId])
++  @@index([orderId])
++  @@map("refund_items")
++}
++
++model StripeRefundExecution {
++  id String @id @default(uuid()) @db.Uuid
++  requestId String? @map("request_id") @db.Uuid
++  damageClaimId String? @unique @map("damage_claim_id") @db.Uuid
++  arbitrationId String? @map("arbitration_id") @db.Uuid
++  orderId String @map("order_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  paymentIntentId String @map("payment_intent_id") @db.VarChar(150)
++  providerRefundId String? @unique @map("provider_refund_id") @db.VarChar(150)
++  amountMinor Int @map("amount_minor")
++  providerCurrency String @default("LKR") @map("provider_currency") @db.VarChar(3)
++  providerAmountMinor Int? @map("provider_amount_minor")
++  status StripeRefundState @default(uncertain)
++  leaseId String? @map("lease_id") @db.Uuid
++  leaseUntil DateTime? @map("lease_until") @db.Timestamptz(3)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  settlementId String? @unique @map("settlement_id") @db.Uuid
++  item RefundItem? @relation(fields: [requestId, orderId], references: [requestId, orderId], onDelete: Restrict)
++  damageClaim DamageClaim? @relation(fields: [damageClaimId], references: [id], onDelete: Restrict)
++  arbitrationSource ArbitrationSource? @relation(fields: [arbitrationId, orderId], references: [decisionId, orderId], onDelete: Restrict, map: "stripe_refund_executions_arbitration_source_fkey")
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  settlement JournalTransaction? @relation(fields: [settlementId], references: [id], onDelete: Restrict)
++  @@unique([requestId, orderId])
++  @@unique([arbitrationId, orderId])
++  @@index([orderId, status])
++  @@map("stripe_refund_executions")
++}
++
++model PayHereRefundExecution {
++  id String @id @default(uuid()) @db.Uuid
++  requestId String? @map("request_id") @db.Uuid
++  damageClaimId String? @unique @map("damage_claim_id") @db.Uuid
++  arbitrationId String? @map("arbitration_id") @db.Uuid
++  orderId String @map("order_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  paymentId String @unique @map("payment_id") @db.VarChar(120)
++  providerRefundId String? @unique @map("provider_refund_id") @db.VarChar(120)
++  amountMinor Int @map("amount_minor")
++  status PayHereRefundState @default(uncertain)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  settlementId String? @unique @map("settlement_id") @db.Uuid
++  item RefundItem? @relation(fields: [requestId, orderId], references: [requestId, orderId], onDelete: Restrict)
++  damageClaim DamageClaim? @relation(fields: [damageClaimId], references: [id], onDelete: Restrict)
++  arbitrationSource ArbitrationSource? @relation(fields: [arbitrationId, orderId], references: [decisionId, orderId], onDelete: Restrict, map: "payhere_refund_executions_arbitration_source_fkey")
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  settlement JournalTransaction? @relation(fields: [settlementId], references: [id], onDelete: Restrict)
++  recovery PayHereRefundRecovery?
++  @@unique([requestId, orderId])
++  @@unique([arbitrationId, orderId])
++  @@map("payhere_refund_executions")
++}
++
++model PayHereRefundRecovery {
++  id String @id @default(uuid()) @db.Uuid
++  executionId String @unique @map("execution_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reason String @db.VarChar(500)
++  attemptId String @map("attempt_id") @db.Uuid
++  paymentId String @map("payment_id") @db.VarChar(120)
++  amountMinor Int @map("amount_minor")
++  previousUpdatedAt DateTime @map("previous_updated_at") @db.Timestamptz(3)
++  observedAt DateTime @map("observed_at") @db.Timestamptz(3)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  journalId String @unique @map("journal_id") @db.Uuid
++  execution PayHereRefundExecution @relation(fields: [executionId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  journal JournalTransaction @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  @@map("payhere_refund_recoveries")
++}
++
++model ManualPayHereRefundEvidence {
++  id String @id @default(uuid()) @db.Uuid
++  orderId String @map("order_id") @db.Uuid
++  revision Int
++  requestKey String @map("request_key") @db.Uuid
++  damageClaimId String? @map("damage_claim_id") @db.Uuid
++  arbitrationId String? @map("arbitration_id") @db.Uuid
++  reservationId String @map("reservation_id") @db.Uuid
++  paymentId String @map("payment_id") @db.VarChar(120)
++  transferReference String @unique @map("transfer_reference") @db.VarChar(80)
++  amountMinor Int @map("amount_minor")
++  recordedBy String @map("recorded_by") @db.Uuid
++  recordedAt DateTime @default(now()) @map("recorded_at") @db.Timestamptz(3)
++  decision ManualPayHereRefundDecision?
++  reviewedBy String? @map("reviewed_by") @db.Uuid
++  reviewedAt DateTime? @map("reviewed_at") @db.Timestamptz(3)
++  reviewReason String? @map("review_reason") @db.VarChar(500)
++  captureObservedAt DateTime? @map("capture_observed_at") @db.Timestamptz(3)
++  settlementId String? @unique @map("settlement_id") @db.Uuid
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  damageClaim DamageClaim? @relation(fields: [damageClaimId], references: [id], onDelete: Restrict)
++  arbitrationSource ArbitrationSource? @relation(fields: [arbitrationId, orderId], references: [decisionId, orderId], onDelete: Restrict, map: "manual_payhere_refund_arbitration_source_fkey")
++  reservation JournalTransaction @relation("ManualPayHereRefundReservation", fields: [reservationId], references: [id], onDelete: Restrict)
++  settlement JournalTransaction? @relation("ManualPayHereRefundSettlement", fields: [settlementId], references: [id], onDelete: Restrict)
++  recorder AuthUser @relation("ManualPayHereRefundRecorder", fields: [recordedBy], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation("ManualPayHereRefundReviewer", fields: [reviewedBy], references: [id], onDelete: Restrict)
++  @@unique([orderId, revision])
++  @@unique([orderId, requestKey])
++  @@index([paymentId])
++  @@index([damageClaimId, revision])
++  @@index([arbitrationId, orderId, revision], map: "manual_payhere_refund_source_revision_idx")
++  @@map("manual_payhere_refund_evidence")
++}
++
++model BookingPayoutHold {
++  bookingId String @map("booking_id") @db.Uuid
++  revision Int
++  held Boolean
++  reason String @db.VarChar(500)
++  actorId String @map("actor_id") @db.Uuid
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@id([bookingId, revision])
++  @@map("booking_payout_holds")
++}
++
++model PayoutOrder {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  damageClaimId String? @unique @map("damage_claim_id") @db.Uuid
++  arbitrationId String? @unique @map("arbitration_id") @db.Uuid
++  providerId String @map("provider_id") @db.Uuid
++  destinationRevision Int @map("destination_revision")
++  createdBy String @map("created_by") @db.Uuid
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  grossMinor Int @map("gross_minor")
++  platformFeeMinor Int @map("platform_fee_minor")
++  netMinor Int @map("net_minor")
++  reservationId String @unique @map("reservation_id") @db.Uuid
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  damageClaim DamageClaim? @relation(fields: [damageClaimId], references: [id], onDelete: Restrict)
++  arbitration ArbitrationDecision? @relation(fields: [arbitrationId], references: [id], onDelete: Restrict)
++  destination PayoutDestinationVersion @relation(fields: [providerId, destinationRevision], references: [userId, revision], onDelete: Restrict, map: "payout_orders_destination_fkey")
++  creator AuthUser @relation(fields: [createdBy], references: [id], onDelete: Restrict)
++  reservation JournalTransaction @relation(fields: [reservationId], references: [id], onDelete: Restrict)
++  stripeTransfers StripePayoutTransfer[]
++  destinationRepairs PayoutDestinationRepair[]
++  manualSandboxPayouts ManualSandboxPayout[]
++  @@index([bookingId])
++  @@index([providerId])
++  @@map("payout_orders")
++}
++
++model PayoutDestinationRepair {
++  id String @id @default(uuid()) @db.Uuid
++  payoutId String @map("payout_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  previousDestinationRevision Int @map("previous_destination_revision")
++  destinationRevision Int @map("destination_revision")
++  actorId String @map("actor_id") @db.Uuid
++  reason String @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  payout PayoutOrder @relation(fields: [payoutId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@unique([payoutId, requestKey])
++  @@unique([payoutId, destinationRevision])
++  @@map("payout_destination_repairs")
++}
++
++model ManualSandboxPayout {
++  id String @id @default(uuid()) @db.Uuid
++  payoutId String @map("payout_id") @db.Uuid
++  revision Int @default(1)
++  testReference String @unique @map("test_reference") @db.VarChar(80)
++  amountMinor Int @map("amount_minor")
++  destinationRevision Int @map("destination_revision")
++  recordedBy String @map("recorded_by") @db.Uuid
++  recordReason String @map("record_reason") @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  reviewedBy String? @map("reviewed_by") @db.Uuid
++  reviewReason String? @map("review_reason") @db.VarChar(500)
++  reviewedAt DateTime? @map("reviewed_at") @db.Timestamptz(3)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  supersededReversalId String? @map("superseded_reversal_id") @db.Uuid
++  payout PayoutOrder @relation(fields: [payoutId], references: [id], onDelete: Restrict)
++  recorder AuthUser @relation("ManualSandboxPayoutRecorder", fields: [recordedBy], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation("ManualSandboxPayoutReviewer", fields: [reviewedBy], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  reversal ManualSandboxPayoutReversal? @relation("ManualSandboxReversedSettlement")
++  supersededBy ManualSandboxPayoutReversal? @relation("ManualSandboxSupersession", fields: [supersededReversalId, id], references: [id, settlementId], onDelete: NoAction, onUpdate: Restrict, map: "manual_sandbox_payouts_supersession_fkey")
++  @@unique([payoutId, revision])
++  @@map("manual_sandbox_payouts")
++}
++
++model ManualSandboxPayoutReversal {
++  id String @id @default(uuid()) @db.Uuid
++  settlementId String @unique @map("settlement_id") @db.Uuid
++  requestKey String @map("request_key") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reason String @db.VarChar(500)
++  journalId String @unique @map("journal_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  settlement ManualSandboxPayout @relation("ManualSandboxReversedSettlement", fields: [settlementId], references: [id], onDelete: Restrict)
++  supersededPayouts ManualSandboxPayout[] @relation("ManualSandboxSupersession")
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  journal JournalTransaction @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  @@unique([id, settlementId], map: "manual_sandbox_payout_reversals_id_settlement_id_key")
++  @@map("manual_sandbox_payout_reversals")
++}
++
++model StripePayoutTransfer {
++  id String @id @default(uuid()) @db.Uuid
++  payoutId String @map("payout_id") @db.Uuid
++  attempt Int @default(1)
++  destinationLinkId String @map("destination_link_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reservedAccountId String @map("reserved_account_id") @db.Uuid
++  amountMinor Int @map("amount_minor")
++  reversedMinor Int @default(0) @map("reversed_minor")
++  status StripePayoutTransferState @default(uncertain)
++  providerTransferId String? @unique @map("provider_transfer_id") @db.VarChar(150)
++  rejectionCode String? @map("rejection_code") @db.VarChar(40)
++  rejectionRequestId String? @map("rejection_request_id") @db.VarChar(150)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  leaseId String? @map("lease_id") @db.Uuid
++  leaseUntil DateTime? @map("lease_until") @db.Timestamptz(3)
++  retryAuthorizedAt DateTime? @map("retry_authorized_at") @db.Timestamptz(3)
++  retryAuthorizedBy String? @map("retry_authorized_by") @db.Uuid
++  retryReason String? @map("retry_reason") @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  payout PayoutOrder @relation(fields: [payoutId], references: [id], onDelete: Restrict)
++  destination StripePayoutDestinationLink @relation(fields: [destinationLinkId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation("StripeTransferSubmitter", fields: [actorId], references: [id], onDelete: Restrict)
++  retryReviewer AuthUser? @relation("StripeTransferRetryReviewer", fields: [retryAuthorizedBy], references: [id], onDelete: Restrict)
++  reservedAccount FinancialAccount @relation(fields: [reservedAccountId], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation(fields: [journalId], references: [id], onDelete: Restrict)
++  events StripePayoutTransferEvent[]
++  bankSettlements StripeBankPayoutSettlement[]
++  @@unique([payoutId, attempt])
++  @@map("stripe_payout_transfers")
++}
++
++model StripeBankPayoutSettlement {
++  id String @id @default(uuid()) @db.Uuid
++  transferId String @map("transfer_id") @db.Uuid
++  bankPayoutId String @map("bank_payout_id") @db.VarChar(150)
++  balanceTransactionId String? @map("balance_transaction_id") @db.VarChar(150)
++  journalId String? @unique @map("journal_id") @db.Uuid
++  reversalJournalId String? @unique @map("reversal_journal_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reviewActorId String? @map("review_actor_id") @db.Uuid
++  reviewReason String? @map("review_reason") @db.VarChar(30)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  transfer StripePayoutTransfer @relation(fields: [transferId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation("StripeBankSettlementActor", fields: [actorId], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation("StripeBankSettlementReviewer", fields: [reviewActorId], references: [id], onDelete: Restrict)
++  journal JournalTransaction? @relation("StripeBankSettlementJournal", fields: [journalId], references: [id], onDelete: Restrict)
++  reversalJournal JournalTransaction? @relation("StripeBankSettlementReversal", fields: [reversalJournalId], references: [id], onDelete: Restrict)
++  @@unique([transferId, bankPayoutId])
++  @@map("stripe_bank_payout_settlements")
++}
++
++model StripePayoutTransferEvent {
++  id String @id @db.VarChar(150)
++  transferId String @map("transfer_id") @db.Uuid
++  eventType String @map("event_type") @db.VarChar(80)
++  observedReversedMinor Int @map("observed_reversed_minor")
++  createdAt DateTime @map("created_at") @db.Timestamptz(3)
++  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
++  transfer StripePayoutTransfer @relation(fields: [transferId], references: [id], onDelete: Restrict)
++  @@index([transferId])
++  @@map("stripe_payout_transfer_events")
++}
++
++model BookingDocument {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  kind BookingDocumentKind
++  sourceId String @map("source_id") @db.Uuid
++  snapshot Json
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  status BookingDocumentStatus @default(pending)
++  renderId String? @map("render_id") @db.Uuid
++  pdfSha256 String? @map("pdf_sha256") @db.Char(64)
++  pdfByteLength Int? @map("pdf_byte_length")
++  leaseId String? @map("lease_id") @db.Uuid
++  leaseUntil DateTime? @map("lease_until") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  @@unique([bookingId, kind, sourceId])
++  @@index([status, createdAt])
++  @@map("booking_documents")
++}
++
++model BookingReview {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  targetKind SavedItemKind @map("target_kind")
++  targetId String @map("target_id") @db.Uuid
++  rating Int
++  body String @db.VarChar(2000)
++  status BookingReviewStatus @default(pending)
++  revision Int @default(1)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  photos BookingReviewPhoto[]
++  @@index([targetKind, targetId, status, id])
++  @@index([status, id])
++  @@map("booking_reviews")
++}
++
++model BookingReviewPhoto {
++  reviewId String @map("review_id") @db.Uuid
++  assetId String @map("asset_id") @db.Uuid
++  position Int
++  review BookingReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([reviewId, assetId])
++  @@unique([reviewId, position])
++  @@index([assetId])
++  @@map("booking_review_photos")
++}
++
+ model EquipmentInspection {
+   id String @id @default(uuid()) @db.Uuid
+   bookingId String @unique @map("booking_id") @db.Uuid
+@@ -751,6 +1570,7 @@
+   accessories Json
+   draft Json?
+   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+   units EquipmentInspectionUnit[]
+   reports EquipmentInspectionReport[]
+   @@map("equipment_inspections")
+@@ -816,8 +1636,15 @@
+   resolvedBy String? @map("resolved_by") @db.Uuid
+   resolutionReason String? @map("resolution_reason") @db.VarChar(2000)
+   reservationId String? @unique @map("reservation_id") @db.Uuid
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+   report EquipmentInspectionReport @relation(fields: [inspectionId, reportRevision], references: [inspectionId, revision], onDelete: Restrict, map: "damage_claims_report_fkey")
++  depositOrder PaymentOrder? @relation(fields: [depositOrderId], references: [id], onDelete: Restrict)
+   resolver AuthUser? @relation(fields: [resolvedBy], references: [id], onDelete: Restrict)
++  reservation JournalTransaction? @relation(fields: [reservationId], references: [id], onDelete: Restrict)
++  stripeExecution StripeRefundExecution?
++  payHereExecution PayHereRefundExecution?
++  manualPayHereRefunds ManualPayHereRefundEvidence[]
++  deductionPayout PayoutOrder?
+   @@map("damage_claims")
+ }
+ 
+@@ -841,6 +1668,194 @@
+   @@map("equipment_spec_sources")
+ }
+ 
++model BookingDispute {
++  id String @id @default(uuid()) @db.Uuid
++  bookingId String @unique @map("booking_id") @db.Uuid
++  openedBy String @map("opened_by") @db.Uuid
++  subject String @db.VarChar(140)
++  body String @db.VarChar(2000)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  dismissedAt DateTime? @map("dismissed_at") @db.Timestamptz(3)
++  dismissedBy String? @map("dismissed_by") @db.Uuid
++  dismissalReason String? @map("dismissal_reason") @db.VarChar(2000)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  opener AuthUser @relation("DisputeOpener", fields: [openedBy], references: [id], onDelete: Restrict)
++  dismisser AuthUser? @relation("DisputeDismisser", fields: [dismissedBy], references: [id], onDelete: Restrict)
++  attachments BookingDisputeAttachment[]
++  decision ArbitrationDecision?
++  @@map("booking_disputes")
++}
++
++model BookingDisputeAttachment {
++  disputeId String @map("dispute_id") @db.Uuid
++  assetId String @map("asset_id") @db.Uuid
++  position Int
++  dispute BookingDispute @relation(fields: [disputeId], references: [id], onDelete: Restrict)
++  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
++  @@id([disputeId, assetId])
++  @@unique([disputeId, position])
++  @@index([assetId])
++  @@map("booking_dispute_attachments")
++}
++
++model ArbitrationDecision {
++  id String @id @default(uuid()) @db.Uuid
++  disputeId String @unique @map("dispute_id") @db.Uuid
++  decidedBy String @map("decided_by") @db.Uuid
++  providerId String @map("provider_id") @db.Uuid
++  destinationRevision Int? @map("destination_revision")
++  mode ArbitrationMode
++  heldMinor Int @map("held_minor")
++  refundMinor Int @map("refund_minor")
++  feeMinor Int @map("fee_minor")
++  payoutMinor Int @map("payout_minor")
++  reason String @db.VarChar(2000)
++  reservationId String @unique @map("reservation_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  dispute BookingDispute @relation(fields: [disputeId], references: [id], onDelete: Restrict)
++  reviewer AuthUser @relation("ArbitrationReviewer", fields: [decidedBy], references: [id], onDelete: Restrict)
++  provider AuthUser @relation("ArbitrationProvider", fields: [providerId], references: [id], onDelete: Restrict)
++  destination PayoutDestinationVersion? @relation(fields: [providerId, destinationRevision], references: [userId, revision], onDelete: Restrict, map: "arbitration_decisions_destination_fkey")
++  reservation JournalTransaction @relation(fields: [reservationId], references: [id], onDelete: Restrict)
++  sources ArbitrationSource[]
++  payout PayoutOrder?
++  feeSettlement StripeArbitrationFeeSettlement?
++  manualFeeSettlement ManualArbitrationFeeSettlement?
++  @@map("arbitration_decisions")
++}
++
++model StripeArbitrationFeeSettlement {
++  arbitrationId String @id @map("arbitration_id") @db.Uuid
++  amountMinor Int @map("amount_minor")
++  actorId String @map("actor_id") @db.Uuid
++  journalId String @unique @map("journal_id") @db.Uuid
++  reversalJournalId String? @unique @map("reversal_journal_id") @db.Uuid
++  reviewActorId String? @map("review_actor_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
++  arbitration ArbitrationDecision @relation(fields: [arbitrationId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation("StripeArbitrationFeeActor", fields: [actorId], references: [id], onDelete: Restrict)
++  reviewer AuthUser? @relation("StripeArbitrationFeeReviewer", fields: [reviewActorId], references: [id], onDelete: Restrict)
++  journal JournalTransaction @relation("StripeArbitrationFeeJournal", fields: [journalId], references: [id], onDelete: Restrict)
++  reversalJournal JournalTransaction? @relation("StripeArbitrationFeeReversal", fields: [reversalJournalId], references: [id], onDelete: Restrict)
++  @@map("stripe_arbitration_fee_settlements")
++}
++
++model ManualArbitrationFeeSettlement {
++  arbitrationId String @id @map("arbitration_id") @db.Uuid
++  amountMinor Int @map("amount_minor")
++  requestKey String @map("request_key") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reason String @db.VarChar(500)
++  journalId String @unique @map("journal_id") @db.Uuid
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  reversalRequestKey String? @map("reversal_request_key") @db.Uuid
++  reversedBy String? @map("reversed_by") @db.Uuid
++  reversalReason String? @map("reversal_reason") @db.VarChar(500)
++  reversalJournalId String? @unique @map("reversal_journal_id") @db.Uuid
++  reversedAt DateTime? @map("reversed_at") @db.Timestamptz(3)
++  arbitration ArbitrationDecision @relation(fields: [arbitrationId], references: [id], onDelete: Restrict)
++  operator AuthUser @relation("ManualArbitrationFeeOperator", fields: [actorId], references: [id], onDelete: Restrict)
++  reverser AuthUser? @relation("ManualArbitrationFeeReverser", fields: [reversedBy], references: [id], onDelete: Restrict)
++  journal JournalTransaction @relation("ManualArbitrationFeeJournal", fields: [journalId], references: [id], onDelete: Restrict)
++  reversal JournalTransaction? @relation("ManualArbitrationFeeReversalJournal", fields: [reversalJournalId], references: [id], onDelete: Restrict)
++  @@map("manual_arbitration_fee_settlements")
++}
++
++model ArbitrationSource {
++  decisionId String @map("decision_id") @db.Uuid
++  orderId String @unique @map("order_id") @db.Uuid
++  capturedMinor Int @map("captured_minor")
++  refundMinor Int @map("refund_minor")
++  decision ArbitrationDecision @relation(fields: [decisionId], references: [id], onDelete: Restrict)
++  order PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
++  stripeExecution StripeRefundExecution?
++  payHereExecution PayHereRefundExecution?
++  manualPayHereRefunds ManualPayHereRefundEvidence[]
++  @@id([decisionId, orderId])
++  @@map("arbitration_sources")
++}
++
++model BookingReminder {
++  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  recipientId String @map("recipient_id") @db.Uuid
++  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
++  dueAt DateTime @map("due_at") @db.Timestamptz(3)
++  offsetHours Int @map("offset_hours")
++  status ReminderStatus @default(queued)
++  attempts Int @default(0)
++  sendingAt DateTime? @map("sending_at") @db.Timestamptz(3)
++  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz(3)
++  smtpMessageId String? @map("smtp_message_id") @db.VarChar(400)
++  lastCode String? @map("last_code") @db.VarChar(60)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  recipient AuthUser @relation(fields: [recipientId], references: [id], onDelete: Restrict)
++  adminActions ReminderAdminAction[]
++  @@unique([bookingId, recipientId, startsAt, offsetHours])
++  @@index([status, dueAt])
++  @@map("booking_reminders")
++}
++
++model ReminderAdminAction {
++  id String @id @default(uuid()) @db.Uuid
++  reminderId String @map("reminder_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  action String @db.VarChar(12)
++  reason String @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  reminder BookingReminder @relation(fields: [reminderId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@index([reminderId])
++  @@map("reminder_admin_actions")
++}
++
++model BookingSmsReminder {
++  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
++  bookingId String @map("booking_id") @db.Uuid
++  recipientId String @map("recipient_id") @db.Uuid
++  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
++  dueAt DateTime @map("due_at") @db.Timestamptz(3)
++  offsetHours Int @map("offset_hours")
++  status SmsReminderStatus @default(queued)
++  targetDigest String? @map("target_digest") @db.Char(64)
++  providerId String? @unique @map("provider_id") @db.VarChar(120)
++  sendingAt DateTime? @map("sending_at") @db.Timestamptz(3)
++  checkedAt DateTime? @map("checked_at") @db.Timestamptz(3)
++  lastCode String? @map("last_code") @db.VarChar(80)
++  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
++  recipient AuthUser @relation(fields: [recipientId], references: [id], onDelete: Restrict)
++  @@unique([bookingId, recipientId, startsAt, offsetHours])
++  @@index([status, dueAt])
++  @@index([recipientId, dueAt])
++  @@index([sendingAt])
++  cancellation SmsReminderCancellation?
++  @@map("booking_sms_reminders")
++}
++
++model Notification {
++  id BigInt @id @default(autoincrement())
++  recipientId String @map("recipient_id") @db.Uuid
++  kind NotificationKind
++  sourceId String @map("source_id") @db.Uuid
++  eventKey String @map("event_key") @db.VarChar(80)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  readAt DateTime? @map("read_at") @db.Timestamptz(3)
++  recipient AuthUser @relation(fields: [recipientId], references: [id], onDelete: Cascade)
++  @@unique([recipientId, kind, eventKey])
++  @@index([recipientId, id])
++  @@map("notifications")
++}
++
++model NotificationPreference {
++  userId String @id @map("user_id") @db.Uuid
++  bookingReminderEmail Boolean @default(true) @map("booking_reminder_email")
++  revision Int @default(1)
++  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
++  @@map("notification_preferences")
++}
++
+ model SmsContact {
+   userId String @id @map("user_id") @db.Uuid
+   revision Int @default(1)
+@@ -900,3 +1915,14 @@
+   @@map("marketing_email_preferences")
+ }
+ 
++model SmsReminderCancellation {
++  reminderId String @id @map("reminder_id") @db.Uuid
++  actorId String @map("actor_id") @db.Uuid
++  reason String @db.VarChar(500)
++  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
++  reminder BookingSmsReminder @relation(fields: [reminderId], references: [id], onDelete: Restrict)
++  actor AuthUser @relation(fields: [actorId], references: [id], onDelete: Restrict)
++  @@index([actorId, createdAt])
++  @@map("sms_reminder_cancellations")
++}
++
