@@ -1,0 +1,1030 @@
+{
+  "stage": 4,
+  "stage_name": "04_Member4_Hesitha_Booking_Payments",
+  "role": "Hesitha — Booking & Payments",
+  "suggested_branch": "feature-booking",
+  "operations": [
+    {
+      "path": "backend/api/src/app.ts",
+      "action": "write",
+      "sha256": "b18e153d289ac62208105ac23d1ab1bbdcf1492cb25a29930def04bdb9962b93",
+      "previous_sha256": "44bf87d4a9fb50f6791260d6855483534ad2fe4c3a4ebe3205e7a4d2d1fcd40b",
+      "allowed_integrated_sha256": "a25d75df124f5c25427df11f7ad64196789a9f29ebba65c9949046a9b98ab93c"
+    },
+    {
+      "path": "backend/api/src/bookings/arbitration.ts",
+      "action": "write",
+      "sha256": "f774fd4f1d47722ba223e00b9691a2b43d4f127e393625128b4d844fcd333083",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/chat-signals.ts",
+      "action": "write",
+      "sha256": "fbc1ae3e3b491acb359348646c67cee526cc81d4a57fcc971785f76a5d1bcc11",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/chat-socket.ts",
+      "action": "write",
+      "sha256": "a98d176ccce8bdb6c5d514373cde50a87aef68a9b79be0acca7125093ec01dbf",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/completion.ts",
+      "action": "write",
+      "sha256": "a67a391133b31b37125f6a8e066d3e04dcb4f01c36541167304a6a3595b1b387",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/documents.ts",
+      "action": "write",
+      "sha256": "157a69dff19beb77330fe0a97ab2ee8ab4ed7357abf1963fdbbffc08ae683f8b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/invoice-audit.ts",
+      "action": "write",
+      "sha256": "073f012b579253234bb476c8aab8a513eef6287bacff84f50713d997c00789bd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/lifecycle.ts",
+      "action": "write",
+      "sha256": "4bcd25f694b42d58fa37a5ab874466b02ecf5d6ed1263b60932e8c915b34dfb5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/messages.ts",
+      "action": "write",
+      "sha256": "cb61ea6b7b2e7eaea097457de5f41902e2f9bcf5183947f3a45f68202875ce0d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/quotations.ts",
+      "action": "write",
+      "sha256": "320d2aa5f546db6eb565c61b595462e819f11639ed2557c109c454b49d1e07c0",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/refunds.ts",
+      "action": "write",
+      "sha256": "1d22180fccf3e051bcf4fd437b33190a029758e17bb3f1c56569aa5a25fd5cc1",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/requests.ts",
+      "action": "write",
+      "sha256": "69915673f6ccc23a48dbd92f865d3863ff1eb1f23b685d95e2dc5671d34f6c29",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/reservations.ts",
+      "action": "write",
+      "sha256": "f02a099ccfb7ce712d1280dfc07954b65553e813220b3b439ee569d65c003645",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/reviews.ts",
+      "action": "write",
+      "sha256": "f3d1074ecc7eb35e9752b285391bc22d02bbd1ad6e4e8b79445c1d9e68604f1a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/bookings/selection.ts",
+      "action": "write",
+      "sha256": "7ce0dcd0bc0632772f945a70803e8a8d4d466fa0c3579c9dc3ae2deec0230075",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/operations/notifications.ts",
+      "action": "write",
+      "sha256": "8f8a7ed3e1f891fcccebdbde8068c4d3286369b4e72d56bb25d74b992306ed10",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/operations/payout-settlement-facts.ts",
+      "action": "write",
+      "sha256": "2e4ac8d253892ba2dfb791cc4a3417210ea70cdc0ae2ddc61ab202aed6e90f61",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/operations/reminders.ts",
+      "action": "write",
+      "sha256": "20c15eac40ea1c8fa2d501e99f3bd8c18cd0f642ea327ed9ff0f54b7e427af6a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/operations/sms-reminders.ts",
+      "action": "write",
+      "sha256": "6921ffc9ec7885003b4799aa620979f42d25234d1ed20332024d791b8b4a39ed",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/.gitkeep",
+      "action": "delete",
+      "sha256": null,
+      "previous_sha256": "33a4793f4c5991e765ca480d97dcf069ba7f871417bec996c50fd0ce43c3935b"
+    },
+    {
+      "path": "backend/api/src/payments/arbitration-fee-journal.ts",
+      "action": "write",
+      "sha256": "d97b96e0b8d8b32f02b04861129f5718e25ec4af5d0aff827ee300f9870cdde8",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/capabilities.ts",
+      "action": "write",
+      "sha256": "8846c61f1d14e6b06e366bd1d2f7d73acefbf0345fd4bb6eac03182020cb66bb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/capture.ts",
+      "action": "write",
+      "sha256": "317444bd6b7cae0707ebe92a11228a7aef4e6b5e3de6eb0b701ffd255c3f576c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/checkout-timing.ts",
+      "action": "write",
+      "sha256": "db6e345fc9a36a348ae49cfff51681bd259211678937b7cc9006e8b71f7c69dd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/manual-arbitration-fees.ts",
+      "action": "write",
+      "sha256": "347cbfdba1881a5663ac6dba7b70cbd534ede3a88b34478ef71df58077cff165",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/manual-payhere-refunds.ts",
+      "action": "write",
+      "sha256": "6420b83b413f6ad339c4e6c126ffc91e121f6dcadfc96ebd9450057e8d189c9a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/manual-sandbox-payouts.ts",
+      "action": "write",
+      "sha256": "d3447a31f6912fb7f4c2dd22b70df82e1a38f683849d1490cc87149bdeba4000",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/orders.ts",
+      "action": "write",
+      "sha256": "da396be77895c1013aa8dc1d0fbfbb631f42436e535e665ce8e3b12462f47a6d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/payhere-payout-eligibility.ts",
+      "action": "write",
+      "sha256": "6dd8983026f8b24e2b013a85df09b42c5dc93beb1883cd8bd529a1d71807d4fd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/payhere-refunds.ts",
+      "action": "write",
+      "sha256": "2659b6b00297c2172e76a65a9727677b0d15534ac7e30dac9f4b2223619cc28a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/payhere.ts",
+      "action": "write",
+      "sha256": "99e53ec9cc6225161966bf7a685e710a06c9e3e3467499320ee427845f19fec7",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/payout-eligibility.ts",
+      "action": "write",
+      "sha256": "72545e9bd60b65b964c6367f859384ba7bb746aea2c9d4eede0ce2b67b1ef783",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/payouts.ts",
+      "action": "write",
+      "sha256": "fd9db09e49483b5928c5f05be9de0a2bc5badb7fe5d6a1bd17ee3662a78fadeb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/reconciliation.ts",
+      "action": "write",
+      "sha256": "cc0df1daea4c6491b5f2ac13e91168a02fc519f7b087d8081ee40627bd8a2273",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/refund-audit.ts",
+      "action": "write",
+      "sha256": "1d273a331af643e7e78a4268edcedbbed2c9d65265fe507b7344aa9eee0aa17b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/refund-receipt.ts",
+      "action": "write",
+      "sha256": "7bf2090134eb2905599ceeaed4825de5f0ad84b17a77e0e351b49e8383104610",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/refund-reservations.ts",
+      "action": "write",
+      "sha256": "60474f15d63a1cd20625e26d219c58e86e3fd65c2a8057e6959dd2906f31744a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-arbitration-fees.ts",
+      "action": "write",
+      "sha256": "6ac95e0b812be7fc146e413cc9e26654ad927c5d90b8af80374e3caaa826d325",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-bank-payout-audit.ts",
+      "action": "write",
+      "sha256": "4d30c7183c600390a56247d3b78fdf32234164c3f6e5e6e96fb72d5a70a0a1b9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-bank-payout-settlement.ts",
+      "action": "write",
+      "sha256": "50fe8a9470b61a5358c995e8b073d8eea744a5597bcc5bbb01f67ca6d0c9f57e",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-capabilities.ts",
+      "action": "write",
+      "sha256": "7a022c2dc38fca6a9e6aad44d5d8698470ae7711f426043aad1bb77143356f6d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-destinations.ts",
+      "action": "write",
+      "sha256": "39adedb1777aed6ed1235ef73648f9a4c2401a968eeee66db1033dbf5236f1ab",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-payouts.ts",
+      "action": "write",
+      "sha256": "2dbefb2aa4435287ad3399b6d82b6c2eddc031626facd155c9edd34a560de370",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-refunds.ts",
+      "action": "write",
+      "sha256": "b4f79b593180194b8da1d4e428cf0c6398cdfb83cb0141030f3a66b1491660f1",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-transfer-events.ts",
+      "action": "write",
+      "sha256": "66858cea5235efee3367681710f5c5b8785e83080792d8982fcecd06963c3661",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe-transfer-settlement.ts",
+      "action": "write",
+      "sha256": "54c10f1ebb416f5a1a19b351e3e338dd06a6f276f8de137d4be2e55b60216386",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/api/src/payments/stripe.ts",
+      "action": "write",
+      "sha256": "a3af200e615aa817063e1d4d489eb1be45c1555993d173d214a8037b5719c29d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113140000_booking_holds/migration.sql",
+      "action": "write",
+      "sha256": "0b718300bf72bd5ef2826ef07b0fd9253f1441a981e66d8463ea9ff4f6711f43",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113160000_quotations/migration.sql",
+      "action": "write",
+      "sha256": "f19053cb0b7a63dddb5adb0c5e0f443590fa26184f920e44473c1873bb81871b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113170000_booking_messages/migration.sql",
+      "action": "write",
+      "sha256": "61e858bdce120a80c0e3a917e0bd444b32237b42c34be3f664e4f39bcd6b7ec5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113180000_chat_attachments/migration.sql",
+      "action": "write",
+      "sha256": "6e8634024b555f26f50a6080a4bbe177ba87d36f61a51f99796effd24ef0019d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113190000_financial_journal/migration.sql",
+      "action": "write",
+      "sha256": "31493db01b11314fa17006b0c63523232cd32fcd0b705545df0e813941ef780a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113200000_payment_orders/migration.sql",
+      "action": "write",
+      "sha256": "ae4e466e723eaa8c58520ad6fcab17939241a71264f44897fde99ae8d1851ece",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113210000_payhere_checkout/migration.sql",
+      "action": "write",
+      "sha256": "ea5f6270d73d65e8b14a5b5da4b48690bd739baf82162477338c783a14c6554b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113220000_stripe_checkout/migration.sql",
+      "action": "write",
+      "sha256": "30bee6c63a16932b365b1fefaebbd4baea50f4a98832717048ddda61c653a614",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113223000_booking_completion/migration.sql",
+      "action": "write",
+      "sha256": "35510b07d69510456c4d083a50e03a4e50fbcc42bcf77aec5288d62553d09c17",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113230000_booking_refunds/migration.sql",
+      "action": "write",
+      "sha256": "64a77752393f21e02626b2ff9cc82c162fc2954bc5f1f3259179eabcb6cf00fa",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113233000_payout_reservations/migration.sql",
+      "action": "write",
+      "sha256": "97768270a564d26dd11b9f09ae688803b1b85f73d88d2bc84a2a7325c1cadef5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261113234500_booking_documents/migration.sql",
+      "action": "write",
+      "sha256": "c44d4cef1889c4bb37366628954b1def5f649e5fb0d0bd42dd3ce8b938cf44ce",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114000000_verified_reviews/migration.sql",
+      "action": "write",
+      "sha256": "e411c91e29c187c556e5d99b09fb614cc272d28ab14716498fc26deb4bf4210b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114020000_booking_arbitration/migration.sql",
+      "action": "write",
+      "sha256": "c01e44e210cc9ca5d508948494852fd92dd33a793bce3693a58cfbce18ece81b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114021500_booking_reminders/migration.sql",
+      "action": "write",
+      "sha256": "51827fe1bb8ea12d3b493457607c9ed43953734fb208f9d5e76a6f7c0f47a4c6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261114023000_notifications/migration.sql",
+      "action": "write",
+      "sha256": "9301a7a8d79f23a3cc01f6ca6f63817855a0ffd3253f33bb46477dad24326aed",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116120000_checkout_recovery/migration.sql",
+      "action": "write",
+      "sha256": "7e2f83625f797f22f41511835d62215987b2fac897a69cd55f2b70b7034cfbcb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116123000_stripe_refund_execution/migration.sql",
+      "action": "write",
+      "sha256": "385a8b9fb1322829ee915b7ec1847b93ffc6c942e3dc0e2ae80ff4c6a331f516",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116130000_payhere_refund_execution/migration.sql",
+      "action": "write",
+      "sha256": "106f6f17cbd5d9eb8f5970c9b6c8e444f3def811d298baa7c469ca421fb110c2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116170000_stripe_payout_destinations/migration.sql",
+      "action": "write",
+      "sha256": "c0a3b8669e4e07e2fd1595f4ebfb5380e07e710fa5163e129aa1e4afce1020f9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116212000_stripe_payout_transfers/migration.sql",
+      "action": "write",
+      "sha256": "b8d1cf68cfcd0acf26a6cf80a3815f8d796f4fa705444a0b8d71a456c350ae41",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116223000_stripe_transfer_reversals/migration.sql",
+      "action": "write",
+      "sha256": "a1c1c2574936daf2182a9209e82e499927066fd6ff7869c5ab50a974c3a9aeaa",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116233000_payout_destination_repairs/migration.sql",
+      "action": "write",
+      "sha256": "345cba84611a7ba9d7f05ff316fd27486c92d6e1bc98c3011a5c23a68c4a207b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261116235000_stripe_transfer_retries/migration.sql",
+      "action": "write",
+      "sha256": "e876f1a5abf3210ad667aa1bd0fbea9c372ba949ee0d1fda7f9eb587aa0033df",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117001500_stripe_transfer_rejected_state/migration.sql",
+      "action": "write",
+      "sha256": "3acc9fb2516e14b54fb12769aa617fcbe1ffb7304413a39b745ad0d5466f281f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117001600_stripe_transfer_rejections/migration.sql",
+      "action": "write",
+      "sha256": "34e5acfb6d76115907f01953664f97a5a0ece054e24ad61027f9c7cbcd50299a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117022000_stripe_payout_transfer_events/migration.sql",
+      "action": "write",
+      "sha256": "4d9c98f855bada1870a1f3773c01643b1478c841dd7fafb9f90a155ec8e7357b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117135000_stripe_test_bank_settlements/migration.sql",
+      "action": "write",
+      "sha256": "4c798a29c27b932e4173e820866a20ea36cdf83b4889460246744dae726bbd27",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117155000_stripe_damage_claim_refunds/migration.sql",
+      "action": "write",
+      "sha256": "c048d2c95909b0ef6ca0f021d193f89c2fa7cc613bc81515995fb66f769a932f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117160000_payhere_damage_claim_refunds/migration.sql",
+      "action": "write",
+      "sha256": "fdca0b4ed988890f443a3862850027e92109d0624244578140552eb887747b7b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261117180000_damage_deduction_payouts/migration.sql",
+      "action": "write",
+      "sha256": "a25fc7a745a2550717dc199b40dede107ce6629f7ba433f7ba8bce5e5a2b0a84",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261119190000_stripe_arbitration_refunds/migration.sql",
+      "action": "write",
+      "sha256": "fb1991a623f78a4302ad512ecf2ffd408843ae9469f18adcd63b972bef578b5f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261119200000_arbitration_payouts/migration.sql",
+      "action": "write",
+      "sha256": "2be6043ae25c17f71b34c13690f752c40be5ab8bb1babef73d97db1cf71b6bd6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261119210000_stripe_arbitration_fees/migration.sql",
+      "action": "write",
+      "sha256": "c39052d240668424994c432525faffc52dd8340f0926f718eeeec9c996984529",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120070000_payhere_arbitration_refunds/migration.sql",
+      "action": "write",
+      "sha256": "959d31f1a4274b0546b39772889f4cd511ed4abdded609046ec692954db455cb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120080000_payhere_refund_recovery/migration.sql",
+      "action": "write",
+      "sha256": "10e65e17d386339f37f7486986924ba1af8b58ad4a2c42ac1c5d60dc54f454d3",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120090000_payhere_refund_recovery_evidence/migration.sql",
+      "action": "write",
+      "sha256": "819a549cf3415a5db4b54cb6be81edcdc0a6504ab2d4d4c9a4e305c1d7bc266b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261120171000_booking_sms_reminders/migration.sql",
+      "action": "write",
+      "sha256": "41ef6f859a9b66032d2ab95d04bdc857c20668a842e310b9342720c3e225d7dc",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261121020000_sms_reminder_operations/migration.sql",
+      "action": "write",
+      "sha256": "1129fa9ac5c3fcdca2e80625d3acbfe149e6c04def072a74c34a8e5b91a3e479",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261126010000_stripe_bank_payout_statements/migration.sql",
+      "action": "write",
+      "sha256": "67dc5b7b398257e8d8c1274f12e0c12325a3141a076c89146072d6e2a9daa314",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261127010000_sandbox_refund_receipts/migration.sql",
+      "action": "write",
+      "sha256": "34a0b2d0fca85d4dd8cbc0b1a7dbe537ee69718ec48cb79deedb1566746f6a9d",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261127040000_manual_sandbox_payout/migration.sql",
+      "action": "write",
+      "sha256": "6b3a8f449c8a9f5162821716815f19a930aaf10b139dd2d56bcc564cd544686a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261127050000_manual_sandbox_payout_corrections/migration.sql",
+      "action": "write",
+      "sha256": "fb85f8f03370f2b696b7e0d0382f995ca1162f06496fcc0997d25d4fb9fdb10e",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261127060000_manual_sandbox_payout_reversals/migration.sql",
+      "action": "write",
+      "sha256": "a8945ac957f4da7edc9cf62d4f44c431a46cef714778d62774d97b05f6dfabe6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261127070000_manual_sandbox_payout_statements/migration.sql",
+      "action": "write",
+      "sha256": "cf6a2b00367d7158f6b0ab820d68c218c91a012d7349fd894604dfb1b374f08b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261128090000_manual_sandbox_payout_replacements/migration.sql",
+      "action": "write",
+      "sha256": "2b31d8586ca07c6e6ee85118d08f894d1d361fcf4b57a92d368f43c8b9d9649b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261205103000_manual_payhere_sandbox_refunds/migration.sql",
+      "action": "write",
+      "sha256": "8b4c94636b1d96b1bb7e987b20f2b2fea7f938eb2fea282c65e1b17d0af52e55",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261205104500_manual_payhere_payout_documents/migration.sql",
+      "action": "write",
+      "sha256": "80c7b8a80c67c206da78a47340f694ed6ad78161b404f1e4b2ffd0bac066a235",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261205105500_manual_payhere_arbitration_fees/migration.sql",
+      "action": "write",
+      "sha256": "8ade554c81226b71e13e04d304ff345dffa14d63c3b00c67f7220f11e5bfcf64",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261205111500_signed_stripe_capture_event/migration.sql",
+      "action": "write",
+      "sha256": "eb8c2b16ef5e9167419c9465c43b5ffa261c6c6f9c546ba0b0cc4b3db867368b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261206141000_booking_quotation_notifications/migration.sql",
+      "action": "write",
+      "sha256": "2006d928f3746bc82d90508d2f51b4f6efc3a686519fa9d243cc2d2cc6f3c760",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261212120000_stripe_checkout_currencies/migration.sql",
+      "action": "write",
+      "sha256": "540e25d2c200ace85e7eea262bbec8df06cbff0a81987f11df36a77c1c10a69f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261213120000_stripe_receipt_currency/migration.sql",
+      "action": "write",
+      "sha256": "a007d30a205f17e7aad5b50de93391933265e0c0c9f010c136755a39dd3a1a59",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261213160000_refund_receipt_issuer/migration.sql",
+      "action": "write",
+      "sha256": "989de64b7af7ed33d12539e51f3613cb77c5aae1afc2784d65856e8eed799ee8",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261214033000_booking_document_integrity/migration.sql",
+      "action": "write",
+      "sha256": "653c621b4d36883519dbac18fcc03135553eae0ebd378d766eb02565010b93c2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/migrations/20261214204500_stripe_reviewed_capture_refunds/migration.sql",
+      "action": "write",
+      "sha256": "eba620252715145c950d2d219cd31de4e70eb5db34708563fb78d84bbeac5fd5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/prisma/schema.prisma",
+      "action": "write",
+      "sha256": "167266b73f5341209321cd3304e089b83d036edef41e1b5aca569764b6f5ddaa",
+      "previous_sha256": "2953f7d1b09ceeb3e990523ab33a7b56dbd31edf576326b8fdd2013c8f22479a",
+      "allowed_integrated_sha256": "e1e4d8a553bf15f5496453527e5707c52af241ef9cef078c673aba43b6b96929"
+    },
+    {
+      "path": "backend/scripts/chat-websocket-smoke.ts",
+      "action": "write",
+      "sha256": "307df6370d38c31e6a8d89f4f8bb0daf11a6047b39bc233e07979bdee44aed65",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/export-booking-pdf-fixtures.ts",
+      "action": "write",
+      "sha256": "ceb382d3ad1fde2700e3655c2c615b459bc586089410bf90c61d83fe805d3f8f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/payhere-partial-refund-probe.ts",
+      "action": "write",
+      "sha256": "688081635b93291a17944875aa74764d1bcb8b819c92ac129f51164af8edcaf5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/payment-preflight.ts",
+      "action": "write",
+      "sha256": "53eb4cc285d96e57a1f9251ba5eb6ed1946d8bc10709fb8b492019cff7b93e05",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/payment-smoke.ts",
+      "action": "write",
+      "sha256": "eadb305249905042f9a844e9576382db6d2023b2574327aaa6f01774851e4c9f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/payout-statement-smoke.ts",
+      "action": "write",
+      "sha256": "30fffbf2b0a938799657df31d4ce522851a2cd6e32547ec7a56bc4961074937b",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/pdf-smoke-body.ts",
+      "action": "write",
+      "sha256": "af46bdf45895aff60b83a0cc59d0882e742192e88f18f53525dbdc73e96f6ad6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/sms-delivery-smoke.ts",
+      "action": "write",
+      "sha256": "9eaeedda3728d81d953e5dc0f01054e6931c8896852c9092ac1a34bec1f52dee",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/scripts/websocket-smoke-client.ts",
+      "action": "write",
+      "sha256": "ac2f46f8f5caaadc87bdc9c20387a9ca66bb8dd510ae4c392924744e7d2141a1",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/booking-document-issuer.ts",
+      "action": "write",
+      "sha256": "d2985830ec46429559f9fcec7793dab1d1423c4bd7516403ce24bd77d0c89a6c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/booking-documents.ts",
+      "action": "write",
+      "sha256": "eb0e9aab89fc79f9bcb26fe05baf50096e0a795482922eb1c7aaca9082f07808",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/booking-reminders.ts",
+      "action": "write",
+      "sha256": "c47d70eef1008febea3e8f34e34f7f49fa0d1a62e21ea0c893f99f57d13e8800",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/booking-sms-reminders.ts",
+      "action": "write",
+      "sha256": "3294309925627765c6f8c551344d42123d622bd93d006d66a2c29feba9e12be2",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/notification-signals.ts",
+      "action": "write",
+      "sha256": "81ec5a5b5f617cfe81cec4919b32313dfe81a65cd5fbd538ba38e315572dab40",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/notifications.ts",
+      "action": "write",
+      "sha256": "dfec2f2b50151bbc8a136aef24cedec35c531b22e6c0c7699274ee8881d638f0",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/capabilities.ts",
+      "action": "write",
+      "sha256": "7668f95143ffc1ca8a4665bd5963937863a9fa00c93bb9dff421ef9b9d5150c5",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/journal.ts",
+      "action": "write",
+      "sha256": "bc5f4b442fd0ac54d33fb3d8ca66dad3c6b3041b1c2a1db5b28d753baf9e2c5a",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/payhere.ts",
+      "action": "write",
+      "sha256": "df5f882fd04482f4978150a8200dc23827335b1298c281d72ef1ed1c64580826",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/reconciliation.ts",
+      "action": "write",
+      "sha256": "23f2b2600731d068e06af6cddce44de78f2bb446b96f71778456014d2dbf0a19",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe-bank-payouts.ts",
+      "action": "write",
+      "sha256": "5c4000bd76e054ac738cd06dc4986b530bccfa10acbd043117157494b90eb797",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe-capabilities.ts",
+      "action": "write",
+      "sha256": "feb708dd7f36e05a958495be532fefd3ac408553d1436faca7c2dae68086d4c9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe-currencies.ts",
+      "action": "write",
+      "sha256": "0badb003823454edb4da5f9e6cfdc802047650bc6729a34ddfad960f3eee7851",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe-refunds.ts",
+      "action": "write",
+      "sha256": "c4e91fd4abdd69ae4907f9535e8a6d5194f61caf6124c22d34f50b41f174f150",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe-transfers.ts",
+      "action": "write",
+      "sha256": "ab760f722b243b2124769e84ba7a432a209e3dddb5357caa4e71b3832e58fd18",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/payments/stripe.ts",
+      "action": "write",
+      "sha256": "581fd41e94b70d38ca2ed18f74a4c1f28f56c2115e759b98d575c971b2fd65eb",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/shared/realtime-subscription.ts",
+      "action": "write",
+      "sha256": "6ace7e3a39a39fdc660eba67122a7604c15cae0bf91952081289b09757bbf824",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/api.test.ts",
+      "action": "write",
+      "sha256": "40193af7fcc75de7a3763126a930d13c5904bbeb2b09a43affbdd5de4c8ed393",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/arbitration.test.ts",
+      "action": "write",
+      "sha256": "2f4751208020b33ef25d195d9af3b3a5d4db6791ed5759fcb0586e96509781ad",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/booking-documents.test.ts",
+      "action": "write",
+      "sha256": "c438924bbb09541daf47aa333fd081fae3e58bfc7e9ac80b649de699a173fffc",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/booking-reminders.test.ts",
+      "action": "write",
+      "sha256": "aa6a402c60fe2bcbcde708f32c1360b42691236bfcc500a736adc8727ab5646e",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/booking-sms-reminders.integration.ts",
+      "action": "write",
+      "sha256": "a75b86dc3f549b5467fe0c9be448e71fec65aeb2a57d6b6d7e1669423ce2addf",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/chat-socket.integration.ts",
+      "action": "write",
+      "sha256": "f8acacd7ad942455eb8a0e4a743f7241a49ff1ec068ab96fcaf8196c7ffd4d3f",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/checkout-clock.integration.ts",
+      "action": "write",
+      "sha256": "4fe28e727fdc5d1e5a516dcde2fcf9ba2b4ba5a08bfb66dbde4952942f158df6",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/completion.integration.ts",
+      "action": "write",
+      "sha256": "af4f5c2dc799c45b845fb163884b2beac0a6dafb6fe86e25beb702b593e29c00",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/completion.test.ts",
+      "action": "write",
+      "sha256": "66a483826ad5b5f9addb11278eafb90e658ee0ca281ad55c42edfae5f98b8715",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/email-delivery.integration.ts",
+      "action": "write",
+      "sha256": "d0ebedd9694a6036169c8128726725e5c8303636e46ade50d85cf4df26681647",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/fixtures/booking-documents.ts",
+      "action": "write",
+      "sha256": "a0ce0be4afed5ad6ebb7a4ebb2fcc90a2a88fa62c5cd21abb7906f13c181fa93",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/fixtures/server-clock.ts",
+      "action": "write",
+      "sha256": "b8ad487de4224b3b723056f4271fedaceb4d73c99e3e970e7d992ad8abd93594",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/journal.integration.ts",
+      "action": "write",
+      "sha256": "6377526da9ae7e51651ae127ab4c19cec4043d08178e50aeb058c9f2e4bc6db9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/notification-clock.integration.ts",
+      "action": "write",
+      "sha256": "5fdc467d8d1e8b493419565f0e58633b8f3bf6e3e2cb64ae583df4f526198114",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payhere-partial-refund-probe.test.ts",
+      "action": "write",
+      "sha256": "6ed9fe450ec514ece58954dea3b3c4d4961e5691de867da344906974f69a5602",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payhere.test.ts",
+      "action": "write",
+      "sha256": "be15ab5e12c2afb42c399b05436f7204fb62dfbf497c69f289387bfc3c0d2144",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-capabilities.integration.ts",
+      "action": "write",
+      "sha256": "24a42c628742730f89a7309759cf7c52e66d26b843e23cd34f4ace98a4421f03",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-capabilities.test.ts",
+      "action": "write",
+      "sha256": "0691c112254d32d8f6964ad63ab89909c3158f03523b4d8080f93ed51bacb790",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-reconciliation.integration.ts",
+      "action": "write",
+      "sha256": "c4dc8d9150f1d540fe52311af6ff547f75241834c76c4268ccc34d2967220dbf",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-reconciliation.test.ts",
+      "action": "write",
+      "sha256": "7565ac53a5be62c4f5e034e3836795b162c0cedd51086d5a13a1202111ff4587",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-recovery.integration.ts",
+      "action": "write",
+      "sha256": "d0da4b29a78f9b9118166f6d5231d603c6ec6ed1ec683cd52fff10bbd75199d9",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payment-smoke.test.ts",
+      "action": "write",
+      "sha256": "624c227311e0c7b01819d5e7195479e11ad559d7086c0fb08e5b47edbe09a1d1",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/payout-statement-smoke.test.ts",
+      "action": "write",
+      "sha256": "d661a4fc9cecd88c54d84aeb211b7aa80db589753cd2e9d9f8244dac13ca5b98",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/recommendation-evaluation.test.ts",
+      "action": "write",
+      "sha256": "e33de9d988909a422d058570a18c2ca1bf163ded6c3186d595b7dbbbb256fe14",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/reservations.test.ts",
+      "action": "write",
+      "sha256": "789d27cb7f7a817aeeaae95dddaf9bed820f939ff0409a93df7b884d3e0f37d7",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/sms-reminder-operations.integration.ts",
+      "action": "write",
+      "sha256": "1326c8161710333c1f8d4a80a0b8796784afce999540181e25f197f25502bfc7",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/sms.test.ts",
+      "action": "write",
+      "sha256": "34f365012bb44c3f727ded7b5109cfc7f6064b16a58c40c5ee7a48bb9726b6ad",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-bank-payouts.test.ts",
+      "action": "write",
+      "sha256": "ef38e909df2bb50e80560e8d56463d8d7d7e0f75e66bfb1cb36f25e19142b605",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-capabilities.test.ts",
+      "action": "write",
+      "sha256": "64e0d2e36e2356425a22551d1d41e4a87c88c7dc81a020ead93b701b61655e10",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-currencies.test.ts",
+      "action": "write",
+      "sha256": "33f039eca34051b495af76c01f29d35fa0d47d9c920ec7e17200cbd03d9949ca",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-destinations.integration.ts",
+      "action": "write",
+      "sha256": "f54fd885cac56c21a1c5e48c5768d2d10423594d0f35e4c6aa33636a9aa6d58c",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-payout-transfers.integration.ts",
+      "action": "write",
+      "sha256": "f297f99aa4a67feed9968d6f20c83c33afd3573e16ab0c607c6632dd32fd2745",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-payout-transfers.test.ts",
+      "action": "write",
+      "sha256": "b1a0bc8e0f84da4bdf322bea341dd268804d0c7183c844ed53dc243ade3886fd",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-refund-execution.integration.ts",
+      "action": "write",
+      "sha256": "be03c1d7c74a9927cb641ef55b8d85281057dfe5191a0042cb2acb0be3e45c04",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe-refund-execution.test.ts",
+      "action": "write",
+      "sha256": "c9ef10c6a58d5afe4c8963814abf1dc3db071c6b09a5b0364cdfe39bb055c384",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/tests/stripe.test.ts",
+      "action": "write",
+      "sha256": "663da98f5af6492609f34e5a2363d50d95bd4d7f68c2b505bd2c6d910026d913",
+      "previous_sha256": null
+    },
+    {
+      "path": "backend/worker/src/main.ts",
+      "action": "write",
+      "sha256": "43c3eb0323153d8ceb7354977bb1d1c1d723383ea0aa99b59623b55ec6c591ad",
+      "previous_sha256": "3038815e3cbcb74084de734577dcbc8d67a5dd84533bedc5cbc5401563f9b96f",
+      "allowed_integrated_sha256": "340a2e02750e8b6dfb6917da77acd35b5cbc05314f740a0a80985cc7a5c88da5"
+    },
+    {
+      "path": "docs/backend/Payment-Capabilities.md",
+      "action": "write",
+      "sha256": "6e25e2700fa9a5ff9a82588920d29080793a3a1fc4ac3e45b0be72432545248b",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/backend/SMS-Reminder-Operations.md",
+      "action": "write",
+      "sha256": "001371fd7d32cb1a494b4ad6bea56b95902731cc1ec6b0d9fdcf2e959b4018d9",
+      "previous_sha256": null
+    }
+  ],
+  "dedicated_file_count": 165,
+  "shared_snapshot_file_count": 3,
+  "placeholder_deletions": 1,
+  "source_snapshot_sha256": "d4607d39f0a91b247650107447b03cf40824ed96bf7b9f1dd35e2afba569244e",
+  "manifest_version": 2
+}
