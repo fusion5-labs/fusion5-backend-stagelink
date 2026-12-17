@@ -1,0 +1,187 @@
+# 04_Member4_Hesitha_Booking_Payments
+
+**Owner:** Hesitha — Booking & Payments
+**Suggested branch:** `feature-booking`
+
+**This is complete owned project source for this stage**, plus cumulative shared snapshots as needed.
+Run `python3 apply_member.py --repo /ABSOLUTE/PATH/TO/GIT/ROOT --check` before `--apply`.
+The command changes only local working-tree files. It does NOT git-add, commit, or push.
+Use stages 00 → 05 in sequence on a NEW Git repo. Do not apply to any existing integrated backend.
+
+- Dedicated original-source files in this stage: **165**
+- Cumulative shared snapshots or final README updates: **3**
+
+## Dedicated files
+- `backend/api/src/bookings/arbitration.ts`
+- `backend/api/src/bookings/chat-signals.ts`
+- `backend/api/src/bookings/chat-socket.ts`
+- `backend/api/src/bookings/completion.ts`
+- `backend/api/src/bookings/documents.ts`
+- `backend/api/src/bookings/invoice-audit.ts`
+- `backend/api/src/bookings/lifecycle.ts`
+- `backend/api/src/bookings/messages.ts`
+- `backend/api/src/bookings/quotations.ts`
+- `backend/api/src/bookings/refunds.ts`
+- `backend/api/src/bookings/requests.ts`
+- `backend/api/src/bookings/reservations.ts`
+- `backend/api/src/bookings/reviews.ts`
+- `backend/api/src/bookings/selection.ts`
+- `backend/api/src/operations/notifications.ts`
+- `backend/api/src/operations/payout-settlement-facts.ts`
+- `backend/api/src/operations/reminders.ts`
+- `backend/api/src/operations/sms-reminders.ts`
+- `backend/api/src/payments/arbitration-fee-journal.ts`
+- `backend/api/src/payments/capabilities.ts`
+- `backend/api/src/payments/capture.ts`
+- `backend/api/src/payments/checkout-timing.ts`
+- `backend/api/src/payments/manual-arbitration-fees.ts`
+- `backend/api/src/payments/manual-payhere-refunds.ts`
+- `backend/api/src/payments/manual-sandbox-payouts.ts`
+- `backend/api/src/payments/orders.ts`
+- `backend/api/src/payments/payhere-payout-eligibility.ts`
+- `backend/api/src/payments/payhere-refunds.ts`
+- `backend/api/src/payments/payhere.ts`
+- `backend/api/src/payments/payout-eligibility.ts`
+- `backend/api/src/payments/payouts.ts`
+- `backend/api/src/payments/reconciliation.ts`
+- `backend/api/src/payments/refund-audit.ts`
+- `backend/api/src/payments/refund-receipt.ts`
+- `backend/api/src/payments/refund-reservations.ts`
+- `backend/api/src/payments/stripe-arbitration-fees.ts`
+- `backend/api/src/payments/stripe-bank-payout-audit.ts`
+- `backend/api/src/payments/stripe-bank-payout-settlement.ts`
+- `backend/api/src/payments/stripe-capabilities.ts`
+- `backend/api/src/payments/stripe-destinations.ts`
+- `backend/api/src/payments/stripe-payouts.ts`
+- `backend/api/src/payments/stripe-refunds.ts`
+- `backend/api/src/payments/stripe-transfer-events.ts`
+- `backend/api/src/payments/stripe-transfer-settlement.ts`
+- `backend/api/src/payments/stripe.ts`
+- `backend/prisma/migrations/20261113140000_booking_holds/migration.sql`
+- `backend/prisma/migrations/20261113160000_quotations/migration.sql`
+- `backend/prisma/migrations/20261113170000_booking_messages/migration.sql`
+- `backend/prisma/migrations/20261113180000_chat_attachments/migration.sql`
+- `backend/prisma/migrations/20261113190000_financial_journal/migration.sql`
+- `backend/prisma/migrations/20261113200000_payment_orders/migration.sql`
+- `backend/prisma/migrations/20261113210000_payhere_checkout/migration.sql`
+- `backend/prisma/migrations/20261113220000_stripe_checkout/migration.sql`
+- `backend/prisma/migrations/20261113223000_booking_completion/migration.sql`
+- `backend/prisma/migrations/20261113230000_booking_refunds/migration.sql`
+- `backend/prisma/migrations/20261113233000_payout_reservations/migration.sql`
+- `backend/prisma/migrations/20261113234500_booking_documents/migration.sql`
+- `backend/prisma/migrations/20261114000000_verified_reviews/migration.sql`
+- `backend/prisma/migrations/20261114020000_booking_arbitration/migration.sql`
+- `backend/prisma/migrations/20261114021500_booking_reminders/migration.sql`
+- `backend/prisma/migrations/20261114023000_notifications/migration.sql`
+- `backend/prisma/migrations/20261116120000_checkout_recovery/migration.sql`
+- `backend/prisma/migrations/20261116123000_stripe_refund_execution/migration.sql`
+- `backend/prisma/migrations/20261116130000_payhere_refund_execution/migration.sql`
+- `backend/prisma/migrations/20261116170000_stripe_payout_destinations/migration.sql`
+- `backend/prisma/migrations/20261116212000_stripe_payout_transfers/migration.sql`
+- `backend/prisma/migrations/20261116223000_stripe_transfer_reversals/migration.sql`
+- `backend/prisma/migrations/20261116233000_payout_destination_repairs/migration.sql`
+- `backend/prisma/migrations/20261116235000_stripe_transfer_retries/migration.sql`
+- `backend/prisma/migrations/20261117001500_stripe_transfer_rejected_state/migration.sql`
+- `backend/prisma/migrations/20261117001600_stripe_transfer_rejections/migration.sql`
+- `backend/prisma/migrations/20261117022000_stripe_payout_transfer_events/migration.sql`
+- `backend/prisma/migrations/20261117135000_stripe_test_bank_settlements/migration.sql`
+- `backend/prisma/migrations/20261117155000_stripe_damage_claim_refunds/migration.sql`
+- `backend/prisma/migrations/20261117160000_payhere_damage_claim_refunds/migration.sql`
+- `backend/prisma/migrations/20261117180000_damage_deduction_payouts/migration.sql`
+- `backend/prisma/migrations/20261119190000_stripe_arbitration_refunds/migration.sql`
+- `backend/prisma/migrations/20261119200000_arbitration_payouts/migration.sql`
+- `backend/prisma/migrations/20261119210000_stripe_arbitration_fees/migration.sql`
+- `backend/prisma/migrations/20261120070000_payhere_arbitration_refunds/migration.sql`
+- `backend/prisma/migrations/20261120080000_payhere_refund_recovery/migration.sql`
+- `backend/prisma/migrations/20261120090000_payhere_refund_recovery_evidence/migration.sql`
+- `backend/prisma/migrations/20261120171000_booking_sms_reminders/migration.sql`
+- `backend/prisma/migrations/20261121020000_sms_reminder_operations/migration.sql`
+- `backend/prisma/migrations/20261126010000_stripe_bank_payout_statements/migration.sql`
+- `backend/prisma/migrations/20261127010000_sandbox_refund_receipts/migration.sql`
+- `backend/prisma/migrations/20261127040000_manual_sandbox_payout/migration.sql`
+- `backend/prisma/migrations/20261127050000_manual_sandbox_payout_corrections/migration.sql`
+- `backend/prisma/migrations/20261127060000_manual_sandbox_payout_reversals/migration.sql`
+- `backend/prisma/migrations/20261127070000_manual_sandbox_payout_statements/migration.sql`
+- `backend/prisma/migrations/20261128090000_manual_sandbox_payout_replacements/migration.sql`
+- `backend/prisma/migrations/20261205103000_manual_payhere_sandbox_refunds/migration.sql`
+- `backend/prisma/migrations/20261205104500_manual_payhere_payout_documents/migration.sql`
+- `backend/prisma/migrations/20261205105500_manual_payhere_arbitration_fees/migration.sql`
+- `backend/prisma/migrations/20261205111500_signed_stripe_capture_event/migration.sql`
+- `backend/prisma/migrations/20261206141000_booking_quotation_notifications/migration.sql`
+- `backend/prisma/migrations/20261212120000_stripe_checkout_currencies/migration.sql`
+- `backend/prisma/migrations/20261213120000_stripe_receipt_currency/migration.sql`
+- `backend/prisma/migrations/20261213160000_refund_receipt_issuer/migration.sql`
+- `backend/prisma/migrations/20261214033000_booking_document_integrity/migration.sql`
+- `backend/prisma/migrations/20261214204500_stripe_reviewed_capture_refunds/migration.sql`
+- `backend/scripts/chat-websocket-smoke.ts`
+- `backend/scripts/export-booking-pdf-fixtures.ts`
+- `backend/scripts/payhere-partial-refund-probe.ts`
+- `backend/scripts/payment-preflight.ts`
+- `backend/scripts/payment-smoke.ts`
+- `backend/scripts/payout-statement-smoke.ts`
+- `backend/scripts/pdf-smoke-body.ts`
+- `backend/scripts/sms-delivery-smoke.ts`
+- `backend/scripts/websocket-smoke-client.ts`
+- `backend/shared/booking-document-issuer.ts`
+- `backend/shared/booking-documents.ts`
+- `backend/shared/booking-reminders.ts`
+- `backend/shared/booking-sms-reminders.ts`
+- `backend/shared/notification-signals.ts`
+- `backend/shared/notifications.ts`
+- `backend/shared/payments/capabilities.ts`
+- `backend/shared/payments/journal.ts`
+- `backend/shared/payments/payhere.ts`
+- `backend/shared/payments/reconciliation.ts`
+- `backend/shared/payments/stripe-bank-payouts.ts`
+- `backend/shared/payments/stripe-capabilities.ts`
+- `backend/shared/payments/stripe-currencies.ts`
+- `backend/shared/payments/stripe-refunds.ts`
+- `backend/shared/payments/stripe-transfers.ts`
+- `backend/shared/payments/stripe.ts`
+- `backend/shared/realtime-subscription.ts`
+- `backend/tests/api.test.ts`
+- `backend/tests/arbitration.test.ts`
+- `backend/tests/booking-documents.test.ts`
+- `backend/tests/booking-reminders.test.ts`
+- `backend/tests/booking-sms-reminders.integration.ts`
+- `backend/tests/chat-socket.integration.ts`
+- `backend/tests/checkout-clock.integration.ts`
+- `backend/tests/completion.integration.ts`
+- `backend/tests/completion.test.ts`
+- `backend/tests/email-delivery.integration.ts`
+- `backend/tests/fixtures/booking-documents.ts`
+- `backend/tests/fixtures/server-clock.ts`
+- `backend/tests/journal.integration.ts`
+- `backend/tests/notification-clock.integration.ts`
+- `backend/tests/payhere-partial-refund-probe.test.ts`
+- `backend/tests/payhere.test.ts`
+- `backend/tests/payment-capabilities.integration.ts`
+- `backend/tests/payment-capabilities.test.ts`
+- `backend/tests/payment-reconciliation.integration.ts`
+- `backend/tests/payment-reconciliation.test.ts`
+- `backend/tests/payment-recovery.integration.ts`
+- `backend/tests/payment-smoke.test.ts`
+- `backend/tests/payout-statement-smoke.test.ts`
+- `backend/tests/recommendation-evaluation.test.ts`
+- `backend/tests/reservations.test.ts`
+- `backend/tests/sms-reminder-operations.integration.ts`
+- `backend/tests/sms.test.ts`
+- `backend/tests/stripe-bank-payouts.test.ts`
+- `backend/tests/stripe-capabilities.test.ts`
+- `backend/tests/stripe-currencies.test.ts`
+- `backend/tests/stripe-destinations.integration.ts`
+- `backend/tests/stripe-payout-transfers.integration.ts`
+- `backend/tests/stripe-payout-transfers.test.ts`
+- `backend/tests/stripe-refund-execution.integration.ts`
+- `backend/tests/stripe-refund-execution.test.ts`
+- `backend/tests/stripe.test.ts`
+- `docs/backend/Payment-Capabilities.md`
+- `docs/backend/SMS-Reminder-Operations.md`
+
+## Shared integration files and code fragments
+
+- `project/backend/api/src/app.ts` is a stage-specific cumulative snapshot; `shared_contributions/` contains exact changed lines.
+- `project/backend/prisma/schema.prisma` is a stage-specific cumulative snapshot; `shared_contributions/` contains exact changed lines.
+- `project/backend/worker/src/main.ts` is a stage-specific cumulative snapshot; `shared_contributions/` contains exact changed lines.
+
+**Original source authorship is not established by this grouping; this is proposed module responsibility.**

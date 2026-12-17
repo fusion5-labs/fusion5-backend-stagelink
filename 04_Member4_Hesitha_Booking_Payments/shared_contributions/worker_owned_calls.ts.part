@@ -1,0 +1,15 @@
+// Matching final worker lines for Hesitha — Booking & Payments
+// Reference only: the cumulative executable worker is in project/backend/worker/src/main.ts at its shared stages.
+
+// final worker line 12
+import { processBookingSmsReminders } from '../../shared/booking-sms-reminders.js';
+// final worker line 13
+import { processBookingReminders } from '../../shared/booking-reminders.js';
+// final worker line 14
+import { processBookingDocuments } from '../../shared/booking-documents.js';
+// final worker line 36
+      await processBookingDocuments(deps.db, mediaStore);
+// final worker line 88
+      await processBookingReminders(deps.db, config, mailer);
+// final worker line 90
+      await processBookingSmsReminders(deps.db, config);
